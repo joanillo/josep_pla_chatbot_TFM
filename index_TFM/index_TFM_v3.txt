@@ -1,0 +1,171 @@
+ÍNDEX TFM v3 — Chatbot conversacional sobre l'obra de Josep Pla
+(adaptat a l'esquema de la plantilla LaTeX)
+=====================================================================
+
+PART PRELIMINAR (sense numerar)
+	Agraïments
+	Resum / Resumen / Abstract
+	Paraules clau / Keywords
+	Índex general
+	Índex de figures
+	Índex de taules
+	Glossari
+
+
+1. Introducció
+	1.1. Motivació
+		1.1.1. Josep Pla i la divulgació de la seva obra
+		1.1.2. Tecnologies del Llenguatge per a la divulgació de l'obra de Josep Pla
+	1.2. Proposta i objectius
+		1.2.1. Objectiu general
+		1.2.2. Objectius específics
+			1.2.2.1. RAG sobre l'obra de Josep Pla
+			1.2.2.2. STT: transcripció d'àudio
+			1.2.2.3. TTS: síntesi i clonació de veu
+			1.2.2.4. Interfície gràfica
+	1.3. Estructura del document
+
+
+2. Estat de l'art
+	2.1. Josep Pla
+		2.1.1. Notes sobre la biografia
+		2.1.2. La seva obra
+		2.1.3. Pla i els mitjans audiovisuals (entrevistes, enregistraments)
+	2.2. Models de llenguatge (LLM)
+		2.2.1. LLM frontera vs. LLM locals
+		2.2.2. LLM amb suport per al català
+	2.3. Retrieval-Augmented Generation (RAG)
+		2.3.1. Concepte i motivació
+		2.3.2. Arquitectura general: fase offline i fase online
+		2.3.3. Embeddings i models d'embeddings en català
+		2.3.4. Bases de dades vectorials (Qdrant i alternatives)
+		2.3.5. RAG conversacional: memòria i reformulació de consultes
+		2.3.6. Avaluació de sistemes RAG
+	2.4. Reconeixement de la parla (STT)
+		2.4.1. Models Whisper
+		2.4.2. STT en català
+	2.5. Síntesi de veu (TTS) i clonació de veu
+		2.5.1. Síntesi de veu catalana
+		2.5.2. Clonació de veu (zero-shot / few-shot)
+		2.5.3. Avaluació subjectiva de veu (MOS, comparacions per parelles)
+	2.6. IA agèntica i interfícies conversacionals
+		2.6.1. Agents i ús d'eines (tool use)
+		2.6.2. Bots de missatgeria (Telegram)
+
+
+3. Materials i mètodes
+	3.1. Arquitectura general del sistema
+		3.1.1. Visió de conjunt: RAG + STT + TTS + interfície
+		3.1.2. Flux de treball complet d'una consulta (veu → text → resposta → veu)
+	3.2. Materials
+		3.2.1. La màquina IA (maquinari)
+		3.2.2. Entorn de programari (SO, venv, docker, llibreries, GitHub, wiki)
+		3.2.3. Models utilitzats (LLM, embeddings, Whisper, TTS)
+	3.3. Corpus documental
+		3.3.1. Subconjunt d'interès del corpus documental
+		3.3.2. Recol·lecció de documents
+		3.3.3. Neteja i normalització del corpus
+	3.4. RAG — Fase I (offline): ingesta
+		3.4.1. Split / chunking
+		3.4.2. Embeddings en català
+		3.4.3. Base de dades semàntica: Qdrant
+	3.5. RAG — Fase II stateless (online)
+		3.5.1. Retrieval
+		3.5.2. Construcció del context
+		3.5.3. Generació amb LLM locals
+	3.6. RAG — Fase II stateful (online)
+		3.6.1. Magatzem de memòria de sessió (Chat Memory Store)
+		3.6.2. Reformulació de la consulta (Query Contextualization)
+		3.6.3. Retrieval a Qdrant amb la pregunta reformulada
+		3.6.4. Construcció del prompt tripartit
+		3.6.5. Generació amb LLM i actualització del Chat Memory Store
+	3.7. STT: transcripció d'àudio
+		3.7.1. Model Whisper: selecció i configuració
+		3.7.2. Transcripció de les entrevistes de Josep Pla per al corpus
+		3.7.3. Transcripció de les consultes de veu de l'usuari
+	3.8. TTS: síntesi i clonació de veu
+		3.8.1. Síntesi de veu catalana
+		3.8.2. Clonació de veus catalanes
+		3.8.3. Clonació de la veu de Josep Pla
+			3.8.3.1. Selecció i preparació de les mostres d'àudio de referència
+			3.8.3.2. Models i configuracions provats
+	3.9. Interfície gràfica
+		3.9.1. Disseny i tecnologia
+		3.9.2. Integració amb el RAG, STT i TTS
+	3.10. Bot de Telegram (IA agèntica)
+		3.10.1. Arquitectura del bot
+		3.10.2. Connexió del bot amb el RAG
+	3.11. Metodologia d'avaluació
+		3.11.1. Avaluació del RAG (models, paràmetres, mètriques)
+		3.11.2. Avaluació de l'STT (WER)
+		3.11.3. Avaluació de la clonació de veu
+			3.11.3.1. Test de comparació per parelles amb referència
+			3.11.3.2. Model de Bradley-Terry
+
+
+4. Resultats
+	4.1. Corpus resultant (volum, tipus de documents, nombre de chunks)
+	4.2. Resultats del RAG
+		4.2.1. Comparativa de models LLM locals
+		4.2.2. Comparativa de paràmetres (chunking, top-k, embeddings)
+		4.2.3. RAG stateless vs. stateful
+		4.2.4. Exemples de converses
+	4.3. Resultats de l'STT
+	4.4. Resultats del TTS i la clonació de veu
+		4.4.1. Síntesi de veu catalana
+		4.4.2. Clonació de la veu de Josep Pla: rànquing Bradley-Terry
+	4.5. Sistema integrat
+		4.5.1. Interfície gràfica en funcionament
+		4.5.2. Bot de Telegram en funcionament
+		4.5.3. Temps de resposta i consum de recursos
+	4.6. Discussió dels resultats
+
+
+5. Conclusions i treballs futurs
+	5.1. Conclusions
+		5.1.1. Grau d'assoliment dels objectius
+		5.1.2. Limitacions
+	5.2. Treballs futurs
+
+
+Bibliografia i referències
+[aquí s'ha de posar la referència de la wiki: https://wiki.joanillo.cat]
+
+ANNEXOS
+A. Recol·lecció de documents per a la ingesta del RAG
+	A.1. Llegenda de categories
+	A.2. Resum de la col·lecció
+	A.3. Inventari de documents per tipus de font
+		A.3.1. Fonts web (HTML)
+		A.3.2. Fonts de vídeo
+		A.3.3. Documents PDF
+		A.3.4. Documents generats amb LLM
+		A.3.5. Documents digitalitzats per OCR
+B. RAG
+	B.1. Codis atòmics
+		B.1.1. Funcionament dels embeddings
+	B.2. Entorn virtual (venv) i dependències
+	B.3. Repositori GitHub i wiki
+C. TTS: síntesi i clonació de veu
+	C.1. Codis atòmics
+	C.2. Entorn virtual (venv) i dependències
+	C.3. Repositori GitHub i wiki
+D. STT: transcripció d'àudio
+	D.1. Codis atòmics
+	D.2. Entorn virtual (venv) i dependències
+	D.3. Repositori GitHub i wiki
+E. Interfície gràfica i bot de Telegram
+	E.1. Codis i desplegament
+F. Relació de models IA utilitzats
+G. Resultats detallats
+	G.1. Taules completes d'avaluació del RAG
+	G.2. Dades del test de comparació per parelles (Bradley-Terry)
+	G.3. Exemples complets de converses
+
+
+---------------------------------------------------------------------
+NOTES
+- L'annex "Ejemplos en LaTeX" de la plantilla és només material d'exemple; s'elimina a la versió final.
+- "Josep Pla" passa a l'Estat de l'art (2.1) perquè és context, no metodologia.
+- Els antics "Dubtes/coses" s'han integrat: IA agèntica/Telegram (2.6, 3.10, 4.5.2),
+  avaluació del RAG (3.11.1, 4.2), Bradley-Terry (3.11.3, 4.4.2), data augmentation (3.3.2).

@@ -1,0 +1,74 @@
+Agraïments
+Paraules clau
+Glossari
+Introducció
+La màquina IA
+Objectius
+	RAG sobre l'obra de Josep Pla
+	TTS: Síntesi i clonació de veu
+	STT: Transcripció d'àudio
+	Interfície gràfica
+
+Josep Pla
+	Notes sobre la biografia
+	La seva obra
+
+RAG
+	Introducció
+	Flux de treball
+
+	Fase I (offline)
+		Recol·lecció de documents
+		Split/chunking
+		Embeddings en català
+		Base de dades semàntica: QDrant
+	Fase II stateless (online)
+		Retrieval
+		Context
+		LLM amb models locals
+	Fase II stateful (online)
+		RAG amb Magatzem de Memòria de Sessió (Chat Memory Store)
+		Re-formulació de la consulta (Query Contextualization) 
+		Retrieval a Qdrant amb la pregunta re-formulada
+		Construcció del Prompt Tripartit
+		Generació amb LLM i actualització del Chat Memory Store
+
+STT: Transcripció d'àudio
+	Model Whisper
+
+TTS: Síntesi i clonació de veu
+	Síntesi de veu catalana
+	Clonació de veus catalanes
+	Clonació de la veu de Josep Pla
+	Avaluació de la millor clonació de veu (Bradley-Terry)
+
+
+Interfície gràfica
+
+Conclusions
+
+Bibliografia i referències
+
+Annexos
+---------------------
+
+Annex I. Recol·lecció de documents per a la ingesta del RAG
+Annex RAG
+	(codis atòmics, venv, github, wiki)
+Annex TTS: Síntesi i clonació de veu
+	(codis atòmics, venv, github, wiki)
+STT: Transcripció d'àudio
+	(codis atòmics, venv, github, wiki)
+Annex X. Resultats
+
+
+==============
+
+Dubtes/coses:
+IA agèntica. Bot de telegram -> ja sé fer un bot de telegram, ara es tractaria de què aquest bot pugui consultar el RAG
+avaluació del RAG: comparar amb diferents models, diferents paràmetres,...
+
+avaluació de la clonació de veu de Josep Pla (avaluació per parelles). Comparació parell a parell amb referència (reference-based paired-comparison test).
+(https://chatgpt.com/c/6ad9efe1-7574-83ed-8f73-831fc4a517e4)
+
+Data augmentation amb LLM. És a dir, no disposo dels llibre de Pla escanejats. Gràcies als LLM frontera (no als meus LLM locals) opto per fer resums i comentaris de text sobre les obres que interessen de Josep Pla, i amb tota aquesta informació es farà ingesta al RAG.
