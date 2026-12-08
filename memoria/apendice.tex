@@ -1,0 +1,424 @@
+\chapter{Recol·lecció de documents per a la ingesta del RAG}\label{chap:recollecio-documents}
+
+Aquest annex recull el conjunt de documents que s'han fet servir per omplir la base de dades semàntica del sistema RAG (\textit{Retrieval-Augmented Generation}). No es tracta d'una bibliografia en sentit estricte, sinó de l'inventari del corpus que s'ha processat, fragmentat i indexat perquè el sistema el pugui recuperar en el moment de generar les respostes.
+
+Els documents s'han agrupat segons el \textbf{tipus de font} d'on provenen (pàgines web, vídeos, documents PDF, textos generats amb un LLM i obres digitalitzades per OCR) i cadascun porta una etiqueta que n'indica la \textbf{categoria de contingut}, tal com s'explica a la secció següent.
+
+\section{Llegenda de categories}\label{sec:llegenda-categories}
+
+Cada document de l'inventari va acompanyat d'una de les etiquetes següents:
+
+\begin{description}
+    \item[{[C]} Context.] Documents que tracten sobre el context de Josep Pla i de la seva obra: biografia, entrevistes, documentals, assajos, estudis acadèmics i articles de divulgació.
+    \item[{[OLLM]} Obra resumida i comentada amb un LLM.] Documents que tracten sobre una obra concreta de Josep Pla i dels quals s'ha generat, mitjançant un model de llenguatge (Claude), un resum i un comentari de text. Aquests documents constitueixen una estratègia d'augmentació de dades (\textit{data augmentation}) per cobrir obres de les quals no es disposa del text original.
+    \item[{[O]} Obra digitalitzada.] Textos originals d'obres de Josep Pla que s'han digitalitzat i convertit a text mitjançant reconeixement òptic de caràcters (OCR).
+\end{description}
+
+\section{Resum de la col·lecció}\label{sec:resum-colleccio}
+
+La Taula~\ref{tab:resum-colleccio} mostra el nombre de documents de cada tipus de font, desglossat per categoria. En total, el corpus està format per 76 documents.
+
+\begin{table}[ht]
+\centering
+\caption[Resum de la col·lecció de documents]{Nombre de documents ingerits a la base de dades semàntica, per tipus de font i categoria de contingut.\label{tab:resum-colleccio}}
+\begin{tabular}[t]{lcccc}
+\hline
+Tipus de font & [C] & [OLLM] & [O] & Total\\
+\hline
+Web (HTML) & 5 & -- & -- & 5 \\
+Vídeos & 32 & -- & -- & 32 \\
+PDF & 12 & -- & -- & 12 \\
+LLM (Claude, \textit{data augmentation}) & 1 & 23 & -- & 24 \\
+OCR & 1 & -- & 2 & 3 \\
+\hline
+\textbf{Total} & \textbf{51} & \textbf{23} & \textbf{2} & \textbf{76} \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Inventari de documents per tipus de font}\label{sec:inventari-documents}
+
+\subsection{Fonts web (HTML)}\label{subsec:fonts-web}
+
+Pàgines web el contingut HTML de les quals s'ha descarregat i netejat abans de la ingesta.
+
+\begin{itemize}
+    \item Entrada de Josep Pla a l'Associació d'Escriptors en Llengua Catalana. 2026. \url{https://www.escriptors.cat/autors/plaj} \hfill\textbf{[C]}
+    \item Montserrat Roig entrevista Josep Pla a \textit{Destino}. ``Conversa amb Pla en un dia fred de finals de gener''. \textit{Destino}, núm.~1796, 4 de març de 1972. \url{https://arca.bnc.cat/arcabib_pro/ca/catalogo_imagenes/grupo.do?path=1340105} \hfill\textbf{[C]}
+    \item Mary Merida entrevista Josep Pla a \textit{ABC}. ``Josep Pla, 78 anys de soledat''. \textit{Los Domingos de ABC}, 6 de juliol de 1975, pp.~12--15. \url{https://papelesdedoncogito.blogspot.com/2022/01/jose-pla-78-anos-de-soledad-entrevista.html} \hfill\textbf{[C]}
+    \item Josep Pla i Casadevall a la Viquipèdia. 2026. \url{https://ca.wikipedia.org/wiki/Josep_Pla_i_Casadevall} \hfill\textbf{[C]}
+    \item \textit{Josep Pla i el Collsacabra. Diari dels seus viatges}. Xavier Crosas, 2021. \url{https://calamplerupit.cat/2021/10/01/josep-pla-i-el-collsacabra-diari-dels-seus-viatges/} \hfill\textbf{[C]}
+\end{itemize}
+
+\subsection{Fonts de vídeo}\label{subsec:fonts-video}
+
+Vídeos (entrevistes, documentals, conferències i reportatges) dels quals s'ha extret la transcripció per incorporar-la a la base de dades.
+
+\begin{itemize}
+    \item Josep Pla, l'entrevista amb Carles Sentís a \textit{Giravolt} (TVE) i escenes de la vida quotidiana. 1974. \url{https://www.youtube.com/watch?v=rj0mmD4glKI&t=139s} \hfill\textbf{[C]}
+    \item \textit{Josep Pla a fondo} (Joaquín Soler Serrano). 1976. \url{https://www.youtube.com/watch?v=8SKyRyCAyl8&t=1138s} \hfill\textbf{[C]}
+    \item Josep Pla entrevistat per Jordi Busquets el març de 1980 (arxiu RTVE). Programa \textit{Miramar}. 1980. \url{https://www.youtube.com/watch?v=IXgnPEa3uF0} \hfill\textbf{[C]}
+    \item \textit{Josep Pla}, documental presentat per Enric Juliana i difós per cultural.es. 2009. \url{https://www.youtube.com/watch?v=2TAPKjn4stw} \hfill\textbf{[C]}
+    \item \textit{El carrer estret}, de Josep Pla, presentat per Laura Borràs als \textit{Matins} de TV3. 2020. \url{https://www.youtube.com/watch?v=9WW2fd7jaU8} \hfill\textbf{[C]}
+    \item \textit{Josep Pla, maestro de las letras catalanas}. Charlas con Germán Gullón. 2014. \url{https://www.youtube.com/watch?v=k6Tcn_5fVt8} \hfill\textbf{[C]}
+    \item Presentación del libro \textit{Viaje a pie}, de Josep Pla. Organitzat pel Centro Cultural Blanquerna. 2014. \url{https://www.youtube.com/watch?v=DdSOOhp_qI8} \hfill\textbf{[C]}
+    \item \textit{Josep Pla} (Imprescindibles -- Documental RTVE). 2011. \url{https://www.rtve.es/play/videos/imprescindibles/imprescindibles-josep-pla/3112850/} \hfill\textbf{[C]}
+    \item EL JO: \textit{El quadern gris}, de Josep Pla. Club Tàndem (T1xC4): la Juliana Canet i la Marina Porras conversen sobre \textit{El quadern gris} de Josep Pla, els dietaris i la construcció del jo. 2025. \url{https://www.youtube.com/watch?v=VeteJXJlVtE} \hfill\textbf{[C]}
+    \item \textit{Josep Pla Inèdit 1982}. Llibreria 22 de Girona. Josep Valls / Modest Prats. 1982. \url{https://www.youtube.com/watch?v=NtMKNqN39pg} \hfill\textbf{[C]}
+    \item Xavier Pla publica \textit{Un cor furtiu}. 2024. \url{https://www.youtube.com/watch?v=waRh95oQEZI} \hfill\textbf{[C]}
+    \item Pòdcast: \textit{Les mil cares de Josep Pla}. Entrevista de Carla Turró a Ignasi Aragay sobre la biografia de Josep Pla escrita per Xavier Pla, \textit{Un cor furtiu}. 2024. \url{https://www.youtube.com/watch?v=RiizwutQiZM} \hfill\textbf{[C]}
+    \item \textit{Josep Pla i l'Empordà}. Lluís Podadera Artero. Reportatge dins el programa \textit{Trossos} de Televisió de Catalunya. 1989. \url{https://www.youtube.com/watch?v=WW9Ew5v0i_w} \hfill\textbf{[C]}
+    \item \textit{Josep Pla, viatger}. Documental realitzat per The New Barcelona Post. 2018. \url{https://www.youtube.com/watch?v=Yzxoa5r-6go} \hfill\textbf{[C]}
+    \item TV3 -- Telenotícies: \textit{Josep Pla, agent franquista}. 2007. \url{https://www.youtube.com/watch?v=sY16MJPO8nA} \hfill\textbf{[C]}
+    \item \textit{El quadern gris}. Xavier Pla, UdG. Edició i producció: Càtedra Josep Pla i Fundació Josep Pla. 2021. \url{https://www.youtube.com/watch?v=ZdmI0E7azNo} \hfill\textbf{[C]}
+    \item \textit{PLA por PLA}. Xavier Pla comenta el 2024 l'entrevista a Josep Pla a \textit{A fondo} (1976). Entrevista d'Ignasi Aragay a Xavier Pla. 2024. \url{https://www.youtube.com/watch?v=j2r7az1VXrc} \hfill\textbf{[C]}
+    \item \textit{El quadern gris}, amb Xavier Pla i Enric Vila. La Marina Porras i la Juliana Canet conversen sobre \textit{El quadern gris} de Josep Pla amb Xavier Pla i Enric Vila. 2025. \url{https://www.youtube.com/watch?v=SVX-WZlD4Fg} \hfill\textbf{[C]}
+    \item \textit{Cròniques de Barcelona -- Josep Pla, el Livingstone de Barcelona}. Documental de BTV. 2018. \url{https://www.youtube.com/watch?v=j9Genfh1N6U} \hfill\textbf{[C]}
+    \item Conferència de Laura Freixas sobre el diari \textit{El quadern gris}, de Josep Pla (Reial Cercle Artístic de Barcelona, cicle \textit{Genealogías cruzadas}). 2016. \url{https://www.youtube.com/watch?v=nhFcbAEp_Dg} \hfill\textbf{[C]}
+    \item \textit{Josep Pla, una ombra en el paisatge} -- \textit{Crear i viure} (2003), TV3. 2023. \url{https://www.youtube.com/watch?v=4P9QFwuVjCQ&t=483s} \hfill\textbf{[C]}
+    \item \textit{Josep Pla} (Laura Sánchez). 2014. \url{https://www.youtube.com/watch?v=dH4G7EJIX1I} \hfill\textbf{[C]}
+    \item \textit{Epitafi Josep Pla} (Javier Cumellas). 2017. \url{https://www.youtube.com/watch?v=YrnAYliENkk&t=318s} \hfill\textbf{[C]}
+    \item Ester Pino parla d'\textit{El quadern gris} (1966), de Josep Pla. 2020. \url{https://www.youtube.com/watch?v=p3HVSeqD_SA} \hfill\textbf{[C]}
+    \item Biografia de Josep Pla: \textit{Un cor furtiu}. TV Costa Brava, Informatius. 2024. \url{https://www.youtube.com/watch?v=0LPOv3z2pdU} \hfill\textbf{[C]}
+    \item La biografia de Josep Pla (Projecte Prim). Hi intervé Enric Vila, periodista. 2024. \url{https://www.youtube.com/watch?v=jioMu6b848k} \hfill\textbf{[C]}
+    \item Pla i la vocació -- \textit{El nostre heroi Josep Pla}. Fragment de l'edició definitiva d'\textit{El nostre heroi, Josep Pla}, publicada per Bon Port. 2020. \url{https://www.youtube.com/watch?v=ylF5WtfwFc8} \hfill\textbf{[C]}
+    \item Presentació del llibre \textit{Un cor furtiu. Vida de Josep Pla}, de Xavier Pla. Centre de Lectura de Reus. 2024. \url{https://www.youtube.com/watch?v=jFcriWbjCZU} \hfill\textbf{[C]}
+    \item Diàlegs NACS: \textit{Josep Pla: 100 anys de Coses vistes}. Amb Francesc Montero (North American Catalan Society). 2025. \url{https://www.youtube.com/watch?v=r1ppAa60xAk} \hfill\textbf{[C]}
+    \item \textit{Josep Pla: el payés cosmopolita} (Documentos RNE). 2016. \url{https://www.youtube.com/watch?v=Xb-Gsg4zDgQ} \hfill\textbf{[C]}
+    \item \textit{Clásicos a la carta: Josep Pla. Aportaciones y limitaciones} -- Laura Freixas. 2016. \url{https://www.youtube.com/watch?v=vN8FwydpnfI} \hfill\textbf{[C]}
+    \item La Fundació Josep Pla rep els manuscrits originals de l'editorial Selecta (notícia de TV3). 2023. \url{https://www.3cat.cat/3cat/la-fundacio-josep-pla-rep-els-manuscrits-originals-de-leditorial-selecta/video/6200299/} \hfill\textbf{[C]}
+\end{itemize}
+
+\subsection{Documents PDF}\label{subsec:fonts-pdf}
+
+Assajos, articles acadèmics i treballs de recerca en format PDF dels quals s'ha extret el text.
+
+\begin{itemize}
+    \item \textit{Els pagesos}. Assaig sobre \textit{Els pagesos} (Editorial Destino, 1968), de Josep Pla, per Ferran Sáez. \hfill\textbf{[C]}
+    \item \textit{Josep Pla, periodisme i patriotisme}. Assaig d'Enric Vila. 2007. \hfill\textbf{[C]}
+    \item Assaig sobre el llibre \textit{Fer-se totes les il·lusions possibles}, per Xevi Planas. \hfill\textbf{[C]}
+    \item \textit{La geografia com a narració descriptiva i com a construcció d'una pedagogia del món. La literatura paisatgística de Josep Pla com a cas d'estudi}. Tesi doctoral. Rosa Català Marticella. 2017. \hfill\textbf{[C]}
+    \item \textit{Josep Pla a París: temps de formació}. Josep Torroella. 2007. \hfill\textbf{[C]}
+    \item \textit{Notes sobre les biografies de Josep Pla}. Glòria Casals. \hfill\textbf{[C]}
+    \item \textit{Balmes en l'obra de Josep Pla}. Misericòrdia Anglès. \hfill\textbf{[C]}
+    \item \textit{L'economia en el periodisme de Josep Pla}. \textit{Revista de Catalunya}, març de 2010. \hfill\textbf{[C]}
+    \item \textit{Josep Pla, periodisme i patriotisme}. Enric Vila. \textit{Trípodos}, núm.~20, Barcelona, 2007. \hfill\textbf{[C]}
+    \item \textit{Josep Pla y la naturaleza. Las percepciones ecoliterarias del autor de Palafrugell}. Martí Domínguez. \textit{Mètode}, núm.~68. \hfill\textbf{[C]}
+    \item \textit{El Cadaqués de Josep Pla}. Català Marticella, R. \textit{Cuadernos Geográficos}, 51 (2012-2), 174--19. \hfill\textbf{[C]}
+    \item \textit{Josep Pla: biografía, autobiografía, autoficción}. Xavier Pla Barbero. \hfill\textbf{[C]}
+\end{itemize}
+
+\subsection{Documents generats amb LLM}\label{subsec:fonts-llm}
+
+Documents generats amb el model de llenguatge Claude l'any 2026 com a estratègia d'augmentació de dades. Per a cada obra s'ha elaborat un resum i un comentari de text; a més, s'ha generat un assaig de context sobre la relació de Pla amb el país i el paisatge.
+
+\begin{itemize}
+    \item Assaig \textit{Josep Pla: país i paisatge}. 2026. \hfill\textbf{[C]}
+    \item \textit{El quadern gris}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Notes del capvesprol}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Notes disperses}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Les hores}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Viatge en autobús}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Cadaqués}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{La Costa Brava}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{El meu país}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Guia de Catalunya}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Viatge a la Catalunya Vella}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Les escales de Llevant}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{En mar}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Els pagesos}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{El pagès i el seu món}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{El campanaret}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{El carrer estret}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Aigua de mar}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Bodegó amb peixos}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Contraban}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Retrats de passaport}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Homenots}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{Coses vistes}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+    \item \textit{El que hem menjat}: resum i comentari de text. 2026. \hfill\textbf{[OLLM]}
+\end{itemize}
+
+\subsection{Documents digitalitzats per OCR}\label{subsec:fonts-ocr}
+
+Documents en imatge escanejada que s'han convertit a text mitjançant reconeixement òptic de caràcters (OCR).
+
+\begin{itemize}
+    \item \textit{El carrer estret}. Estudi preliminar. Francesc Montero. 2023. \hfill\textbf{[C]}
+    \item \textit{El pagès i el seu món}. 1952. \hfill\textbf{[O]}
+    \item \textit{El que hem menjat}. 1971. \hfill\textbf{[O]}
+\end{itemize}
+
+% =====================================================================
+\chapter{RAG: codis i proves}\label{chap:annex_rag}
+
+Aquest annex recull els codis relacionats amb el sistema RAG que no s'han inclòs al cos de la memòria. Els codis complets i la documentació del procés es troben al repositori del projecte i a la wiki. % TODO: afegir els enllaços al repositori GitHub i a la wiki
+
+% Estil per mostrar correctament els caràcters catalans dins dels llistats
+\lstdefinestyle{catala}{
+    literate=
+        {à}{{\`a}}1 {è}{{\`e}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ï}{{\"i}}1
+        {ò}{{\`o}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ü}{{\"u}}1 {ç}{{\c{c}}}1
+        {À}{{\`A}}1 {È}{{\`E}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ò}{{\`O}}1
+        {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ç}{{\c{C}}}1 {·}{{$\cdot$}}1
+}
+
+\section{Proves atòmiques}\label{sec:proves_atomiques}
+
+Abans d'integrar cada component al sistema complet, s'ha verificat el seu funcionament de manera aïllada amb proves atòmiques: \textit{scripts} breus i autocontinguts que comproven una sola funcionalitat amb unes dades d'entrada controlades i un resultat esperat conegut.
+
+\subsection{Prova de recuperació semàntica amb \textit{embeddings} en català}\label{subsec:prova_embeddings}
+
+Aquesta prova comprova que el model d'\textit{embeddings} \texttt{BAAI/bge-m3} (secció~\ref{subsec:embeddings}), juntament amb Qdrant (secció~\ref{subsec:qdrant}), recupera el fragment correcte a partir d'una pregunta en català. La prova es basa en dos principis:
+
+El llistat~\ref{lst:prova_embeddings} conté 9 fragments de text de 3 temes, i 5 preguntes.
+
+\begin{lstlisting}[language=Python, style=catala, basicstyle=\footnotesize\ttfamily, caption={Prova atòmica de recuperació semàntica amb BGE-M3 i Qdrant.}, label={lst:prova_embeddings}]
+import torch
+from qdrant_client import QdrantClient
+from qdrant_client.models import VectorParams, Distance, PointStruct
+from sentence_transformers import SentenceTransformer
+
+# Fragments inventats d'estil planià: 3 temes x 3 textos
+TEXTOS = [
+    ("paisatge", "La tramuntana neteja el cel de l'Empordà."),
+    ("paisatge", "Amb el vent del nord, la gent dorm malament."),
+    ("paisatge", "La llum de setembre és daurada i serena."),
+    ("cuina", "El pollastre amb llagosta uneix mar i muntanya."),
+    ("cuina", "El suquet vol peix de roca i una picada d'all."),
+    ("cuina", "A la tardor, els rovellons es fan a la brasa."),
+    ("mar", "Els pescadors llegeixen el temps en els núvols."),
+    ("mar", "A l'encesa, les llums atreien les sardines."),
+    ("mar", "Els contrabandistes desembarcaven tabac de nit."),
+]
+# Preguntes amb paraules diferents del fragment correcte (índex)
+PREGUNTES = [
+    ("Què fa que costi agafar el son a la plana?", 1),
+    ("Quin plat barreja carn i marisc?", 3),
+    ("Com saben els mariners si farà mal temps?", 6),
+    ("Com es capturava el peix blau a les fosques?", 7),
+    ("Qui entrava mercaderia d'amagat per la costa?", 8),
+]
+
+model = SentenceTransformer("BAAI/bge-m3", device="cuda",
+                            model_kwargs={"torch_dtype": torch.float16})
+client = QdrantClient("localhost", port=6333)
+if client.collection_exists("prova_pla"):
+    client.delete_collection("prova_pla")
+dim = model.get_sentence_embedding_dimension()
+client.create_collection("prova_pla", vectors_config=VectorParams(
+    size=dim, distance=Distance.COSINE))
+
+textos = [t for _, t in TEXTOS]
+vectors = model.encode(textos, normalize_embeddings=True)
+client.upsert("prova_pla", points=[
+    PointStruct(id=i, vector=v.tolist(), payload={"text": t})
+    for i, (t, v) in enumerate(zip(textos, vectors))])
+
+top1, rr = 0, 0.0
+for pregunta, correcte in PREGUNTES:
+    qv = model.encode(pregunta, normalize_embeddings=True)
+    hits = client.query_points("prova_pla", query=qv.tolist(),
+                               limit=3).points
+    ids = [h.id for h in hits]
+    rang = ids.index(correcte) + 1 if correcte in ids else None
+    top1 += rang == 1
+    rr += 1 / rang if rang else 0
+    print(f"{rang}  {hits[0].score:.3f}  {pregunta}")
+n = len(PREGUNTES)
+print(f"Top-1: {top1}/{n}   MRR@3: {rr / n:.3f}")
+\end{lstlisting}
+
+% =====================================================================
+\chapter{TTS: síntesi i clonació de veu}\label{chap:annex_tts}
+% TODO
+
+% =====================================================================
+\chapter{STT: transcripció d'àudio}\label{chap:annex_stt}
+% TODO
+
+% =====================================================================
+\chapter{Interfície gràfica}\label{chap:annex_interficie}
+% TODO
+
+% =====================================================================
+\chapter{Bot de Telegram}\label{chap:annex_bot}
+
+Aquest annex descriu com s'ha creat, instal·lat i posat en marxa el bot de Telegram (secció~\ref{sec:bot}), i en recull els fragments de codi més rellevants. El codi complet és al repositori del projecte. % TODO: enllaç al repositori GitHub
+
+\section{Codis i desplegament}\label{sec:annex_bot_codis}
+
+\subsection{Creació del bot}
+
+Els bots de Telegram es creen amb el bot oficial \texttt{@BotFather}:
+
+\begin{enumerate}
+    \item A l'aplicació de Telegram, s'obre una conversa amb \texttt{@BotFather} i s'envia l'ordre \texttt{/newbot}.
+    \item Es tria el nom visible del bot i el seu nom d'usuari, que ha d'acabar en \texttt{bot}.
+    \item El BotFather retorna el \textit{token} d'accés a l'API HTTP de Telegram.
+\end{enumerate}
+
+El \textit{token} dona control total sobre el bot i s'ha de tractar com una contrasenya. No s'escriu al codi ni a la documentació: es passa al programa amb una variable d'entorn. Si es filtra, es pot revocar i generar-ne un de nou amb l'ordre \texttt{/revoke} del BotFather.
+
+\subsection{Fitxers i dependències}
+
+El bot s'executa a la carpeta \texttt{ingesta/} de la màquina IA, amb el mateix entorn virtual que els \textit{scripts} d'ingesta. Hi intervenen dos fitxers:
+
+\begin{itemize}
+    \item \texttt{bot\_josep\_pla.py}: el bot de Telegram;
+    \item \texttt{rag\_josep\_pla.py}: el RAG, que el bot executa com a subprocés.
+\end{itemize}
+
+Les dependències del bot, a més de les del RAG, són la biblioteca de Telegram i \texttt{faster-\allowbreak whisper} per a les notes de veu:
+
+\begin{lstlisting}[language=bash, caption={Instal·lació de les dependències del bot.}, label={lst:bot_pip}]
+cd ~/ingesta
+source .venv/bin/activate
+pip install python-telegram-bot faster-whisper
+\end{lstlisting}
+
+\subsection{Configuració}
+
+El bot es configura amb variables d'entorn (taula~\ref{tab:bot_variables}).
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Variables d'entorn del bot.}
+    \label{tab:bot_variables}
+    \begin{tabularx}{\textwidth}{l l X}
+        \hline
+        \textbf{Variable} & \textbf{Per defecte} & \textbf{Funció} \\
+        \hline
+        \texttt{TELEGRAM\_TOKEN} & (obligatòria) & \textit{Token} del bot proporcionat pel BotFather \\
+        \texttt{ALLOWED\_USERS} & (buida) & Identificadors de Telegram autoritzats, separats per comes. Si és buida, el bot és públic \\
+        \texttt{WHISPER\_MODEL} & \texttt{small} & Mida del model de transcripció (\texttt{tiny}, \texttt{base}, \texttt{small}, \texttt{medium}, \texttt{large-v3}) \\
+        \texttt{WHISPER\_DEVICE} & \texttt{cpu} & Dispositiu on s'executa la transcripció (\texttt{cpu} o \texttt{cuda}) \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+El llistat~\ref{lst:bot_config} mostra la resta de paràmetres, definits com a constants al codi: els valors per defecte de cada conversa, els models i modes disponibles, el temps màxim per consulta i la longitud màxima dels missatges.
+
+\begin{lstlisting}[language=Python, style=catala, caption={Paràmetres de configuració del bot.}, label={lst:bot_config}]
+DEFAULTS = {"model": "qwen3:8b", "mode": "mixt", "top": 8, "fonts": 0}
+
+MODELS = [
+    "mistral-small3.2:latest",
+    "gemma3:12b",
+    "qwen3.5:9b",
+    "qwen3.5:27b-q3",
+    "qwen3:8b",
+]
+MODES = {
+    "estricte": "només respon amb el que diuen els textos",
+    "mixt": "textos + coneixement del model",
+    "1a_persona": "respon com si fos el mateix Pla",
+}
+TIMEOUT_S = 600          # temps màxim per pregunta
+TG_MAX = 4000            # Telegram talla a 4096 caràcters
+\end{lstlisting}
+
+\subsection{Fragments de codi rellevants}
+
+\paragraph{Registre dels gestors.} La funció principal crea l'aplicació, registra un gestor per a cada ordre, per als botons, per als missatges de text i per a les notes de veu, i engega el bot en mode \textit{polling}:
+
+\begin{lstlisting}[language=Python, style=catala, caption={Funció principal del bot: registre dels gestors.}, label={lst:bot_main}]
+def main():
+    app = Application.builder().token(TOKEN) \
+                     .concurrent_updates(True).build()
+    app.add_handler(CommandHandler(["start", "help"], start))
+    app.add_handler(CommandHandler("elmeuid", elmeuid))
+    app.add_handler(CommandHandler("config", mostra_config))
+    app.add_handler(CommandHandler("model", set_model))
+    app.add_handler(CommandHandler("mode", set_mode))
+    app.add_handler(CommandHandler("top", set_top))
+    app.add_handler(CommandHandler("reset", reset))
+    app.add_handler(CommandHandler("fonts", set_fonts))
+    app.add_handler(CallbackQueryHandler(
+        boto, pattern=r"^(model|mode|fonts):"))
+    app.add_handler(MessageHandler(
+        filters.TEXT & ~filters.COMMAND, pregunta))
+    app.add_handler(MessageHandler(
+        filters.VOICE | filters.AUDIO, veu))
+    app.run_polling()
+\end{lstlisting}
+
+\paragraph{Transcripció de les notes de veu.} El model de Whisper es carrega la primera vegada que es fa servir i es manté en memòria per a les consultes següents:
+
+\begin{lstlisting}[language=Python, style=catala, caption={Transcripció de les notes de veu amb \texttt{faster-whisper}.}, label={lst:bot_transcriu}]
+def transcriu(path: str) -> str:
+    global _whisper
+    if _whisper is None:
+        from faster_whisper import WhisperModel
+        _whisper = WhisperModel(WHISPER_MODEL, device=WHISPER_DEVICE,
+                                compute_type=WHISPER_COMPUTE)
+    segments, _ = _whisper.transcribe(
+        path,
+        language="ca",
+        vad_filter=True,
+        initial_prompt="Josep Pla, Palafrugell, Calella, Llofriu, l'Empordà.",
+    )
+    return " ".join(s.text.strip() for s in segments).strip()
+\end{lstlisting}
+
+\paragraph{Resposta a una pregunta.} Les consultes al RAG es fan d'una en una, protegides amb un bloqueig. Mentre dura la consulta, una tasca paral·lela mostra l'indicador \textit{escrivint\ldots}. La resposta es neteja, se'n separen les fonts i es divideix en trossos que no superin el límit de Telegram:
+
+\begin{lstlisting}[language=Python, style=catala, caption={Resposta a una pregunta (versió simplificada).}, label={lst:bot_respon}]
+rag_lock = asyncio.Lock()
+
+async def respon(update, context, text):
+    cfg = dict(config(context))
+    if rag_lock.locked():
+        await update.message.reply_text(
+            "Hi ha una altra consulta en curs, et poso a la cua...")
+    async with rag_lock:
+        stop = asyncio.Event()
+        anim = asyncio.create_task(escrivint(update.effective_chat, stop))
+        try:
+            resposta = await consulta_rag(text, cfg)
+        finally:
+            stop.set()
+            await anim
+    resposta, fonts = separa_fonts(resposta)
+    for tros in trosseja(resposta or "(Resposta buida)"):
+        await update.message.reply_text(tros)
+    if fonts:
+        for tros in trosseja("Fonts consultades:\n\n" + fonts):
+            await update.message.reply_text(tros)
+\end{lstlisting}
+
+\subsection{Posada en marxa}
+
+El bot depèn de dos serveis que s'han d'estar executant a la màquina IA:
+
+\begin{itemize}
+    \item \textbf{Qdrant}, en un contenidor Docker amb l'opció \texttt{--restart unless-stopped}, perquè s'iniciï automàticament quan arrenca la màquina (secció~\ref{subsec:qdrant});
+    \item \textbf{Ollama}, que serveix els LLM.
+\end{itemize}
+
+El bot s'executa en segon pla amb \texttt{nohup}, de manera que continua funcionant quan es tanca la sessió SSH des de la qual s'ha llançat. La sortida es desa en un fitxer de registre:
+
+\begin{lstlisting}[language=bash, caption={Posada en marxa i aturada del bot.}, label={lst:bot_run}]
+# Ollama (si no s'executa ja com a servei)
+nohup ollama serve > ~/ollama.log 2>&1 &
+
+# Bot
+cd ~/ingesta
+source .venv/bin/activate
+export TELEGRAM_TOKEN="..."
+export ALLOWED_USERS="..."          # opcional
+nohup python bot_josep_pla.py > ~/bot.log 2>&1 &
+
+# Aturar el bot
+pkill -f bot_josep_pla.py
+\end{lstlisting}
+
+Com que el bot funciona per \textit{polling}, no cal obrir cap port de la màquina IA a Internet. Per treballar-hi des d'un altre ordinador, n'hi ha prou amb una connexió SSH. Si cal accedir al tauler de Qdrant, es fa amb un túnel que redirigeix el port 6333:
+
+\begin{lstlisting}[language=bash, caption={Túnel SSH cap a Qdrant des d'un altre ordinador.}, label={lst:bot_tunel}]
+ssh -L 6333:127.0.0.1:6333 usuari@maquina-ia
+\end{lstlisting}
+
+% TODO (millora possible): executar el bot com a servei de systemd perquè
+% s'iniciï automàticament i es reiniciï si falla.

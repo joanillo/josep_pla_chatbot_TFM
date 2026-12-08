@@ -1,0 +1,135 @@
+\chapter{Resultats}
+\label{cap:resultats}
+
+% =====================================================================
+\section{Corpus resultant}
+\label{sec:res_corpus}
+% TODO: volum, tipus de documents, nombre de chunks
+
+% =====================================================================
+\section{Resultats del RAG}
+\label{sec:res_rag}
+% TODO
+
+\subsection{Comparativa de models LLM locals}
+% TODO
+
+\subsection{Comparativa de paràmetres (\textit{chunking}, \textit{top-k}, \textit{embeddings})}
+% TODO
+
+\subsection{RAG \textit{stateless} vs. \textit{stateful}}
+% TODO
+
+\subsection{Exemples de converses}
+% TODO
+
+% =====================================================================
+\section{Resultats de l'STT}
+\label{sec:res_stt}
+% TODO
+
+% =====================================================================
+\section{Resultats del TTS i la clonació de veu}
+\label{sec:res_tts}
+% TODO
+
+\subsection{Síntesi de veu catalana}
+% TODO
+
+\subsection{Clonació de la veu de Josep Pla: rànquing Bradley-Terry}
+% TODO
+
+% =====================================================================
+\section{Sistema integrat}
+\label{sec:res_sistema}
+
+\subsection{Interfície gràfica en funcionament}
+% TODO
+
+\subsection{Bot de Telegram en funcionament}
+\label{subsec:res_bot}
+
+El bot de Telegram descrit a la secció~\ref{sec:bot} està desplegat a la màquina IA i en funcionament. Qualsevol usuari de Telegram hi pot accedir buscant-lo pel nom, \texttt{@josep\_pla\_bot}, sense instal·lar cap altra aplicació. % TODO: confirmar el nom del bot i si és públic o restringit amb ALLOWED_USERS
+
+En aquest apartat es mostren les funcionalitats principals del bot amb exemples reals d'ús.
+
+\subsubsection{Inici i configuració}
+
+En iniciar la conversa (\texttt{/start}), el bot mostra un missatge d'ajuda amb les ordres disponibles, els models, els modes i els nivells de fonts, i hi marca l'opció activa (figura~\ref{fig:bot_ajuda}, esquerra). Les ordres \texttt{/model}, \texttt{/mode} i \texttt{/fonts} mostren un teclat de botons que permet canviar la configuració amb un sol toc (figura~\ref{fig:bot_ajuda}, dreta).
+
+% TODO: captures de pantalla del mòbil
+\begin{figure}[htbp]
+    \centering
+    % \includegraphics[width=0.4\textwidth]{imagenes/bot_ajuda.png}
+    \fbox{\parbox[c][5cm][c]{0.4\textwidth}{\centering Captura: missatge d'ajuda (\texttt{/start})}}
+    \hfill
+    % \includegraphics[width=0.4\textwidth]{imagenes/bot_botons.png}
+    \fbox{\parbox[c][5cm][c]{0.4\textwidth}{\centering Captura: tria del model amb botons (\texttt{/model})}}
+    \caption{Missatge d'ajuda del bot (esquerra) i tria del model amb un teclat de botons (dreta).}
+    \label{fig:bot_ajuda}
+\end{figure}
+
+\subsubsection{Pregunta escrita}
+
+La figura~\ref{fig:bot_pregunta} mostra una pregunta escrita i la resposta del bot amb la configuració per defecte (model \texttt{qwen3:8b}, mode \texttt{mixt}, 8 fragments). Amb l'opció \texttt{/fonts 1}, el bot envia a continuació un segon missatge amb la referència de cada fragment utilitzat per generar la resposta.
+
+% TODO: captura d'una pregunta escrita amb la resposta i les fonts
+\begin{figure}[htbp]
+    \centering
+    % \includegraphics[width=0.4\textwidth]{imagenes/bot_pregunta.png}
+    \fbox{\parbox[c][6cm][c]{0.4\textwidth}{\centering Captura: pregunta escrita, resposta i fonts}}
+    \caption{Pregunta escrita al bot, amb la resposta i les fonts consultades (\texttt{/fonts 1}).}
+    \label{fig:bot_pregunta}
+\end{figure}
+
+\subsubsection{Pregunta per nota de veu}
+
+Quan l'usuari envia una nota de veu, el bot primer retorna la transcripció («He entès: \ldots») i després la resposta (figura~\ref{fig:bot_veu}). L'usuari pot comprovar així si la pregunta s'ha entès correctament.
+
+% TODO: captura d'una nota de veu amb la transcripció i la resposta
+\begin{figure}[htbp]
+    \centering
+    % \includegraphics[width=0.4\textwidth]{imagenes/bot_veu.png}
+    \fbox{\parbox[c][6cm][c]{0.4\textwidth}{\centering Captura: nota de veu, transcripció i resposta}}
+    \caption{Pregunta per nota de veu: el bot mostra la transcripció abans de respondre.}
+    \label{fig:bot_veu}
+\end{figure}
+
+\subsubsection{Comparació de modes}
+
+Una de les utilitats del bot és comparar com canvia la resposta segons el mode. La taula~\ref{tab:bot_modes_exemple} recull la resposta a una mateixa pregunta en els tres modes.
+
+% TODO: omplir amb una pregunta i respostes reals (resumides)
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Resposta del bot a la mateixa pregunta en els tres modes (model \texttt{qwen3:8b}, \textit{top-k} = 8).}
+    \label{tab:bot_modes_exemple}
+    \begin{tabularx}{\textwidth}{l X}
+        \hline
+        \multicolumn{2}{l}{\textbf{Pregunta}: \textit{[pregunta]}} \\
+        \hline
+        \texttt{estricte} & \textit{[resposta]} \\
+        \texttt{mixt} & \textit{[resposta]} \\
+        \texttt{1a\_persona} & \textit{[resposta]} \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Observacions}
+
+% TODO: completar amb les observacions reals de l'ús del bot. Possibles aspectes:
+%  - temps de resposta típic per model (o remetre a la secció 4.5.3)
+%  - qualitat de la transcripció de les notes de veu (noms propis, topònims)
+%  - casos en què el mode estricte respon que no té informació
+%  - comportament de la cua quan hi ha dues consultes simultànies
+%  - nombre d'usuaris / consultes, si el bot ha estat obert a altres usuaris
+
+\subsection{Temps de resposta i consum de recursos}
+\label{subsec:res_temps}
+% TODO
+
+% =====================================================================
+\section{Discussió dels resultats}
+\label{sec:res_discussio}
+% TODO

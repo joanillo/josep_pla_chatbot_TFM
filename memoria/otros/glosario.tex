@@ -1,0 +1,260 @@
+% =====================================================================
+% Glossari del TFM: chatbot conversacional sobre l'obra de Josep Pla
+% Es carrega al preàmbul de Documento_maestro.tex amb \input{otros/glosario}
+% Paquet: glossaries [toc,nonumberlist]
+% =====================================================================
+
+\makeglossaries
+
+% --- A -------------------------------------------------------------
+
+\newglossaryentry{agent}{
+    name={agent (IA agèntica)},
+    sort={agent},
+    description={Sistema basat en un LLM que, a més de generar text, pot decidir executar accions o fer servir eines externes (per exemple, consultar el RAG) per resoldre una petició. En aquest treball, el bot de Telegram actua com a agent que consulta el RAG}
+}
+
+\newglossaryentry{alucinacio}{
+    name={al·lucinació},
+    sort={allucinacio},
+    description={Resposta d'un LLM que és incorrecta o inventada però que es presenta amb aparença versemblant. Reduir-les és una de les motivacions principals del RAG}
+}
+
+\newglossaryentry{avatar}{
+    name={avatar},
+    description={Representació visual (imatge o animació) que dona cara al \textit{chatbot} a la interfície gràfica. En aquest treball, representa Josep Pla}
+}
+
+% --- B -------------------------------------------------------------
+
+\newglossaryentry{bdvectorial}{
+    name={base de dades vectorial},
+    description={Base de dades especialitzada a emmagatzemar vectors (\textit{embeddings}) i a cercar-ne els més semblants a un vector de consulta. També s'anomena base de dades semàntica}
+}
+
+% --- C -------------------------------------------------------------
+
+\newglossaryentry{chatbot}{
+    name={\textit{chatbot}},
+    sort={chatbot},
+    description={Programa que manté una conversa amb un usuari en llenguatge natural, per escrit o de viva veu}
+}
+
+\newglossaryentry{chatmemory}{
+    name={\textit{Chat Memory Store}},
+    sort={Chat Memory Store},
+    description={Magatzem on es desa l'historial de la conversa d'una sessió perquè el sistema pugui tenir en compte els torns anteriors en generar la resposta següent}
+}
+
+\newglossaryentry{chunk}{
+    name={\textit{chunk} / \textit{chunking}},
+    sort={chunk},
+    description={Fragment de text en què es divideix un document abans de vectoritzar-lo (\textit{chunk}), i procés de fer aquesta divisió (\textit{chunking} o \textit{split}). La mida i el solapament dels fragments influeixen en la qualitat de la recuperació}
+}
+
+\newglossaryentry{clonacio}{
+    name={clonació de veu},
+    description={Tècnica de síntesi de veu que genera parla amb el timbre i les característiques d'una persona concreta a partir d'una o poques mostres d'àudio d'aquesta persona}
+}
+
+\newglossaryentry{context}{
+    name={context},
+    description={Conjunt d'informació que es proporciona al LLM juntament amb la pregunta: fragments recuperats, historial de conversa i instruccions. El LLM genera la resposta a partir d'aquest context}
+}
+
+\newglossaryentry{corpus}{
+    name={corpus},
+    description={Col·lecció de documents (textos, transcripcions, resums, etc.) que constitueix la base de coneixement del sistema RAG}
+}
+
+\newglossaryentry{cosinus}{
+    name={similitud del cosinus},
+    sort={similitud del cosinus},
+    description={Mesura de semblança entre dos vectors basada en l'angle que formen. És la mesura habitual per comparar \textit{embeddings} en la fase de recuperació}
+}
+
+% --- D -------------------------------------------------------------
+
+\newglossaryentry{dataaugmentation}{
+    name={\textit{data augmentation}},
+    sort={data augmentation},
+    description={Ampliació d'un conjunt de dades amb material generat artificialment. En aquest treball, consisteix a generar resums i comentaris de text de l'obra de Pla amb LLM frontera, davant la manca d'una versió digitalitzada de l'obra}
+}
+
+% --- E -------------------------------------------------------------
+
+\newglossaryentry{embedding}{
+    name={\textit{embedding}},
+    sort={embedding},
+    description={Representació d'un text com a vector numèric de dimensió fixa, de manera que textos amb significat semblant tenen vectors propers. Es generen amb models d'\textit{embeddings}. Si el corpus és de llengua catalana, el model d'\textit{embeddings} ha de ser per al català.}
+}
+
+% --- F -------------------------------------------------------------
+
+
+% --- G -------------------------------------------------------------
+
+\newglossaryentry{gpu}{
+    name={GPU},
+    description={\textit{Graphics Processing Unit}. Processador especialitzat en càlcul paral·lel, imprescindible per executar models d'IA en local amb un temps de resposta raonable}
+}
+
+% --- I -------------------------------------------------------------
+
+\newglossaryentry{ingesta}{
+    name={ingesta},
+    description={Fase \textit{offline} del RAG en què els documents del corpus es processen, es fragmenten, es vectoritzen i s'emmagatzemen a la base de dades vectorial}
+}
+
+% --- L -------------------------------------------------------------
+
+\newglossaryentry{llm}{
+    name={LLM},
+    description={\textit{Large Language Model}. Model de llenguatge de grans dimensions, basat en l'arquitectura \textit{Transformer}, capaç de comprendre i generar text en llenguatge natural}
+}
+
+\newglossaryentry{llmfrontera}{
+    name={LLM frontera},
+    description={LLM comercial de l'estat de l'art, de grans dimensions i accessible normalment com a servei al núvol. En aquest treball s'ha utilitzat per a la \textit{data augmentation}, per a l'ajuda a la programació, i per a múltiples tasques tangencials i secundàries.}
+}
+
+\newglossaryentry{llmlocal}{
+    name={LLM local},
+    description={LLM de pesos oberts que s'executa en el maquinari propi, sense dependre de serveis externs}
+}
+
+% --- M -------------------------------------------------------------
+
+
+% --- O -------------------------------------------------------------
+
+\newglossaryentry{ocr}{
+    name={OCR},
+    description={\textit{Optical Character Recognition}. Reconeixement òptic de caràcters: conversió d'imatges de text (documents escanejats, PDF d'imatge) en text editable}
+}
+
+\newglossaryentry{offlineonline}{
+    name={\textit{offline} / \textit{online}},
+    sort={offline},
+    description={En el RAG, la fase \textit{offline} és la preparació prèvia del corpus (ingesta), i la fase \textit{online} és la que s'executa en temps real en cada consulta de l'usuari}
+}
+
+% --- P -------------------------------------------------------------
+
+\newglossaryentry{prompt}{
+    name={\textit{prompt}},
+    sort={prompt},
+    description={Text d'entrada que es dona a un LLM, amb les instruccions, el context i la pregunta, a partir del qual el model genera la resposta}
+}
+
+\newglossaryentry{prompttripartit}{
+    name={\textit{prompt} tripartit},
+    sort={prompt tripartit},
+    description={\textit{Prompt} del RAG \textit{stateful} format per tres parts: les instruccions del sistema, el context recuperat de Qdrant i l'historial de la conversa juntament amb la pregunta actual}
+}
+
+% --- Q -------------------------------------------------------------
+
+\newglossaryentry{qa}{
+    name={QA},
+    description={\textit{Question Answering}. Tasca de respondre automàticament preguntes formulades en llenguatge natural}
+}
+
+\newglossaryentry{qdrant}{
+    name={Qdrant},
+    description={Base de dades vectorial de codi obert utilitzada en aquest treball per emmagatzemar els \textit{embeddings} del corpus i fer-hi cerques semàntiques. Hi ha alternatives a utilitzar Qdrant com a base de dades semàntica.}
+}
+
+\newglossaryentry{quantitzacio}{
+    name={quantització},
+    description={Tècnica que redueix la precisió numèrica dels pesos d'un model (per exemple, de 16 a 4 bits) per reduir-ne la memòria i accelerar-ne l'execució, a canvi d'una petita pèrdua de qualitat. Fa possible executar LLM en maquinari domèstic}
+}
+
+\newglossaryentry{querycontext}{
+    name={reformulació de la consulta},
+    sort={reformulacio de la consulta},
+    description={(\textit{Query Contextualization}). Pas del RAG \textit{stateful} en què el LLM reescriu la pregunta de l'usuari, tenint en compte l'historial, perquè sigui autònoma i comprensible sense la resta de la conversa abans de fer la recuperació}
+}
+
+% --- R -------------------------------------------------------------
+
+\newglossaryentry{rag}{
+    name={RAG},
+    description={\textit{Retrieval-Augmented Generation}. Generació augmentada per recuperació: arquitectura en què es recuperen els fragments més rellevants d'una col·lecció documental i es proporcionen al LLM com a context per generar la resposta}
+}
+
+\newglossaryentry{retrieval}{
+    name={\textit{retrieval}},
+    sort={retrieval},
+    description={Recuperació d'informació (\textit{Information Retrieval}, IR): pas del RAG en què es cerquen a la base de dades vectorial els fragments més semblants a la consulta}
+}
+
+% --- S -------------------------------------------------------------
+
+\newglossaryentry{stateless}{
+    name={\textit{stateless} / \textit{stateful}},
+    sort={stateless},
+    description={Un sistema \textit{stateless} tracta cada consulta de manera independent, sense memòria. Un sistema \textit{stateful} conserva l'estat de la conversa i té en compte els torns anteriors}
+}
+
+\newglossaryentry{stt}{
+    name={STT},
+    description={\textit{Speech-to-Text}. Reconeixement automàtic de la parla: conversió d'àudio parlat en text}
+}
+
+% --- T -------------------------------------------------------------
+
+\newglossaryentry{telegram}{
+    name={bot de Telegram},
+    sort={bot de Telegram},
+    description={Programa que interactua amb els usuaris a través de l'aplicació de missatgeria Telegram. En aquest treball, és una via d'accés al \textit{chatbot}}
+}
+
+\newglossaryentry{token}{
+    name={\textit{token}},
+    sort={token},
+    description={Unitat mínima de text (paraula, part de paraula o signe) amb què treballa un LLM. La longitud del context i el cost de càlcul es mesuren en \textit{tokens}}
+}
+
+\newglossaryentry{topk}{
+    name={\textit{top-k}},
+    sort={top-k},
+    description={Nombre de fragments més semblants que es recuperen de la base de dades vectorial per a cada consulta}
+}
+
+\newglossaryentry{tts}{
+    name={TTS},
+    description={\textit{Text-to-Speech}. Síntesi de veu: generació d'àudio parlat a partir d'un text}
+}
+
+% --- V -------------------------------------------------------------
+
+\newglossaryentry{venv}{
+    name={\textit{venv}},
+    sort={venv},
+    description={Entorn virtual de Python: directori aïllat amb el seu propi intèrpret i les seves llibreries, que evita conflictes de dependències entre els diferents mòduls del projecte}
+}
+
+\newglossaryentry{vocoder}{
+    name={\textit{vocoder}},
+    sort={vocoder},
+    description={Component d'un sistema TTS que converteix una representació acústica intermèdia (com un espectrograma) en la forma d'ona de l'àudio final}
+}
+
+% --- W -------------------------------------------------------------
+
+\newglossaryentry{wer}{
+    name={WER},
+    description={\textit{Word Error Rate}. Taxa d'error per paraula: mètrica estàndard per avaluar sistemes STT, calculada a partir de les paraules substituïdes, eliminades i inserides respecte a una transcripció de referència}
+}
+
+\newglossaryentry{whisper}{
+    name={Whisper},
+    description={Família de models de reconeixement automàtic de la parla (STT) multilingües i de pesos oberts, desenvolupada per OpenAI}
+}
+
+\newglossaryentry{zeroshot}{
+    name={\textit{zero-shot} / \textit{few-shot}},
+    sort={zero-shot},
+    description={Capacitat d'un model de fer una tasca sense exemples específics (\textit{zero-shot}) o amb molt pocs exemples (\textit{few-shot}). En clonació de veu, indica si cal reentrenar el model o n'hi ha prou amb una mostra breu de la veu}
+}

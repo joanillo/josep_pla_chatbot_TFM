@@ -1,0 +1,12 @@
+\noindent \begin{center}
+\section*{Resumen}
+\par\end{center}
+
+Este Trabajo de Fin de Máster presenta el diseño y la implementación de un \textit{chatbot conversacional sobre la vida y la obra de Josep Pla}. El sistema funciona íntegramente con modelos de inteligencia artificial ejecutados en local. Su primer objetivo es ser una herramienta de divulgación de la obra de Josep Pla, pero con la visión de que pueda extenderse a cualquier otro autor y en cualquier lengua. El núcleo del sistema es una arquitectura de generación aumentada por recuperación (RAG) que funciona en dos fases. En la fase de ingesta (\textit{offline}), el corpus documental está formado por textos, entrevistas, material audiovisual y material digitalizado, y se ha ampliado con resúmenes y comentarios de texto generados por LLM frontera, puesto que no se dispone de la obra digitalizada. Este corpus se fragmenta, se vectoriza, y se almacena en la base de datos vectorial Qdrant. En la fase de consulta (\textit{online}), se recuperan los fragmentos relevantes y se genera la respuesta con LLM locales. Existe una versión \textit{stateless} y una versión \textit{stateful}; esta última incorpora una memoria de sesión y la reformulación contextual de la consulta, de modo que se pueden mantener conversaciones coherentes de varios turnos.
+
+El sistema se completa con una capa de voz. En la fase de entrada, el modelo Whisper transcribe las preguntas orales del usuario. En la fase de salida, como respuesta oral se estudian la síntesis de voz en catalán y la clonación de voz, con el objetivo de reproducir la voz del propio Josep Pla. Se evalúa el RAG comparando distintos modelos y parámetros. Finalmente, el sistema se ofrece al usuario a través de una interfaz gráfica con un avatar de Josep Pla, y de un bot de Telegram que actúa como agente capaz de consultar el RAG.
+
+\vspace{0.5cm}
+\begin{flushleft}
+\textbf{Palabras clave}: Josep Pla, RAG, LLM locales, \textit{embeddings} en catalán, Qdrant, bases de datos vectoriales, bases de datos semánticas, Whisper, transcripción de voz, STT, síntesis de voz, TTS, clonación de voz, \textit{chatbot} conversacional, \textit{voice chatbot}, traducción automática, QA (\textit{Question Answering}), IR (\textit{Information Retrieval})
+\end{flushleft}

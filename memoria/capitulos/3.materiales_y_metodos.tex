@@ -1,0 +1,899 @@
+\chapter{Materials i mètodes}
+\label{cap:materials_metodes}
+
+% =====================================================================
+\section{Arquitectura general del sistema}
+\label{sec:arquitectura}
+% TODO
+
+\subsection{Visió de conjunt: RAG + STT + TTS + interfície}
+% TODO
+
+\subsection{Flux de treball complet d'una consulta (veu $\rightarrow$ text $\rightarrow$ resposta $\rightarrow$ veu)}
+% TODO
+
+% =====================================================================
+\section{Materials}
+\label{sec:materials}
+% TODO
+
+\subsection{La màquina IA (maquinari)}
+\label{subsec:maquina_ia}
+
+Tot el sistema (ingesta, base de dades vectorial, LLM, STT, TTS i interfície) s'executa en local en un únic ordinador de sobretaula, que en aquest treball anomenem \textit{la màquina IA} (figura~\ref{fig:maquina_ia}). Es tracta d'un PC de gamma mitjana, d'ús domèstic, i no d'un servidor específic per a IA. Aquesta decisió és deliberada: un dels objectius del treball és comprovar si un maquinari a l'abast d'un usuari individual és suficient per a un sistema conversacional d'aquest tipus.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{imagenes/maquina_ia.jpg}
+    \caption{La màquina IA utilitzada en aquest treball, amb la targeta gràfica NVIDIA GeForce RTX 5060 Ti visible a l'interior.}
+    \label{fig:maquina_ia}
+\end{figure}
+
+La taula~\ref{tab:maquina_ia} en resumeix les característiques principals.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Característiques de la màquina IA.}
+    \label{tab:maquina_ia}
+    \begin{tabularx}{\textwidth}{l X}
+        \hline
+        \textbf{Component} & \textbf{Característiques} \\
+        \hline
+        Processador (CPU) & AMD Ryzen 7 5800X (8 nuclis, 16 fils) \\
+        Targeta gràfica (GPU) & NVIDIA GeForce RTX 5060 Ti (arquitectura Blackwell), 180\,W \\
+        Memòria de la GPU (VRAM) & 16\,GB GDDR7 \\
+        Memòria del sistema (RAM) & 32\,GB DDR4 \\
+        Emmagatzematge & SSD de 2\,TB \\
+        Sistema operatiu & Linux Mint 22.3 \\
+        Controlador NVIDIA & 595.91.07 \\
+        CUDA & 13.2 \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Els aspectes del maquinari més rellevants per al treball són:
+
+\begin{itemize}
+    \item \textbf{La GPU és el component crític.} Els LLM, els models d'\textit{embeddings}, Whisper i els models de TTS s'executen a la GPU mitjançant CUDA. Sense GPU, els temps de resposta no serien acceptables per a un sistema conversacional.
+    \item \textbf{Els 16\,GB de VRAM limiten la mida dels models.} La memòria de la GPU determina quins LLM es poden carregar i amb quina precisió. Per aquest motiu, s'utilitzen models de mida petita i mitjana, sovint quantitzats (vegeu la secció~\ref{subsec:models}).
+    \item \textbf{Els models han de conviure a la mateixa GPU.} En el flux complet d'una consulta (secció~\ref{sec:arquitectura}) intervenen diversos models: STT, \textit{embeddings}, LLM i TTS. Cal gestionar la VRAM de manera que hi càpiguen alhora, o bé carregar-los i descarregar-los segons calgui, amb el cost de temps que això comporta.
+    \item \textbf{La CPU i la RAM} s'encarreguen de les tasques auxiliars: preprocessament dels documents, la base de dades Qdrant, la interfície gràfica i el bot de Telegram.
+    \item \textbf{L'SSD} emmagatzema els pesos dels models (que poden ocupar desenes de gigabytes en total), el corpus documental, els àudios i la base de dades vectorial.
+\end{itemize}
+
+La figura~\ref{fig:nvidia_smi} mostra l'estat de la GPU en repòs, obtingut amb l'ordre \texttt{nvidia-smi}. En aquest estat, la GPU consumeix uns 12\,W i té ocupats uns 0,8\,GB de VRAM per l'entorn gràfic del sistema operatiu, de manera que en queden uns 15\,GB disponibles per als models.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{imagenes/nvidia-smi.png}
+    \caption{Sortida de l'ordre \texttt{nvidia-smi} a la màquina IA en repòs: versió del controlador i de CUDA, consum (12\,W de 180\,W) i memòria ocupada (792\,MiB de 16.311\,MiB).}
+    \label{fig:nvidia_smi}
+\end{figure}
+
+\subsection{Entorn de programari (SO, \textit{venv}, docker, llibreries, GitHub, wiki)}
+% TODO
+
+\subsection{Models utilitzats (LLM, \textit{embeddings}, Whisper, TTS)}
+\label{subsec:models}
+% TODO
+
+% =====================================================================
+\section{Corpus documental}
+\label{sec:corpus}
+
+\subsection{Subconjunt d'interès del corpus documental}
+\label{subsec:subconjunt}
+
+L'obra de Josep Pla és d'una extensió excepcional: la seva \textit{Obra completa} supera els quaranta volums i les 30.000 pàgines, i abasta gèneres tan diversos com el dietari, la biografia, el llibre de viatges, la crònica política, la narrativa o l'assaig. Pretendre que el sistema RAG cobreixi tota aquesta producció no és viable en el marc d'un TFM, per tres motius:
+
+\begin{itemize}
+    \item \textbf{Disponibilitat i cost de preparació del corpus.} Com que no es disposa de l'obra digitalitzada, el corpus es construeix en bona part mitjançant \textit{data augmentation} amb LLM frontera (secció~\ref{subsec:data_augmentation}). Aquest procés requereix temps i revisió per a cada obra, i per tant cal limitar-ne el nombre.
+    \item \textbf{Coherència temàtica.} Un corpus centrat en uns quants eixos temàtics permet que la base de dades vectorial contingui informació densa i relacionada sobre aquests temes, cosa que millora la qualitat de la recuperació i redueix el soroll.
+    \item \textbf{Avaluació.} Un domini acotat facilita dissenyar un conjunt de preguntes de prova representatiu i comprovar si les respostes del sistema són correctes.
+\end{itemize}
+
+Per aquest motiu, s'ha delimitat un subconjunt de l'obra de Pla centrat en quatre eixos temàtics, amb un focus geogràfic clar en Catalunya i, sobretot, en l'Empordà:
+
+\begin{enumerate}
+    \item \textbf{Antropologia}: la gent del país, la seva mentalitat, l'economia del mas, el món pagès i el món mariner, i els tipus humans que Pla retrata.
+    \item \textbf{Costumisme}: la vida quotidiana dels pobles, les festes, el casino, el cafè, el contraban, la família i les relacions socials.
+    \item \textbf{Gastronomia}: la cuina catalana i empordanesa, els productes de la terra i del mar, i la concepció de la cuina com a expressió del país.
+    \item \textbf{Paisatge i geografia}: la descripció del territori (Catalunya i l'Empordà), les estacions, la llum, la costa i l'interior, i els canvis que experimenta el país al llarg del segle XX.
+\end{enumerate}
+
+Aquests eixos són alhora els més característics de la prosa de Pla i els que tenen més interès divulgatiu per a un públic general. La taula~\ref{tab:subcorpus} recull les obres seleccionades i els eixos temàtics que cobreix cadascuna.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Obres de Josep Pla seleccionades per al corpus i eixos temàtics que cobreixen (A: antropologia; C: costumisme; G: gastronomia; P: paisatge i geografia).}
+    \label{tab:subcorpus}
+    \begin{tabularx}{\textwidth}{X l c c c c}
+        \hline
+        \textbf{Obra} & \textbf{Gènere} & \textbf{A} & \textbf{C} & \textbf{G} & \textbf{P} \\
+        \hline
+        \multicolumn{6}{l}{\textbf{Nucli del corpus}} \\
+        \textit{El quadern gris} & Dietari & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+        \textit{Notes del capvesprol} & Dietari & $\bullet$ & & & $\bullet$ \\
+        \textit{Notes disperses} & Dietari & $\bullet$ & & & $\bullet$ \\
+        \hline
+        \multicolumn{6}{l}{\textbf{Paisatge i geografia}} \\
+        \textit{Les hores} & Prosa descriptiva & & & & $\bullet$ \\
+        \textit{Viatge en autobús} & Llibre de viatges & $\bullet$ & $\bullet$ & & $\bullet$ \\
+        \textit{Cadaqués} & Monografia & $\bullet$ & $\bullet$ & & $\bullet$ \\
+        \textit{La Costa Brava} & Guia & & $\bullet$ & & $\bullet$ \\
+        \textit{El meu país} & Prosa assagística & $\bullet$ & & & $\bullet$ \\
+        \textit{Guia de Catalunya} & Guia & & & & $\bullet$ \\
+        \textit{Viatge a la Catalunya Vella} & Llibre de viatges & $\bullet$ & $\bullet$ & & $\bullet$ \\
+        \textit{En mar} & Llibre de viatges & & & & $\bullet$ \\
+        \hline
+        \multicolumn{6}{l}{\textbf{Antropologia i costumisme}} \\
+        \textit{Els pagesos} & Narrativa & $\bullet$ & $\bullet$ & $\bullet$ & \\
+        \textit{El pagès i el seu món} & Assaig & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+        \textit{El campanaret} & Narrativa & $\bullet$ & $\bullet$ & & \\
+        \textit{El carrer estret} & Novel·la & $\bullet$ & $\bullet$ & & \\
+        \textit{Aigua de mar} & Narrativa & & $\bullet$ & $\bullet$ & $\bullet$ \\
+        \textit{Bodegó amb peixos} & Narrativa & & $\bullet$ & $\bullet$ & \\
+        \textit{Contraban} & Narrativa & $\bullet$ & $\bullet$ & & \\
+        \textit{Retrats de passaport} & Retrats & $\bullet$ & & & \\
+        \textit{Homenots} (quatre sèries) & Retrats & $\bullet$ & & & \\
+        \hline
+        \multicolumn{6}{l}{\textbf{Gastronomia}} \\
+        \textit{El que hem menjat} & Assaig gastronòmic & & $\bullet$ & $\bullet$ & \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Nucli del corpus}
+
+L'eix central del corpus és \textit{El quadern gris} (1966), el dietari dels anys 1918 i 1919 situat entre Palafrugell, Llofriu i Barcelona. És l'obra més coneguda de Pla i, per a aquest treball, la més rica, ja que hi apareixen els quatre eixos temàtics: la vida del poble, els pagesos, la família, el casino, el menjar, el clima i el paisatge. S'hi afegeixen \textit{Notes disperses} i \textit{Notes del capvesprol} (1979), que aporten la mirada de l'autor en la maduresa i la vellesa, des del mas de Llofriu, amb una reflexió constant sobre el paisatge, la memòria i la transformació del país.
+
+Hem de tenir en compte que llibres com \textit{El pagès i el seu món}, \textit{El campanaret} i \textit{El carrer estret} formen part de \textit{Els pagesos}, però els hem volgut separar per la seva rellevància en el corpus.
+
+\subsubsection{Paisatge i geografia}
+
+Per a l'eix paisatgístic i geogràfic s'han seleccionat obres que descriuen el territori de manera directa. \textit{Les hores} reuneix proses sobre les estacions, la llum i el paisatge empordanès, i és especialment útil per respondre preguntes descriptives. \textit{Viatge en autobús} és un recorregut per l'Empordà que combina geografia, retrats de gent i costums. \textit{Cadaqués} (1947) és una monografia sobre el poble, el seu paisatge i els seus habitants. \textit{La Costa Brava}, que té l'origen en la \textit{Guía de la Costa Brava} publicada en castellà el 1941, és una guia geogràfica i humana del litoral. Finalment, \textit{El meu país} i la \textit{Guia de Catalunya} permeten ampliar l'abast geogràfic a la resta de Catalunya més enllà de l'Empordà.
+
+\subsubsection{Antropologia i costumisme}
+
+\textit{Els pagesos} és l'obra clau per a l'eix antropològic: tracta el món rural, l'economia del mas i la mentalitat pagesa. El món dels pescadors, la mar i la vida a la costa apareixen a \textit{Aigua de mar} i a \textit{Bodegó amb peixos}, mentre que \textit{Contraban} documenta una activitat molt arrelada a la costa empordanesa. \textit{El carrer estret}, l'única novel·la de la selecció, és un retrat costumista de la vida d'un poble petit. Per últim, \textit{Retrats de passaport} i les quatre sèries d'\textit{Homenots} aporten un gran nombre de personatges, molts d'ells empordanesos, i són útils per a les preguntes sobre persones i tipus humans.
+
+\subsubsection{Gastronomia}
+
+L'obra de referència per a l'eix gastronòmic és \textit{El que hem menjat} (1972), on Pla tracta la cuina catalana i empordanesa, els productes, els plats i la seva concepció de la cuina com a expressió del país. Existeix també una versió en castellà, \textit{Lo que hemos comido}. Aquesta obra es complementa amb els fragments gastronòmics d'\textit{El quadern gris}, \textit{Els pagesos} i \textit{Aigua de mar}, on el menjar apareix integrat en la vida quotidiana.
+
+\par
+Els tipus de documents que recollirem seran de tres tipus, i així ho farem constar en les metadades de la base de dades vectorial, doncs interessarà diferenciar el seu caràcter:
+
+\begin{itemize}
+    \item \textbf{context.} Són documents que fan referència al personatge, a l'obra en general, provinents d'entrevistes, articles,...
+    \item \textbf{obra.} Són documents provinents de la digitalització de l'obra. Hi ha una petita mostra representativa de llibres digitalitzats amb finalitats acadèmiques.
+    \item \textbf{obra\_llm.} Són documents creats pels LLM frontera que fan resums i comentaris de text sobre les obres que estem considerant. Conceptualment s'anomena \textit{augmentació de la informació}, doncs els LLM comercials tenen un coneixement gran de l'obra de Josep Pla.
+\end{itemize}
+
+Finalment, cal recordar que l'obra de Pla no és de domini públic. L'ús que se'n fa en aquest treball és estrictament acadèmic, el sistema s'executa en local i el corpus està format majoritàriament per resums, comentaris, articles i transcripcions. La reproducció dels textos originals té finalitat acadèmica. Si en el futur el sistema s'hagués de fer accessible públicament, caldria consultar-ho amb els titulars dels drets (Edicions Destino i la Fundació Josep Pla).
+
+
+\subsection{Recol·lecció de documents}
+\label{subsec:recollecio}
+
+Un cop delimitat el subconjunt d'interès, el pas següent és reunir els documents que formaran el corpus del RAG. Aquesta recol·lecció s'ha fet amb dos objectius complementaris:
+
+\begin{itemize}
+    \item reunir informació sobre Josep Pla i el seu llegat: biografia, entrevistes, documentals, estudis i articles (és a dir, el context);
+    \item disposar d'informació de l'obra mateixa, centrada en les obres seleccionades.
+\end{itemize}
+
+Com que no es disposa de l'obra de Pla digitalitzada, el segon objectiu s'ha cobert principalment amb \textit{data augmentation}: resums i comentaris de text generats per un LLM frontera. Com a complement, s'ha digitalitzat per OCR una petita mostra representativa de l'obra original, amb finalitat estrictament acadèmica.
+
+Cada document s'etiqueta amb una de les tres categories de contingut definides a la secció~\ref{subsec:subconjunt}. Aquesta etiqueta es guarda com a metadada a la base de dades vectorial:
+
+\begin{itemize}
+    \item \textbf{[C] Context} (\texttt{context}): documents sobre l'autor i la seva obra en general.
+    \item \textbf{[OLLM] Obra resumida i comentada amb un LLM} (\texttt{obra\_llm}): resums i comentaris de text generats amb Claude.
+    \item \textbf{[O] Obra digitalitzada} (\texttt{obra}): textos originals de Pla convertits a text per OCR.
+\end{itemize}
+
+En total, el corpus està format per 76 documents. La taula~\ref{tab:resum-colleccio} de l'annex~\ref{chap:recollecio-documents} en mostra el desglossament per tipus de font i categoria, i el mateix annex en conté l'inventari complet. A continuació es descriu la metodologia seguida per a cada tipus de font.
+
+\subsubsection{Cerca a la web}
+
+S'ha fet una cerca a la web de pàgines amb informació fiable sobre Pla. S'han seleccionat documents del tipus:
+
+\begin{itemize}
+    \item fonts de referència biogràfica, com l'entrada de l'Associació d'Escriptors en Llengua Catalana i l'article de la Viquipèdia;
+    \item entrevistes històriques en premsa, com la de Montserrat Roig a \textit{Destino} (1972), i la de Mary Merida a \textit{ABC} (1975);
+    \item articles de divulgació relacionats amb els eixos temàtics del corpus, com el dels viatges de Pla pel Collsacabra.
+\end{itemize}
+
+\subsubsection{Cerca de vídeos}
+
+La font més nombrosa del corpus són els vídeos: 32 documents. S'han cercat a YouTube i als arxius en línia de RTVE i 3Cat amb un doble criteri: recuperar la veu del mateix Pla i recollir la visió dels estudiosos actuals de la seva obra. Els vídeos seleccionats es poden agrupar en quatre tipus:
+
+\begin{itemize}
+    \item \textbf{Entrevistes a Josep Pla}: la de Carles Sentís a \textit{Giravolt} (TVE, 1974), la de Joaquín Soler Serrano a \textit{A fondo} (TVE, 1976) i la de Jordi Busquets al programa \textit{Miramar} (1980). Són les fonts més valuoses, perquè hi parla el mateix autor. A més, proporcionen les mostres de veu que es fan servir per a la clonació (secció~\ref{sec:tts}).
+    \item \textbf{Documentals i reportatges} sobre la vida i l'obra de Pla: \textit{Imprescindibles} (RTVE), \textit{Josep Pla i l'Empordà} (TV3), \textit{Josep Pla, viatger}, etc.
+    \item \textbf{Conferències, debats i pòdcasts} sobre obres concretes, especialment \textit{El quadern gris} i \textit{El carrer estret}.
+    \item \textbf{Presentacions i entrevistes sobre la biografia} \textit{Un cor furtiu. Vida de Josep Pla}, de Xavier Pla (2024), que incorporen la recerca biogràfica més recent.
+\end{itemize}
+
+D'aquests vídeos només se n'aprofita la transcripció del contingut parlat. El procés de transcripció es descriu a la secció~\ref{subsec:neteja}.
+
+\subsubsection{Documents PDF}
+
+S'han recollit documents en PDF de caràcter acadèmic i assagístic: tesis doctorals, articles de revistes especialitzades i assajos sobre obres concretes. S'han prioritzat els que tracten els eixos temàtics del corpus, com la tesi de Rosa Català Marticella sobre la literatura paisatgística de Pla o el seu article sobre el Cadaqués de Pla, i els que aporten context biogràfic.
+
+\subsubsection{\textit{Data augmentation} amb LLM frontera}
+\label{subsec:data_augmentation}
+
+El problema principal del corpus és la manca d'una versió digitalitzada de l'obra de Pla, que a més està protegida per drets d'autor. Sense el text de les obres, el RAG només podria respondre preguntes generals sobre l'autor i no sobre el contingut dels llibres.
+
+Per resoldre-ho, s'ha aplicat una estratègia de \textit{data augmentation}. Els LLM frontera s'han entrenat amb grans volums de text i tenen un coneixement ampli de l'obra de Pla, de la crítica que se n'ha fet i del seu context. Aquest coneixement s'ha fet servir per generar, amb Claude (Anthropic), un document per a cadascuna de les obres d'interès. Cada document inclou:
+
+\begin{itemize}
+    \item un \textbf{resum} de l'obra: contingut, estructura, temes, llocs i personatges principals;
+    \item un \textbf{comentari de text}: context de creació, gènere, estil, i rellevància de l'obra per als eixos temàtics del corpus.
+\end{itemize}
+% TODO: incloure a l'annex el prompt utilitzat per generar els resums i comentaris
+
+D'aquesta manera s'han generat documents de la categoria [OLLM], un per obra, i un assaig de context, \textit{Josep Pla: país i paisatge}, de la categoria [C]. Tots aquests documents es generen directament en Markdown i, per tant, ja tenen una estructura de seccions.
+
+
+\subsubsection{Digitalització d'obra original per OCR}
+
+Finalment, per disposar d'una mostra de text original de Pla, s'han digitalitzat per OCR, amb finalitat acadèmica, obres del subconjunt, per exemple: \textit{El pagès i el seu món} i \textit{El que hem menjat}. Es tracta de la categoria [O]. La mostra és petita, però permet que el sistema recuperi fragments literals de l'autor i per tant el RAG podrà parlar sobre paràgrafs concrets de l'obra a més del context.
+
+\subsection{Neteja i normalització del corpus}
+\label{subsec:neteja}
+
+Els documents recollits tenen formats molt diversos: pàgines HTML, àudio de vídeos, PDF, fotografies de pàgines impreses i textos generats per LLM. A més, estan escrits en català o en castellà. Abans de la ingesta, tots s'han de convertir a un format comú.
+
+\subsubsection{Format de destinació}
+
+S'ha triat \textbf{Markdown} (\texttt{.md}) com a format de destinació preferent, i text pla (\texttt{.txt}) com a alternativa. Els motius són els següents:
+
+\begin{itemize}
+    \item És text pla, llegible i fàcil de processar amb \textit{scripts}.
+    \item Conserva l'\textbf{estructura jeràrquica} del document mitjançant capçaleres de diversos nivells (\texttt{\#}, \texttt{\#\#}, \texttt{\#\#\#}). Aquesta estructura és essencial: en la fase de \textit{chunking} (secció~\ref{subsec:chunking}), cada fragment hereta com a metadada la secció i la subsecció a les quals pertany. Això ajuda a recuperar fragments coherents i a citar-ne l'origen.
+    \item És el format en què els LLM generen i corregeixen text de manera natural.
+\end{itemize}
+
+A més del format, s'han aplicat aquests criteris de normalització:
+
+\begin{itemize}
+    \item \textbf{Codificació UTF-8} a tots els fitxers.
+    \item \textbf{Llengua}: el corpus s'unifica en català, que és la llengua dels models d'\textit{embeddings} i del \textit{chatbot}. Els documents en castellà es tradueixen al català.
+\end{itemize}
+
+A continuació es descriu el procés de conversió de cada tipus de font. Els \textit{scripts} complets es troben a l'annex corresponent i al repositori del projecte. % TODO: \ref a l'annex de codis RAG
+
+\subsubsection{Vídeos: enregistrament, transcripció i traducció}
+
+La conversió dels vídeos a text consta de quatre passos.
+
+\paragraph{1. Enregistrament de l'àudio.} L'àudio de cada vídeo s'enregistra mentre es reprodueix, amb l'eina \texttt{arecord} d'ALSA:
+
+\begin{lstlisting}[language=bash, caption={Enregistrament de l'àudio d'un vídeo amb \texttt{arecord}.}, label={lst:arecord}]
+arecord -f cd josep_pla_a_fondo_joaquin_soler_serrano.wav
+\end{lstlisting}
+
+\paragraph{2. Transcripció amb Whisper.} L'àudio es transcriu amb el model \texttt{turbo} de Whisper, que s'executa en local dins del seu propi entorn virtual. Cal indicar la llengua del vídeo (\texttt{Catalan} o \texttt{Spanish}):
+
+\begin{lstlisting}[language=bash, caption={Transcripció d'un àudio amb Whisper.}, label={lst:whisper}]
+cd model-whisper
+source whisper-env/bin/activate
+whisper ~/projectes/josep_pla_a_fondo_joaquin_soler_serrano.wav \
+    --language Spanish --model turbo \
+    --output_format txt --output_dir ~/projectes
+\end{lstlisting}
+
+\paragraph{3. Correcció de la transcripció amb un LLM.} La sortida de Whisper és un text sense paràgrafs, amb errors de transcripció (sobretot en noms propis i topònims) i amb una puntuació deficient. El text es passa a un LLM frontera (Claude) amb una instrucció que li demana corregir els errors de transcripció, afegir la puntuació i dividir el text en paràgrafs. Aquest pas no és només estètic. El LLM pot deduir pel context els noms propis mal transcrits, com ara persones, llocs i obres, i aquesta correcció millora directament la qualitat de la recuperació.
+
+\paragraph{4. Traducció al català.} Les transcripcions en castellà es tradueixen al català amb l'\textit{script} propi \texttt{tradueix.py}: % TODO: indicar el model de traducció que fa servir tradueix.py
+
+\begin{lstlisting}[language=bash, caption={Traducció d'una transcripció del castellà al català.}, label={lst:tradueix}]
+cd traduccio_cast_cat
+source venv/bin/activate
+python tradueix.py \
+    ~/projectes/josep_pla_a_fondo_joaquin_soler_serrano.txt \
+    ~/projectes/josep_pla_a_fondo_joaquin_soler_serrano_cat.txt \
+    --target Catalan
+\end{lstlisting}
+
+\subsubsection{Pàgines web i documents PDF}
+
+Del contingut de les pàgines web se n'extreu el text principal i es descarten els menús, la publicitat i els peus de pàgina. El resultat es desa en Markdown i es conserven els títols i subtítols originals com a capçaleres. % TODO: indicar l'eina o el procediment utilitzat (copiar/enganxar, conversor HTML->MD, etc.)
+
+Dels documents PDF se n'extreu el text, i es reconstrueix l'estructura de capítols i apartats en Markdown. % TODO: indicar l'eina utilitzada (pdftotext, PyMuPDF, marker, etc.)
+Molts d'aquests documents són articles acadèmics amb una estructura ben definida (introducció, apartats, conclusions), que es pot traslladar directament a les capçaleres.
+
+\subsubsection{Documents generats amb LLM}
+
+Els resums i comentaris de text generats amb Claude no necessiten conversió: es generen directament en Markdown, amb una estructura de seccions homogènia per a totes les obres (resum, comentari de text i els seus apartats).
+
+\subsubsection{Obra impresa: OCR amb un model de visió local}
+
+Per a la digitalització de l'obra impresa s'han fotografiat les pàgines amb el mòbil. En lloc d'un motor d'OCR clàssic, s'ha fet servir un model de llenguatge multimodal (de visió) executat en local amb Ollama: \texttt{qwen3-vl:8b-instruct}. L'entorn de treball és mínim:
+
+\begin{lstlisting}[language=bash, caption={Preparació de l'entorn d'OCR.}, label={lst:ocr_env}]
+ollama pull qwen3-vl:8b-instruct
+mkdir ocr && cd ocr
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install pillow
+\end{lstlisting}
+
+El procés té quatre passos.
+
+\paragraph{1. OCR de les fotografies.} L'\textit{script} \texttt{ocr\_fotos.py} processa en ordre cronològic les fotografies d'una carpeta (pel nom del fitxer, que inclou la data i l'hora de la captura). Envia cada imatge al model de visió i en concatena el text en un únic fitxer Markdown:
+
+\begin{lstlisting}[language=bash, caption={OCR d'una carpeta de fotografies.}, label={lst:ocr_fotos}]
+python ocr_fotos.py carrer_estret_estudi_preliminar/ \
+    -o carrer_estret_estudi_preliminar_orig.md
+\end{lstlisting}
+
+\paragraph{2. Neteja automàtica.} L'\textit{script} \texttt{ocr\_neteja.py} torna a unir les paraules partides a final de línia i elimina les marques de separació de pàgina:
+
+\begin{lstlisting}[language=bash, caption={Neteja del resultat de l'OCR.}, label={lst:ocr_neteja}]
+python ocr_neteja.py carrer_estret_estudi_preliminar_orig.md \
+    -o carrer_estret_estudi_preliminar.md
+\end{lstlisting}
+
+\paragraph{3. Estructuració manual.} Es revisa el Markdown a mà per afegir els nivells de capçalera corresponents als capítols i apartats de l'obra (\texttt{\#}, \texttt{\#\#}, etc.). L'OCR no pot deduir aquesta estructura de manera fiable.
+
+\paragraph{4. Revisió amb un LLM.} Finalment, el text es passa a un LLM frontera perquè corregeixi automàticament els errors evidents (per exemple el punt volat de la ela geminada), i faci un llistat dels errors que necessiten contrastar-se amb el document original.
+
+\subsubsection{Resultat}
+
+Després d'aquest procés, tot el corpus queda format per fitxers de text en català, en format Markdown (o text pla o pdf), amb una estructura de seccions explícita. Aquest és el punt de partida de la fase d'ingesta del RAG. El primer pas de la ingesta, la fragmentació dels documents (\textit{chunking}), es descriu a la secció~\ref{subsec:chunking}.
+
+% =====================================================================
+\section{RAG --- Fase I: ingesta}
+\label{sec:ingesta}
+
+El sistema RAG funciona en dues fases ben diferenciades. Aquesta primera fase, la d'\textbf{ingesta}, s'executa \textit{offline}: forma part de la preparació del sistema. El seu objectiu és transformar el corpus documental (secció~\ref{sec:corpus}) en una base de coneixement on es puguin fer cerques semàntiques. La segona fase, la de consulta, és la que s'executa en temps real cada vegada que l'usuari fa una pregunta, i es descriu a les seccions~\ref{sec:rag_stateless} i~\ref{sec:rag_stateful}.
+
+La ingesta consta de tres passos, que es representen a la figura~\ref{fig:ingesta}:
+
+\begin{enumerate}
+    \item \textbf{Fragmentació} (\textit{split} o \textit{chunking}): cada document es divideix en fragments de text, i cada fragment s'acompanya de les metadades del document i de la seva posició dins del document.
+    \item \textbf{Vectorització} (\textit{embeddings}): cada fragment es converteix en un vector numèric que en representa el significat.
+    \item \textbf{Emmagatzematge}: els vectors, juntament amb el text i les metadades de cada fragment, es desen a la base de dades vectorial Qdrant.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[box/.style={draw, rounded corners, align=center, minimum height=1.6cm, text width=2.5cm, font=\footnotesize}, >=stealth]
+        \node[box] (a) at (0,0)    {Documents\\ \texttt{.md}, \texttt{.txt}, \texttt{.pdf}};
+        \node[box] (b) at (3.25,0) {\textit{Chunking}\\ \texttt{chunk\_text.py}\\ \texttt{chunk\_pdf.py}};
+        \node[box] (c) at (6.5,0)  {Fragments i metadades\\ \texttt{.chunks.jsonl}};
+        \node[box] (d) at (9.75,0) {\textit{Embeddings}\\ \texttt{BAAI/bge-m3}\\ (GPU)};
+        \node[box] (e) at (13,0)   {Qdrant\\ col·lecció\\ \texttt{josep\_pla}};
+        \draw[->] (a) -- (b);
+        \draw[->] (b) -- (c);
+        \draw[->] (c) -- (d);
+        \draw[->] (d) -- (e);
+        \draw[dashed] (8.4,-1.1) -- (14.3,-1.1);
+        \node[font=\footnotesize] at (11.35,-1.45) {\texttt{ingesta\_josep\_pla.py}};
+    \end{tikzpicture}
+    \caption{Flux de la fase d'ingesta del RAG: dels documents normalitzats a la base de dades vectorial.}
+    \label{fig:ingesta}
+\end{figure}
+
+Els passos de fragmentació i d'ingesta (vectorització i emmagatzematge) es fan amb \textit{scripts} separats. El fitxer intermedi \texttt{.chunks.jsonl} conté un fragment per línia en format JSON. Així els fragments es poden revisar abans de vectoritzar-los, i els \textit{embeddings} es poden regenerar sense haver de tornar a fragmentar.
+
+% ---------------------------------------------------------------------
+\subsection{\textit{Split} / \textit{chunking}}
+\label{subsec:chunking}
+
+Els models d'\textit{embeddings} tenen una longitud màxima d'entrada, i a més un vector que representa un document sencer seria massa genèric per recuperar-ne la informació concreta que respon una pregunta. Per això cada document es divideix en fragments (\textit{chunks}) de mida acotada. La mida dels fragments és un compromís:
+
+\begin{itemize}
+    \item Si els fragments són \textbf{massa petits}, perden el context i el LLM rep informació incompleta.
+    \item Si són \textbf{massa grans}, barregen diversos temes. El vector resultant és menys precís i el LLM rep molt text irrellevant, que a més ocupa espai de la seva finestra de context.
+\end{itemize}
+
+Per això, el tamany dels chunks pot ser un paràmetre a analitzar per avaluar la qualitat final del sistema.
+
+\subsubsection{\textit{Scripts} de fragmentació}
+
+La fragmentació es fa amb dos \textit{scripts} propis, segons el format del document:
+
+\begin{itemize}
+    \item \texttt{chunk\_text.py}, per als documents en Markdown i en text pla, que són la gran majoria del corpus;
+    \item \texttt{chunk\_pdf.py}, per als documents PDF. Aquest \textit{script} n'extreu el text amb la llibreria PyMuPDF.
+\end{itemize}
+
+Tots dos \textit{scripts} reben la ruta del document, el seu títol i una sèrie de metadades en forma de parells \texttt{clau=valor}. El llistat~\ref{lst:chunk_text} en mostra un exemple, simplificat, per al resum i comentari de text d'\textit{El quadern gris}.
+
+\begin{lstlisting}[language=bash, caption={Fragmentació d'un document Markdown amb \texttt{chunk\_text.py} (exemple simplificat).}, label={lst:chunk_text}]
+python3 chunk_text.py \
+    ../llibres_pla_LLM/el_quadern_gris_resum_comentari.md \
+    --title "El Quadern Gris" \
+    --meta doc_id="..." --meta filename="..." \
+    --meta year="..." --meta description="..." \
+    --meta format="md" --meta type="obra_llm"
+\end{lstlisting}
+
+\subsubsection{Fragmentació guiada per l'estructura}
+
+Els documents arriben a aquest pas en Markdown, amb una jerarquia de capçaleres explícita (secció~\ref{subsec:neteja}). La fragmentació aprofita aquesta estructura: cada fragment guarda en el camp \texttt{section} la secció del document a la qual pertany. Per exemple, un fragment del comentari de text sobre \textit{El quadern gris} queda associat a una estructura de seccions a diferents nivells: \textit{Comentari > Temes > La gent i la societat}. Això té dos avantatges:
+
+\begin{itemize}
+    \item El fragment conserva el context temàtic, encara que el text concret no l'esmenti explícitament.
+    \item En la fase de consulta, el sistema pot indicar d'on prové la informació amb més precisió que el nom del document.
+\end{itemize}
+
+% TODO: indicar la mida dels fragments (caràcters o paraules), el solapament (overlap) i la regla de tall (per secció, per paràgraf, etc.) que fa servir chunk_text.py
+
+\subsubsection{Metadades dels fragments}
+
+Cada fragment no és només un tros de text. Va acompanyat d'un conjunt de metadades que es traslladen a la base de dades vectorial (taula~\ref{tab:payload}). Aquestes metadades tenen tres funcions:
+
+\begin{itemize}
+    \item \textbf{Filtrar} la cerca, per exemple per buscar només en una obra concreta o només en un tipus de document.
+    \item \textbf{Citar} la font de cada resposta: títol, autor, any i URL.
+    \item \textbf{Situar} el fragment dins del document original: secció, posició i ordre.
+\end{itemize}
+
+Les metadades es divideixen en dos grups. Les \textbf{metadades del document} s'indiquen a l'\textit{script} de fragmentació (\texttt{doc\_id}, \texttt{title}, \texttt{author}, \texttt{year}, \texttt{type}, etc.) i són les mateixes per a tots els fragments d'un document. Les \textbf{metadades del fragment} les calcula automàticament l'\textit{script} (\texttt{chunk\_index}, \texttt{section}, \texttt{char\_start}, etc.).
+
+Entre les metadades del document, la més important és \texttt{type}, que conté la categoria de contingut definida a la secció~\ref{subsec:recollecio}: \texttt{context}, \texttt{obra\_llm} o \texttt{obra}. Aquest camp permet, per exemple, distingir en la recuperació els fragments de text original de Pla dels resums generats per LLM.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Camps de cada fragment emmagatzemats a la base de dades vectorial (\textit{payload} de Qdrant).}
+    \label{tab:payload}
+    \begin{tabularx}{\textwidth}{l l X}
+        \hline
+        \textbf{Camp} & \textbf{Origen} & \textbf{Descripció} \\
+        \hline
+        \texttt{text} & Fragment & Text del fragment, que és el que rebrà el LLM com a context \\
+        \hline
+        \texttt{doc\_id} & Document & Identificador del document \\
+        \texttt{filename} & Document & Nom del fitxer d'origen \\
+        \texttt{title} & Document & Títol del document \\
+        \texttt{author} & Document & Autor del document \\
+        \texttt{year} & Document & Any de publicació o de creació \\
+        \texttt{description} & Document & Descripció breu del contingut \\
+        \texttt{url} & Document & Adreça d'origen, si n'hi ha \\
+        \texttt{format} & Document & Format del fitxer (\texttt{md}, \texttt{txt}, \texttt{pdf}) \\
+        \texttt{type} & Document & Categoria de contingut (\texttt{context}, \texttt{obra\_llm}, \texttt{obra}) \\
+        \hline
+        \texttt{chunk\_index} & Fragment & Posició del fragment dins del document \\
+        \texttt{n\_chunks} & Fragment & Nombre total de fragments del document \\
+        \texttt{section} & Fragment & Secció del document on es troba el fragment \\
+        \texttt{char\_start}, \texttt{char\_end} & Fragment & Posició inicial i final (en caràcters) dins del document \\
+        \texttt{n\_chars}, \texttt{n\_words} & Fragment & Longitud del fragment en caràcters i en paraules \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{\textit{Embeddings} en català}
+\label{subsec:embeddings}
+
+Un model d'\textit{embeddings} converteix un text en un vector de dimensió fixa, de manera que textos amb un significat semblant tenen vectors propers. És la peça que fa possible la cerca semàntica: la pregunta de l'usuari es vectoritza amb el mateix model i es busquen els fragments amb els vectors més propers, encara que no comparteixin les mateixes paraules.
+
+Com que tot el corpus és en català, la tria del model és determinant. Molts models d'\textit{embeddings} s'han entrenat sobretot amb textos en anglès, i el seu rendiment baixa amb llengües amb menys recursos.
+
+\subsubsection{Models considerats}
+
+S'han considerat els models de la taula~\ref{tab:embeddings}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Models d'\textit{embeddings} considerats.}
+    \label{tab:embeddings}
+    \begin{tabularx}{\textwidth}{l c X}
+        \hline
+        \textbf{Model} & \textbf{Dimensió} & \textbf{Observacions} \\
+        \hline
+        \texttt{paraphrase-multilingual-MiniLM-L12-v2} & 384 & Multilingüe i lleuger. Primera prova; no és la millor opció per al català. \\
+        \texttt{intfloat/multilingual-e5-large} & 1024 & Multilingüe. Requereix els prefixos \texttt{query:} i \texttt{passage:}. \\
+        Models del projecte AINA (BSC) & -- & Entrenats específicament amb textos en català. \\
+        \texttt{BAAI/bge-m3} & 1024 & Multilingüe, bon rendiment en català. Fins a 8.192 \textit{tokens} d'entrada. Genera vectors densos i dispersos. \textbf{Model triat.} \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Per calcular la similitud entre dues frases (la pregunta que es fa i un possible fragment) s'utilitza el cosinus entre els dos vectors que comparem. Per exemple, les paraules \textit{muntanya}, \textit{pujol} i \textit{puig} són similars a nivell semàntic i així ens ho ha de notificar el model d'embeddings que funcioni per al català.
+
+\subsubsection{Model triat: BGE-M3}
+
+Finalment s'ha triat \texttt{BAAI/bge-m3}, per aquests motius:
+
+\begin{itemize}
+    \item \textbf{Bon rendiment en català}, tot i ser un model multilingüe.
+    \item \textbf{Context llarg}: accepta fins a 8.192 \textit{tokens}, de manera que no hi ha risc que un fragment es talli en vectoritzar-lo.
+    \item \textbf{Vectors de 1.024 dimensions}, amb més capacitat de representació que els models petits. Important que el Qdrant (base de dades semàtica) estigui configurat també a vectors de 1.024 dimensions.
+    \item \textbf{Vectors densos i dispersos}: a més del vector dens habitual, el model pot generar vectors dispersos (similars a una cerca per paraules clau). Això obre la porta a una cerca híbrida, especialment útil per als noms propis i els topònims, que són molt freqüents en l'obra de Pla. En aquest treball només es fan servir els vectors densos, i la cerca híbrida queda com a possible millora.
+\end{itemize}
+
+El model té uns 570 milions de paràmetres. El llistat~\ref{lst:embeddings} mostra la configuració utilitzada. Hi destaquen la precisió de mitja coma flotant (\texttt{float16}), que redueix a la meitat la memòria de vídeo ocupada, i la normalització dels vectors, que fa que la similitud del cosinus equivalgui al producte escalar.
+
+\begin{lstlisting}[language=Python, caption={Càrrega del model BGE-M3 i vectorització dels fragments (extracte).}, label={lst:embeddings}]
+import torch
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer(
+    "BAAI/bge-m3",
+    device="cuda",
+    model_kwargs={"torch_dtype": torch.float16},
+)
+
+vectors = model.encode(
+    texts,
+    batch_size=32,
+    normalize_embeddings=True,
+    show_progress_bar=True,
+)
+\end{lstlisting}
+
+La pregunta de l'usuari es vectoritza en la fase de consulta amb el mateix model i els mateixos paràmetres. És imprescindible: només els vectors generats amb el mateix model són comparables entre si.
+
+La secció~\ref{subsec:prova_embeddings} de l'annex~\ref{chap:annex_rag} recull una prova atòmica del funcionament dels \textit{embeddings} en català. Els resultats confirmen que el model capta la semàntica de les preguntes en català i no només la coincidència de paraules.
+
+% ---------------------------------------------------------------------
+\subsection{Base de dades semàntica: Qdrant}
+\label{subsec:qdrant}
+
+Els vectors dels fragments s'emmagatzemen en una base de dades vectorial, també anomenada base de dades semàntica. A diferència d'una base de dades relacional, que cerca coincidències exactes, una base de dades vectorial està optimitzada per trobar ràpidament els vectors més propers a un vector de consulta, mitjançant índexs aproximats com HNSW (\textit{Hierarchical Navigable Small World}).
+
+S'ha triat \textbf{Qdrant}, una base de dades vectorial de codi obert. Les seves característiques encaixen amb els requisits del projecte:
+
+\begin{itemize}
+    \item S'executa en local, dins d'un contenidor Docker, sense dependre de cap servei extern.
+    \item Cada registre (\textit{point}) emmagatzema un vector i un \textit{payload} amb dades arbitràries en format JSON. Això permet desar-hi el text del fragment i totes les seves metadades.
+    \item Permet combinar la cerca vectorial amb filtres sobre el \textit{payload}, per exemple per limitar la cerca a un tipus de document.
+    \item Ofereix una API REST, una API gRPC, un client de Python i un tauler web per inspeccionar les col·leccions.
+\end{itemize}
+% TODO: si s'han valorat altres alternatives (Chroma, FAISS, Milvus, pgvector...), esmentar-les aquí
+
+\subsubsection{Instal·lació i configuració}
+
+Qdrant s'executa amb la imatge oficial de Docker. S'hi exposen el port 6333 (API REST i tauler web) i el port 6334 (gRPC), i s'hi munten volums per a les dades, per a les còpies de seguretat (\textit{snapshots}) i per a un fitxer de configuració propi (\texttt{production.yaml}), de manera que les dades persisteixen encara que el contenidor s'aturi:
+
+\begin{lstlisting}[language=bash, caption={Execució de Qdrant amb Docker (esquema).}, label={lst:qdrant_docker}]
+docker run -d --name qdrant \
+    -p 6333:6333 -p 6334:6334 \
+    -v ~/qdrant/storage:/qdrant/storage \
+    -v ~/qdrant/snapshots:/qdrant/snapshots \
+    -v ~/qdrant/production.yaml:/qdrant/config/production.yaml \
+    qdrant/qdrant
+\end{lstlisting}
+% TODO: revisar les rutes dels volums i la versio de la imatge
+
+Per accedir-hi en remot es fa servir un túnel SSH que redirigeix el port 6333, i aleshores el tauler web és accessible a \texttt{http://localhost:6333/dashboard}.
+
+\subsubsection{La col·lecció \texttt{josep\_pla}}
+
+Tot el corpus s'emmagatzema en una única col·lecció, \texttt{josep\_pla}. Es crea una sola vegada amb una crida a l'API REST, amb la mida de vector del model (1.024) i la distància del cosinus:
+
+\begin{lstlisting}[language=bash, caption={Creació de la col·lecció \texttt{josep\_pla}.}, label={lst:qdrant_coleccio}]
+curl -X PUT http://localhost:6333/collections/josep_pla \
+    -H "Content-Type: application/json" \
+    -d '{"vectors": {"size": 1024, "distance": "Cosine"}}'
+\end{lstlisting}
+
+\subsubsection{\textit{Script} d'ingesta}
+
+La càrrega dels fragments a Qdrant es fa amb l'\textit{script} \texttt{ingesta\_josep\_pla.py}. L'\textit{script} rep com a únic argument el fitxer \texttt{.chunks.jsonl} d'un document:
+
+\begin{lstlisting}[language=bash, caption={Ingesta dels fragments d'un document a Qdrant.}, label={lst:ingesta}]
+cd ~/ingesta
+source .venv/bin/activate
+python3 ingesta_josep_pla.py \
+    chunks/el_quadern_gris_resum_comentari.md.chunks.jsonl
+\end{lstlisting}
+
+L'\textit{script} fa els passos següents:
+
+\begin{enumerate}
+    \item Comprova que la col·lecció existeix i que la seva mida de vector coincideix amb la dimensió del model (1.024).
+    \item Llegeix el fitxer línia per línia i descarta les línies buides, el JSON invàlid i els fragments sense identificador o sense text.
+    \item Vectoritza els fragments a la GPU amb BGE-M3, en lots de 32 (llistat~\ref{lst:embeddings}).
+    \item Construeix un \textit{point} de Qdrant per a cada fragment, format per:
+    \begin{itemize}
+        \item l'\textbf{identificador} del fragment, un UUID determinista;
+        \item el \textbf{vector} de 1.024 dimensions;
+        \item el \textbf{\textit{payload}}, amb el text del fragment i totes les metadades al primer nivell (taula~\ref{tab:payload}). Si les metadades són al primer nivell, s'hi poden aplicar filtres directament.
+    \end{itemize}
+    \item Carrega els \textit{points} a Qdrant per lots (\textit{upsert}), esperant la confirmació de cada lot (\texttt{wait=True}).
+\end{enumerate}
+
+Cal desar al \textit{payload} el text del fragment, i no només el vector, perquè el LLM no treballa amb vectors: el vector només serveix per trobar el fragment, i el que rep el LLM com a context és el text del \textit{payload}.
+
+Els identificadors són deterministes, és a dir, el mateix fragment sempre obté el mateix UUID. Per això l'operació d'\textit{upsert} sobreescriu els fragments existents en lloc de duplicar-los, i un document es pot tornar a ingerir tantes vegades com calgui (per exemple, després de corregir-lo) sense deixar fragments repetits a la base de dades.
+
+% TODO: afegir una captura del tauler de Qdrant amb la col·lecció josep_pla
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=\textwidth]{imagenes/qdrant_dashboard.png}
+%     \caption{Col·lecció \texttt{josep\_pla} al tauler web de Qdrant.}
+%     \label{fig:qdrant_dashboard}
+% \end{figure}
+
+Un cop acabada la ingesta, la col·lecció \texttt{josep\_pla} conté tot el corpus vectoritzat i el sistema està preparat per a la fase de consulta.
+
+% =====================================================================
+\section{RAG --- Fase II: consulta \textit{stateless}}
+\label{sec:rag_stateless}
+% TODO
+
+\subsection{\textit{Retrieval}}
+% TODO
+
+\subsection{Construcció del context}
+% TODO
+
+\subsection{Generació amb LLM locals}
+% TODO
+
+% =====================================================================
+\section{RAG --- Fase II: consulta \textit{stateful}}
+\label{sec:rag_stateful}
+% TODO
+
+\subsection{Magatzem de memòria de sessió (\textit{Chat Memory Store})}
+% TODO
+
+\subsection{Reformulació de la consulta (\textit{Query Contextualization})}
+% TODO
+
+\subsection{\textit{Retrieval} a Qdrant amb la pregunta reformulada}
+% TODO
+
+\subsection{Construcció del \textit{prompt} tripartit}
+% TODO
+
+\subsection{Generació amb LLM i actualització del \textit{Chat Memory Store}}
+% TODO
+
+% =====================================================================
+\section{STT: transcripció d'àudio}
+\label{sec:stt}
+% TODO
+
+\subsection{Model Whisper: selecció i configuració}
+% TODO
+
+\subsection{Transcripció de les entrevistes de Josep Pla per al corpus}
+% TODO
+
+\subsection{Transcripció de les consultes de veu de l'usuari}
+\label{subsec:stt_usuari}
+% TODO
+
+% =====================================================================
+\section{TTS: síntesi i clonació de veu}
+\label{sec:tts}
+% TODO
+
+\subsection{Síntesi de veu catalana}
+% TODO
+
+\subsection{Clonació de veus catalanes}
+% TODO
+
+\subsection{Clonació de la veu de Josep Pla}
+% TODO
+
+% =====================================================================
+\section{Interfície gràfica}
+\label{sec:interficie}
+% TODO
+
+\subsection{Disseny i tecnologia}
+% TODO
+
+\subsection{Integració amb el RAG, STT i TTS}
+% TODO
+
+% =====================================================================
+\section{Bot de Telegram (IA agèntica)}
+\label{sec:bot}
+
+A més de la interfície gràfica (secció~\ref{sec:interficie}), el sistema es pot fer servir a través d'un bot de Telegram, \texttt{@josep\_pla\_bot}. % TODO: comprovar el nom del bot (al codi hi diu @joseppla_bot)
+Telegram és una via d'accés especialment adequada per a aquest projecte, per diversos motius:
+
+\begin{itemize}
+    \item L'usuari pot consultar el sistema des del mòbil, sense instal·lar res més que l'aplicació de missatgeria, que ja fa servir habitualment.
+    \item Telegram admet de manera nativa les notes de veu, i per tant permet fer preguntes orals sense haver de desenvolupar una interfície d'enregistrament.
+    \item La plataforma ofereix una API completa per a bots i proporciona la interfície d'usuari: missatges, ordres, botons i indicadors d'estat.
+\end{itemize}
+
+El bot té un paper d'\textbf{agent}: és el punt d'entrada que rep els missatges de l'usuari, decideix quina acció correspon a cadascun (una ordre de configuració, una pregunta escrita o una nota de veu) i invoca les eines adequades per resoldre-la: el model de transcripció per a la veu i el RAG per a la resposta. Es tracta d'un patró d'ús d'eines (\textit{tool use}) senzill i determinista, en què les regles del bot decideixen quina eina s'invoca, i no pas el LLM.
+
+% ---------------------------------------------------------------------
+\subsection{Arquitectura del bot}
+\label{subsec:bot_arquitectura}
+
+La figura~\ref{fig:bot_arquitectura} mostra l'arquitectura del bot i la seva relació amb la resta del sistema. El bot és un programa en Python, \texttt{bot\_josep\_pla.py}, que s'executa a la màquina IA (secció~\ref{subsec:maquina_ia}).
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[box/.style={draw, rounded corners, align=center, minimum height=1.3cm, text width=1.9cm, font=\footnotesize}, >=stealth]
+        \node[box] (u) at (0,0)      {Usuari\\ (aplicació Telegram)};
+        \node[box] (t) at (3.3,0)    {Servidors de Telegram};
+        \node[box, text width=2.4cm] (b) at (6.8,0)    {Bot\\ {\scriptsize\texttt{bot\_josep\_pla.py}}};
+        \node[box, text width=2.4cm] (r) at (10.9,0)   {RAG\\ {\scriptsize\texttt{rag\_josep\_pla.py}}};
+        \node[box, text width=1.9cm] (q) at (14.0,0.95)  {Qdrant\\ (\textit{retrieval})};
+        \node[box, text width=1.9cm] (o) at (14.0,-0.95) {Ollama\\ (LLM)};
+        \node[box, text width=2.2cm] (w) at (6.8,-2.3) {{\scriptsize\texttt{faster-whisper}}\\ (STT)};
+        \draw[<->] (u) -- (t);
+        \draw[<->] (t) -- node[above, font=\scriptsize] {\textit{polling}} (b);
+        \draw[->] (b) -- node[above, font=\scriptsize] {subprocés} (r);
+        \draw[<->] (r) -- (q);
+        \draw[<->] (r) -- (o);
+        \draw[<->, dashed] (b) -- node[right, font=\scriptsize] {notes de veu} (w);
+        \draw[dotted] (5.45,-3.2) rectangle (15.2,1.9);
+        \node[font=\scriptsize, anchor=north east] at (15.2,-2.75) {Màquina IA};
+    \end{tikzpicture}
+    \caption{Arquitectura del bot de Telegram. Tots els components, excepte l'aplicació de l'usuari i els servidors de Telegram, s'executen en local a la màquina IA.}
+    \label{fig:bot_arquitectura}
+\end{figure}
+
+\subsubsection{Biblioteca i model d'execució}
+
+{\sloppy El bot s'ha desenvolupat amb la biblioteca \texttt{python-\allowbreak telegram-\allowbreak bot}, que és asíncrona (\texttt{asyncio}). El bot es crea amb el BotFather de Telegram, que en proporciona el \textit{token} d'accés. El \textit{token} no s'escriu mai dins del codi: es passa al programa amb una variable d'entorn (\texttt{TELEGRAM\_TOKEN}).\par}
+
+El bot rep els missatges per \textit{polling} (\texttt{run\_polling}): és el bot qui consulta periòdicament els servidors de Telegram per saber si hi ha missatges nous. L'alternativa seria un \textit{webhook}, en què Telegram envia els missatges a un servidor web del bot. El \textit{polling} té un avantatge clar en aquest cas: la màquina IA no ha de ser accessible des d'Internet, ni ha d'obrir cap port ni tenir una adreça IP pública o un certificat TLS.
+
+\subsubsection{Gestió dels missatges}
+
+El bot registra un gestor (\textit{handler}) per a cada tipus de missatge:
+
+\begin{itemize}
+    \item \textbf{Ordres} (\texttt{CommandHandler}): permeten consultar i canviar la configuració (taula~\ref{tab:bot_ordres}).
+    \item \textbf{Botons} (\texttt{CallbackQueryHandler}): les ordres \texttt{/model}, \texttt{/mode} i \texttt{/fonts} sense arguments mostren un teclat de botons (\textit{inline keyboard}) amb les opcions disponibles, i l'opció activa marcada. Així l'usuari pot canviar la configuració sense haver de recordar els noms dels models.
+    \item \textbf{Text} (\texttt{MessageHandler} amb el filtre \texttt{TEXT}): qualsevol missatge de text que no sigui una ordre es tracta com una pregunta al RAG.
+    \item \textbf{Veu} (\texttt{MessageHandler} amb els filtres \texttt{VOICE} i \texttt{AUDIO}): les notes de veu es transcriuen i el text resultant es tracta com una pregunta.
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Ordres del bot de Telegram.}
+    \label{tab:bot_ordres}
+    \begin{tabularx}{\textwidth}{l X}
+        \hline
+        \textbf{Ordre} & \textbf{Funció} \\
+        \hline
+        \texttt{/start}, \texttt{/help} & Mostra l'ajuda, amb la configuració actual i les opcions disponibles \\
+        \texttt{/config} & Mostra la configuració actual (model, mode, \textit{top-k} i fonts) \\
+        \texttt{/model [nom]} & Tria el LLM que genera la resposta \\
+        \texttt{/mode [nom]} & Tria el mode de resposta: \texttt{estricte}, \texttt{mixt} o \texttt{1a\_persona} \\
+        \texttt{/top <n>} & Fixa el nombre de fragments que es recuperen de Qdrant (recomanat entre 5 i 12) \\
+        \texttt{/fonts 0|1|2} & Indica si es mostren les fonts de cada resposta, i amb quin detall \\
+        \texttt{/reset} & Torna als valors per defecte \\
+        \texttt{/elmeuid} & Mostra l'identificador de Telegram de l'usuari \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Configuració per conversa}
+
+Cada conversa (\textit{chat}) té la seva pròpia configuració, que es desa a l'estructura \texttt{chat\_data} de la biblioteca. Si l'usuari no indica res, s'apliquen aquests valors per defecte: el model \texttt{qwen3:8b}, el mode \texttt{mixt}, 8 fragments recuperats i cap font visible. D'aquesta manera, diversos usuaris poden fer servir el bot alhora amb configuracions diferents, i un mateix usuari pot comparar les respostes de diferents models o modes sense modificar cap fitxer.
+
+\subsubsection{Notes de veu}
+
+Quan l'usuari envia una nota de veu, el bot la descarrega en format OGG/Opus en un directori temporal i la transcriu amb \texttt{faster-\allowbreak whisper}, una implementació optimitzada de Whisper (secció~\ref{subsec:stt_usuari}). La transcripció es configura així:
+
+\begin{itemize}
+    \item Es fixa la llengua (\texttt{ca}) i s'activa el filtre de detecció d'activitat de veu (VAD), que elimina els silencis.
+    \item Es proporciona al model un \textit{prompt} inicial amb noms propis i topònims del domini (\textit{Josep Pla, Palafrugell, Calella, Llofriu, l'Empordà}). Així augmenta la probabilitat que els transcrigui correctament.
+    \item Per defecte, el model (\texttt{small}) s'executa a la CPU amb quantització \texttt{int8}. Així la GPU queda lliure per al LLM, que és el component que més memòria de vídeo necessita. Si hi ha VRAM suficient, la configuració es pot canviar amb variables d'entorn per executar-lo a la GPU.
+\end{itemize}
+
+Abans de respondre, el bot mostra a l'usuari el text que ha entès («He entès: \ldots»). Si la transcripció és incorrecta, l'usuari ho veu immediatament i pot reformular la pregunta.
+
+\subsubsection{Adaptació a les limitacions de Telegram}
+
+El bot té en compte algunes característiques de la plataforma:
+
+\begin{itemize}
+    \item \textbf{Longitud dels missatges}: Telegram no admet missatges de més de 4.096 caràcters. Les respostes llargues es divideixen en trossos de com a màxim 4.000 caràcters, i es talla preferentment en un salt de línia.
+    \item \textbf{Indicador d'activitat}: generar una resposta pot trigar diversos segons. Mentre dura la consulta, una tasca asíncrona envia cada 4 segons l'acció \textit{escrivint\ldots}, perquè l'usuari sàpiga que el bot hi està treballant.
+    \item \textbf{Control d'accés}: la variable d'entorn \texttt{ALLOWED\_USERS} permet limitar l'ús del bot a una llista d'identificadors de Telegram. Si la variable és buida, el bot és públic.
+\end{itemize}
+
+El procediment de creació, instal·lació i posada en marxa del bot es detalla a l'annex~\ref{chap:annex_bot}.
+
+% ---------------------------------------------------------------------
+\subsection{Connexió del bot amb el RAG}
+\label{subsec:bot_rag}
+
+\subsubsection{El RAG com a procés independent}
+
+El bot no conté la lògica del RAG. Per a cada pregunta, executa l'\textit{script} \texttt{rag\_josep\_pla.py} com un subprocés, amb la pregunta i la configuració de la conversa com a arguments de línia d'ordres. Es tracta del mateix \textit{script} que es pot fer servir directament des del terminal (secció~\ref{sec:rag_stateless}). El bot en recull la sortida estàndard i l'envia a l'usuari. El llistat~\ref{lst:bot_consulta_rag} mostra la funció que fa aquesta crida.
+
+\begin{lstlisting}[language=Python, caption={Crida del bot al RAG com a subprocés (versió simplificada).}, label={lst:bot_consulta_rag}]
+async def consulta_rag(pregunta: str, cfg: dict) -> str:
+    cmd = [PYTHON, str(RAG_SCRIPT), pregunta,
+           "--model", cfg["model"],
+           "--mode", cfg["mode"],
+           "--top", str(cfg["top"])]
+    if int(cfg.get("fonts", 0)) > 0:
+        cmd += ["--mostra-fonts", str(int(cfg["fonts"]))]
+    proc = await asyncio.create_subprocess_exec(
+        *cmd, cwd=BASE_DIR,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE)
+    try:
+        out, err = await asyncio.wait_for(proc.communicate(),
+                                          timeout=TIMEOUT_S)
+    except asyncio.TimeoutError:
+        proc.kill()
+        await proc.wait()
+        return "La consulta ha trigat massa i l'he aturada."
+    if proc.returncode != 0:
+        return "Error executant el RAG:\n" + err.decode()[-1500:]
+    return neteja(out.decode(errors="replace"))
+\end{lstlisting}
+
+Aquest disseny desacobla el bot del RAG:
+
+\begin{itemize}
+    \item El RAG es pot desenvolupar i provar des del terminal, i qualsevol millora (de \textit{retrieval}, de \textit{prompt} o de models) arriba automàticament al bot sense modificar-lo.
+    \item Un error al RAG no fa caure el bot: el subprocés acaba amb un codi d'error, i el bot l'informa a l'usuari.
+    \item El temps de cada consulta està limitat a 600 segons. Si se supera, el subprocés s'atura.
+\end{itemize}
+
+El cost d'aquest disseny és el temps d'arrencada: cada consulta crea un procés nou, que ha de tornar a carregar el model d'\textit{embeddings} i establir la connexió amb Qdrant. Una possible millora seria convertir el RAG en un servei persistent, per exemple una API local, que mantingui els models carregats en memòria entre consultes.
+
+\subsubsection{Paràmetres de la consulta}
+
+El bot transmet al RAG quatre paràmetres, que l'usuari pot canviar amb les ordres de la taula~\ref{tab:bot_ordres}:
+
+\begin{itemize}
+    \item \textbf{Model} (\texttt{--model}): el LLM que s'executa amb Ollama per generar la resposta. El bot ofereix cinc models (taula~\ref{tab:bot_models}), de mides i famílies diferents. Tots caben a la VRAM de la màquina IA, alguns gràcies a la quantització.
+    \item \textbf{Mode} (\texttt{--mode}): determina les instruccions que rep el LLM:
+    \begin{itemize}
+        \item \texttt{estricte}: el model només pot respondre amb el que diuen els fragments recuperats;
+        \item \texttt{mixt}: el model combina els fragments recuperats amb el seu coneixement propi;
+        \item \texttt{1a\_persona}: el model respon com si fos el mateix Josep Pla.
+    \end{itemize}
+    \item \textbf{\textit{Top-k}} (\texttt{--top}): el nombre de fragments que es recuperen de Qdrant i s'afegeixen al context.
+    \item \textbf{Fonts} (\texttt{--mostra-fonts}): si val 1, el RAG retorna, a més de la resposta, la referència de cada fragment utilitzat; si val 2, també en retorna el text.
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Models LLM disponibles al bot (executats amb Ollama).}
+    \label{tab:bot_models}
+    \begin{tabular}{l l}
+        \hline
+        \textbf{Model (etiqueta d'Ollama)} & \textbf{Observacions} \\
+        \hline
+        \texttt{qwen3:8b} & Model per defecte \\
+        \texttt{qwen3.5:9b} & \\
+        \texttt{gemma3:12b} & \\
+        \texttt{mistral-small3.2:latest} & \\
+        \texttt{qwen3.5:27b-q3} & Quantitzat a 3 bits per cabre a la VRAM \\
+        \hline
+    \end{tabular}
+\end{table}
+% TODO: completar la taula amb la mida en disc i la VRAM ocupada per cada model (o remetre a la secció 3.2.3)
+
+Aquests paràmetres fan del bot una eina útil no només per a l'usuari final, sinó també per a l'experimentació: permeten comparar ràpidament, des del mòbil, l'efecte del model, del mode o del nombre de fragments sobre la qualitat de les respostes.
+
+\subsubsection{Concurrència}
+
+La biblioteca està configurada perquè processi els missatges de manera concurrent. Gràcies a això, el bot pot respondre les ordres de configuració mentre s'està generant una resposta. En canvi, les consultes al RAG s'executen d'una en una, protegides amb un bloqueig (\texttt{asyncio.Lock}): el LLM ocupa la major part de la GPU, i dues generacions simultànies podrien esgotar la VRAM (secció~\ref{subsec:maquina_ia}). Si arriba una pregunta mentre n'hi ha una altra en curs, el bot avisa l'usuari que la seva consulta queda a la cua.
+
+\subsubsection{Consultes independents}
+
+En la versió actual, cada pregunta que arriba al bot es tracta de manera independent: el bot envia al RAG només la pregunta, sense l'historial de la conversa. Per tant, el bot fa servir el RAG en la seva modalitat \textit{stateless} (secció~\ref{sec:rag_stateless}). Si es connectés el bot amb la versió \textit{stateful} (secció~\ref{sec:rag_stateful}), l'usuari podria fer preguntes de seguiment com «I què en diu, del paisatge?», que només es poden interpretar a partir de les preguntes anteriors.
+% TODO: revisar si rag_josep_pla.py ja incorpora memòria de sessió
+
+% ---------------------------------------------------------------------
+% Etiquetes pendents: les seccions 3.5 a 3.9 tenen l'estructura però
+% encara no tenen contingut (% TODO). Les referències a sec:rag_stateless,
+% sec:rag_stateful, sec:stt, subsec:stt_usuari, sec:tts i sec:interficie
+% ja funcionen.
+% ---------------------------------------------------------------------

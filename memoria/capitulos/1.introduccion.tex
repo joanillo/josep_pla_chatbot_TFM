@@ -1,0 +1,45 @@
+\chapter{Introducció}\label{chap:introduccion}
+
+\section{Motivació}
+
+\subsection{Josep Pla i la divulgació de la seva obra}
+
+Josep Pla i Casadevall (Palafrugell, 1897 -- Llofriu, 1981) és considerat un dels grans prosistes de la literatura catalana del segle XX. % TODO: \cite{enciclopedia_pla}
+Periodista, dietarista, biògraf, cronista de viatges i observador minuciós del paisatge i de la gent de l'Empordà, Pla va construir al llarg de més de sis dècades d'escriptura una obra d'una extensió excepcional. La seva \textit{Obra completa}, publicada per Edicions Destino a partir del 1966 amb \textit{El quadern gris}, consta de 45 volums més un suplement i supera les 30.000 pàgines. % TODO: \cite{destino_oc}
+A aquesta producció cal afegir-hi una gran quantitat d'articles periodístics, textos en castellà, correspondència i escrits pòstums que no hi són recollits.
+
+Aquesta mateixa magnitud és, paradoxalment, una de les principals barreres per a l'accés a la seva obra. Per a un lector no especialitzat, saber per on començar, localitzar què va escriure Pla sobre un tema, un lloc o una persona concrets, o relacionar textos escrits en èpoques diferents és una tasca difícil. La gran varietat de gèneres que va conrear (dietaris, retrats, assaigs, llibres de viatges, cròniques polítiques, narrativa) i la tendència de l'autor a reescriure i reutilitzar textos propis al llarg de la seva vida fan que l'obra no es deixi classificar fàcilment.
+
+La divulgació de l'obra de Pla ha anat a càrrec, principalment, d'institucions com la Fundació Josep Pla, creada el 1973 a Palafrugell amb l'objectiu de preservar i difondre la documentació de l'autor i sobre l'autor, de la Càtedra Josep Pla de la Universitat de Girona i de l'activitat editorial de Destino. % TODO: \cite{fundacio_pla}
+Aquestes iniciatives (edicions, estudis, exposicions, rutes literàries) segueixen un model fonamentalment unidireccional: el lector rep la informació.
+
+A part de la seva obra escrita, en aquest treball ens interessa articles, entrevistes radiofòniques i televisives, monogràfics, treballs de recerca i tesis doctorals. I és que en aquest treball distingirem entre les fonts documentals que representen l'\textit{obra}, i les fonts documentals representades amb el personatge i el \textit{context} de l'obra. És a dir, distingirem entre \textit{obra} i \textit{context}. El material audiovisual és una font de primer ordre per conèixer l'autor, però és poc accessible i difícil de consultar de manera transversal.
+
+Finalment, cal tenir en compte que l'obra de Pla continua protegida pels drets de propietat intel·lectual i que no existeix un corpus digital de la seva obra lliurement disponible per al tractament computacional. % TODO: verificar i citar la normativa (LPI, disposició transitòria 4a)
+Aquesta limitació condiciona qualsevol projecte tecnològic al voltant de l'autor i obliga a buscar estratègies alternatives per construir una base de coneixement: documents de domini públic o d'accés obert, transcripcions d'entrevistes i material generat a partir de l'obra, com ara resums i comentaris de text.
+
+Aquest treball proposa una manera diferent d'apropar-se a Josep Pla: \textbf{fer-ne conversa}. Un sistema que permeti a qualsevol persona fer preguntes en llenguatge natural, per escrit o de viva veu, sobre la vida i l'obra de l'autor, i rebre'n respostes fonamentades en fonts documentals, pot complementar les vies tradicionals de divulgació i fer-les més accessibles a nous públics.
+
+\subsection{Tecnologies del Llenguatge per a la divulgació de l'obra de Josep Pla}
+
+Els darrers anys, les Tecnologies del Llenguatge han experimentat un avenç sense precedents gràcies als grans models de llenguatge (\textit{Large Language Models}, LLM). Aquests models són capaços de comprendre i generar text amb una fluïdesa que fa possible la creació d'agents conversacionals molt més naturals que els sistemes basats en regles o en recuperació d'informació clàssica. Tanmateix, els LLM presenten limitacions importants quan es fan servir com a font de coneixement sobre un domini concret: poden generar informació incorrecta però versemblant (al·lucinacions), el seu coneixement queda fixat en el moment de l'entrenament i no indiquen d'on prové la informació que donen. % TODO: \cite{survey_hallucinations}
+En el cas d'un autor com Pla, sobre el qual circula molta informació de segona mà, aquestes limitacions són especialment rellevants.
+
+La generació augmentada per recuperació (\textit{Retrieval-Augmented Generation}, RAG) respon a aquest problema. En lloc de confiar exclusivament en el coneixement intern del model (\textit{coneixement del món}), un sistema RAG recupera primer els fragments més rellevants d'una col·lecció documental controlada i els proporciona al LLM com a context per generar la resposta. % TODO: \cite{lewis2020rag}
+D'aquesta manera, les respostes queden ancorades en fonts concretes i verificables, i la base de coneixement es pot ampliar o corregir sense haver de reentrenar el model. Afegint-hi una memòria de conversa, el sistema pot mantenir diàlegs de diversos torns en què l'usuari aprofundeix en un tema, tal com faria amb una persona experta.
+
+La interacció oral fa un pas més enllà. Els models de reconeixement automàtic de la parla (\textit{Speech-to-Text}, STT), com Whisper, permeten transcriure amb gran precisió les preguntes orals de l'usuari. % TODO: \cite{radford2022whisper}
+Al mateix temps, els models de síntesi de veu (\textit{Text-to-Speech}, TTS) i, especialment, les tècniques de clonació de veu permeten generar respostes orals amb una veu concreta a partir de poques mostres d'àudio. En el cas d'aquest treball, això obre la possibilitat que les respostes del sistema s'escoltin amb una veu propera a la del mateix Josep Pla (accent gironí), a partir dels enregistraments que se'n conserven. Aquesta capacitat té un valor divulgatiu i emocional evident, però també planteja qüestions ètiques que caldrà tenir presents.
+
+El català es troba en una posició favorable per a aquest tipus de projectes. Tot i que la majoria dels grans models de llenguatge són multilingües, les seves capacitats en llengües com el català són sensiblement inferiors a les que tenen en anglès. % TODO: \cite{villegas2023aina}
+Iniciatives com el projecte AINA, impulsat per la Generalitat de Catalunya i desenvolupat pel Barcelona Supercomputing Center, han posat a disposició pública corpus, models de llenguatge, models d'\textit{embeddings}, models de reconeixement de la parla i models de síntesi de veu en català, com ara Matxa, que cobreix diverses variants dialectals. % TODO: \cite{aina_matxa}
+Aquests recursos, juntament amb els models oberts multilingües, fan viable construir un sistema conversacional de qualitat en català.
+
+Finalment, aquest treball aposta per executar tots els components del sistema \textbf{en local}, sense dependre de serveis comercials al núvol. Aquesta decisió té diversos avantatges: control total sobre les dades i el corpus, cap cost per consulta, reproductibilitat dels experiments i independència tecnològica. També permet estudiar fins a quin punt els models oberts executables en maquinari a l'abast d'un usuari individual són suficients per a una aplicació d'aquest tipus. Els LLM frontera només s'utilitzen en una fase concreta i acotada: generar material complementari per al corpus (resums i comentaris de text), davant la manca d'una versió digitalitzada de l'obra.
+
+En definitiva, la combinació de RAG, LLM locals, reconeixement de la parla i síntesi i clonació de veu, sobre els recursos disponibles per al català, permet plantejar un sistema que transforma la divulgació de l'obra de Josep Pla en una experiència interactiva i conversacional. Encara que el treball se centra en Pla, l'arquitectura proposada és independent de l'autor i de la llengua, i es podria aplicar a qualsevol altre escriptor o fons documental.
+
+\section{Proposta i objectius}
+
+\section{Estructura del document}
+
