@@ -1,0 +1,15 @@
+Tinc un servidor amb una RTX 5060Ti amb la qual vull desenvolupar el meu RFM d'un RAG sobre l'obra de Josep Pla.
+Tota la documentació està a la wiki:
+
+Màquina AMD Ryzen 7 5800X RTX 5060 Ti
+https://vps-9108d4b0.vps.ovh.net/wiki/index.php?title=P%C3%A0gina_principal#M.C3.A0quina_AMD_Ryzen_7_5800X_RTX_5060_Ti
+
+Tasques PLN i Tecnologies del Llenguatge
+https://vps-9108d4b0.vps.ovh.net/wiki/index.php?title=P%C3%A0gina_principal#Tasques_PLN_i_Tecnologies_del_Llenguatge
+
+Treball Final de Màster (TFM) Màster Tecnologies del Llenguatge
+https://vps-9108d4b0.vps.ovh.net/wiki/index.php?title=P%C3%A0gina_principal#Treball_Final_de_M.C3.A0ster_.28TFM.29_M.C3.A0ster_Tecnologies_del_Llenguatge
+
+Normalment és un servidor headless, i jo treballo amb el portàtil, via SSH.
+M'agradaria que em fessis una xuleta sobre les comandes necessàries que faig servir habitualment. Per exemple, com arrendo el QDrant, com em connecto per SSH, com faig el sshfs per compartir la informació entre el portàtil i el servidor, com faig servir el Sublime Text del portàtil accedint als fitxers del servidor, etc.
+
