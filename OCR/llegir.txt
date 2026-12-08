@@ -1,0 +1,48 @@
+https://claude.ai/chat/3b1f62b0-ff3c-44fd-bac5-f717d298efc7
+
+ollama pull qwen3-vl:8b-instruct
+
+$ ollama list
+NAME                       ID              SIZE      MODIFIED      
+qwen3-vl:8b-instruct       70e58e37beb1    6.2 GB    6 seconds ago    
+mistral-small3.2:latest    5a408ab55df5    15 GB     2 months ago     
+gemma3:12b                 f4031aab637d    8.1 GB    2 months ago     
+qwen3.5:9b                 6488c96fa5fa    6.6 GB    2 months ago     
+qwen3.5:27b-q3             699f7cee9559    14 GB     2 months ago     
+qwen3:8b                   500a1f067a9f    5.2 GB    2 months ago
+
+mkdir ocr && cd ocr
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install --upgrade pip
+pip install pillow               # amb Ollama només cal això
+
+
+python ocr_fotos.py carrer_estret_estudi_preliminar/ -o carrer_estret_estudi_preliminar_orig.md
+
+Ordre de les pàgines:
+    1. 2026-11-29 08:22:43  PXL_20261129_082243663.jpg
+    2. 2026-11-29 08:22:52  PXL_20261129_082252602.jpg
+    3. 2026-11-29 08:23:02  PXL_20261129_082302511.jpg
+    4. 2026-11-29 08:23:10  PXL_20261129_082310704.jpg
+    5. 2026-11-29 08:23:18  PXL_20261129_082318369.jpg
+    6. 2026-11-29 08:23:25  PXL_20261129_082325574.jpg
+    7. 2026-11-29 08:23:33  PXL_20261129_082333418.jpg
+    8. 2026-11-29 08:23:41  PXL_20261129_082341366.jpg
+    9. 2026-11-29 08:23:48  PXL_20261129_082348646.jpg
+   10. 2026-11-29 08:23:56  PXL_20261129_082356008.jpg
+   11. 2026-11-29 08:24:04  PXL_20261129_082404036.jpg
+   12. 2026-11-29 08:24:12  PXL_20261129_082412016.jpg
+   13. 2026-11-29 08:24:19  PXL_20261129_082419346.jpg
+   14. 2026-11-29 08:24:28  PXL_20261129_082428104.jpg
+Motor: ollama · model: qwen3-vl:8b-instruct
+
+[1/14] PXL_20261129_082243663.jpg
+[2/14] PXL_20261129_082252602.jpg
+...
+
+
+2n pas:
+python ocr_neteja.py carrer_estret_estudi_preliminar_orig.md -o carrer_estret_estudi_preliminar.md
+
+
