@@ -1,0 +1,99 @@
+{
+  "cara": {
+    "fitxer": "cara.png",
+    "w": 818,
+    "h": 952,
+    "fons": [
+      192,
+      173,
+      152
+    ]
+  },
+  "animacio": {
+    "parpelleig": [
+      [
+        "mig",
+        40
+      ],
+      [
+        "tancat",
+        80
+      ],
+      [
+        "mig_b",
+        45
+      ],
+      [
+        "obert_b",
+        40
+      ]
+    ],
+    "mirades": [],
+    "boca": {
+      "repos": "repos",
+      "inici": "entreoberta",
+      "fluix": {
+        "petita": 4,
+        "entreoberta": 3,
+        "U": 2,
+        "mbp": 2,
+        "S": 2,
+        "mbp_b": 1
+      },
+      "mig": {
+        "mitjana": 5,
+        "E": 3,
+        "O": 3,
+        "I": 2,
+        "petita": 1
+      },
+      "fort": {
+        "A": 5,
+        "A_gran": 3,
+        "mitjana": 2,
+        "O": 2,
+        "I": 1
+      }
+    }
+  },
+  "boca": {
+    "fitxer": "boca_spritesheet_v2.png",
+    "frame_w": 205,
+    "frame_h": 211,
+    "frames": [
+      "repos",
+      "petita",
+      "A",
+      "O",
+      "U",
+      "A_gran",
+      "E",
+      "mbp",
+      "I",
+      "S",
+      "entreoberta",
+      "mbp_b",
+      "mitjana"
+    ],
+    "pos": [
+      297,
+      572
+    ]
+  },
+  "ulls": {
+    "fitxer": "ulls_spritesheet.png",
+    "frame_w": 357,
+    "frame_h": 226,
+    "frames": [
+      "obert",
+      "mig",
+      "tancat",
+      "mig_b",
+      "obert_b"
+    ],
+    "pos": [
+      221,
+      286
+    ]
+  }
+}

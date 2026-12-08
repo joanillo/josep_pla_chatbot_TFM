@@ -1,0 +1,45 @@
+{
+  "cara": {
+    "fitxer": "cara.png",
+    "w": 768,
+    "h": 840
+  },
+  "ulls": {
+    "fitxer": "ulls_spritesheet.png",
+    "frame_w": 318,
+    "frame_h": 162,
+    "frames": [
+      "obert",
+      "mig",
+      "gairebe",
+      "tancat",
+      "mira_esq",
+      "mira_dre",
+      "mira_amunt"
+    ],
+    "pos": [
+      225,
+      306
+    ]
+  },
+  "boca": {
+    "fitxer": "boca_spritesheet.png",
+    "frame_w": 228,
+    "frame_h": 150,
+    "frames": [
+      "repos",
+      "mbp",
+      "petita",
+      "mitjana",
+      "A",
+      "E",
+      "O",
+      "U",
+      "FV"
+    ],
+    "pos": [
+      270,
+      510
+    ]
+  }
+}
