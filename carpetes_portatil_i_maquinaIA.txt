@@ -1,0 +1,25 @@
+Depèn de la tasca, la desenvolupo en el portàtil o en la màquina IA.
+Al github tinc un sol repositori: https://github.com/joanillo/josep_pla_chatbot_TFM/
+i allà totes les carpetes estan barrejades. Ara bé, m'interessa saber què està en el portàtil, i què en la màquina IA:
+
+Carpetes que estan en el portàtil:
+-----------------------------------
+-altres/
+-captures/
+-imatges_josep_pla/
+-index_TFM/
+-llibres_pla_LLM/
+-memoria/
+-OCR/
+-pygame/
+-samples_diferents_parlants/
+-split-chunking/
+-veus_josep_pla/
+-videos_audios_per_transcriure/
+-xuleta/
+
+Carpetes que estan en la màquina IA:
+------------------------------------
+-...
+
+

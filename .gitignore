@@ -3,3 +3,10 @@ __pycache__/
 venv/
 .venv/
 *.*~
+
+parametres_avaluacio.txt
+proposta_titol.txt
+demo_conversational_ai.txt
+models_que_faig_servir.txt
+keywords.txt
+subtasques.txt
