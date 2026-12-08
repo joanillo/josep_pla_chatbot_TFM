@@ -1,0 +1,78 @@
+https://claude.ai/chat/ebea35d0-42e6-4482-b37a-98012e3ffa69
+
+prompt:
+L'obra de Josep Pla és molt extensa. Per al meu TFM (un RAG sobre l'obra de Josep Pla i entrevistes, etc) em vull centrar en els aspectes relacionats amb l'antropologia, el customisme, la gastronomia i el paisatge i la geografia de Catalunya i sobretot l'Empordà. Quines serien les obres recomanades?
+
+R:
+Nucli imprescindible
+
+-El quadern gris (1966). És el dietari de 1918–1919 a Palafrugell i Llofriu: la vida del poble, els pagesos, la família, el casino, el clima i el paisatge. És probablement el text més ric per a tots quatre eixos, i hauria de ser l’eix del corpus.
+-Notes del capvesprol (1979) i Notes disperses. Són la mirada tardana des del mas de Llofriu, amb molta reflexió sobre el paisatge, el canvi del país i la memòria.
+
+Paisatge i geografia (Empordà i Catalunya)
+
+-Les hores: proses sobre les estacions, la llum i el paisatge empordanès. Molt útil per a preguntes descriptives.
+-Viatge en autobús: un recorregut per l’Empordà que barreja geografia, retrats de gent i costums.
+-Cadaqués (1947): monografia sobre el poble, el paisatge i la gent.
+-La Costa Brava, que té l’origen en la Guía de la Costa Brava de 1941, en castellà. És una guia geogràfica i humana del litoral.
+-El meu país, si vols ampliar l’abast a tot Catalunya més enllà de l’Empordà.
+-Guia de Catalunya, si vols ampliar l’abast a tot Catalunya més enllà de l’Empordà.
+-Viatge a la Catalunya Vella
+-Les Escales de Llevant (per aprofundir en la Catalunya marítima i litoral). Forma part de l'OC XIII.
+-En mar (OC XVIII), aprofundeix en l'univers marítim.
+
+Antropologia i costumisme
+
+-Els pagesos: el món rural, l’economia del mas, la mentalitat pagesa. És clau per a l’eix antropològic. El volum VIII de l'Obra Completa inclou El pagès i el seu món, el Campanaret i El carrer Estret.
+-Aigua de mar i Bodegó amb peixos: el món dels pescadors, la mar i la vida a la costa.
+-Contraban: el contraban a la costa empordanesa, molt valuós com a document de costums.
+-El carrer estret: novel·la de la vida d’un poble petit, amb costumisme en estat pur. Forma part de 'Els pagesos'.
+-Retrats de passaport i Homenots (les quatre sèries). Hi ha molts personatges empordanesos i locals, i són útils per a preguntes sobre persones i tipus humans.
+-Coses Vistes: permet veure un Pla més proper a la crònica etnogràfica. Mirar, descriure, classificar mentalment i convertir en literatura allò que està desapareixent.
+
+Gastronomia
+
+-El que hem menjat (1972). És l’obra de referència: cuina catalana i empordanesa, productes, plats, la seva teoria de la cuina com a expressió del país. Hi ha també la versió castellana, Lo que hemos comido.
+Complementa-la amb els fragments gastronòmics d’El quadern gris, Els pagesos i Aigua de mar, on el menjar apareix integrat en la vida quotidiana.
+
+-------
+Altres llibres (assajos):
+
+-Josep Pla: El temps, la gent i el paisatge. Una etnografia de l'Empordà franquejant la literatura.
+Eliseu Carbonell Camós
+https://edicions1984.cat/cataleg/josep-pla-el-temps-la-gent-i-el-paisatge/
+
+---------------
+prompt:
+m'has fet totes els resums i comentaris (bastant esquemàtic) de les següents obres:
+
+-El quadern gris (1966)
+-Notes del capvesprol (1979)
+-Notes disperses
+-Les hores
+-Viatge en autobús
+-Cadaqués (1947)
+-La Costa Brava
+-El meu país
+-Guia de Catalunya
+-Viatge a la Catalunya Vella
+-Les Escales de Llevant
+-En mar
+-Els pagesos: el món rural
+-El pagès i el seu món
+-el Campanaret
+-El carrer Estret
+-Aigua de mar
+-Bodegó amb peixos
+-Contraban
+-Retrats de passaport
+-Homenots
+-Coses Vistes
+-El que hem menjat
+
+A partir de tots aquests llibres, vull que em facis un assaig bastant llarg sobre l'obra de Josep Pla, centrant-te en els aspectes relacionats amb l'antropologia, el customisme, la gastronomia, el paisatge, la geografia de Catalunya i sobretot la geografia de l'Empordà.
+No ha de ser esquemàtic, sinó en forma d'assaig. Com tots aquests temes es tracten en l'obra de Pla (sobretot en aquesta tria bibliogràfica), i com podem conèixer el pensament de Pla a través de la seva obra, i el seu profund arrelament i coneixement del país. M'ho pots fer també en format markdown.
+
+
+
+
