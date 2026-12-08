@@ -1,0 +1,11 @@
+Estic fent el TFM del Màster de Tecnologies del Llenguatge, que serà un RAG sobre l'obra de Josep Pla.
+Ja he fet la fase de recopilació de documents (tinc fitxers txt, pdf, markdown). Ja sé que per fer els chunks dels pdf tinc el PyMuPDF. Ara vull centrar-me en fer els chunks/splitting dels fitxers .txt i .md, que suposo que es poden tractar de la mateixa manera.
+
+Alhora de fer els chunks s'ha de tenir en compte que això serà per a un RAG, per tant és important tenir en compte la mida dels chunks, el solapament, intentar respectar el no trencament de paraules, frases i paràgrafs.
+
+Hem de pensar que sobre aquests chunks necessitaré fer els embeddings per al català, però això serà en una fase posterior.
+
+Necessito un script python que em faci tota la tasca de generar els chunks per a fitxers de text, i després un altre script que em faci el mateix fent servir PyMuPDF per als pdf, però el criteri del chunking haurà de ser el mateix.
+
+Tenir en ment que la següent fase serà fer els embeddings per tal de fer la ingesta al QDrant.
+
