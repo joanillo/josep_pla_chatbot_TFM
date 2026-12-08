@@ -1,0 +1,11 @@
+La meva elecció:
+
+us4_bal_jp2-h-bal-20261001_121011-5-josep-pla-2.wav
+us4_bal_jp2-h-bal-20261001_124213-5-josep-pla-2.wav -> més lent (0.9)
+us4_bal_jp2-h-bal-20261001_125753-5-josep-pla-2.wav -> més ràpid (1.0)
+
+que es correspon a la veu del model Matxa-v2: balear, id=10 (BH). BH significa balear home. I és el model josep-pla-2 d'entrenament (que hi ha poca diferència amb el model josep_pla, que seria el v1).
+
+Els models s'han entrenat a partir dels vídeos que es poden trobar a la web de RTVE:
+Giravolt — Entrevista a Josep Pla (1974)
+Miramar — Entrevista a Josep Pla (1980)

@@ -1,0 +1,9 @@
+https://claude.ai/chat/c0cdff00-8faf-464c-891f-5b7b1f999180
+$ python3 avaluacio_bt.py vots_exemple.csv 
+
+Tenim un script per generar un simulador de vots:
+python genera_vots.py --oients 15 --veus 10 --tests 30 --sortida vots.csv
+
+$ python3 avaluacio_bt.py vots_15oients_10veus.csv
+
+

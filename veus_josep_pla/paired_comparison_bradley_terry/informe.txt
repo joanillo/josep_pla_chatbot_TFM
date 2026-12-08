@@ -1,0 +1,15 @@
+AVALUACIÓ DE LA CLONACIÓ DE VEU · MODEL DE BRADLEY-TERRY
+============================================================
+Veus: 5   Oients: 10   Judicis: 200
+
+Puntuació β: com més alta, més s'assembla a la veu de referència.
+
+ posicio veu   beta  victories  comparacions
+       1  V3  0.966         60            80
+       2  V4  0.522         51            80
+       3  V1  0.017         40            80
+       4  V2 -0.211         35            80
+       5  V5 -1.294         14            80
+
+Millor veu: V3 (β = 0.97)
+Segons el model, V3 guanyaria V4 el 61% de les vegades.

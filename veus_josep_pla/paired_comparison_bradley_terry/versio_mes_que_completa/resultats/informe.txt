@@ -1,0 +1,67 @@
+AVALUACIÓ DE CLONACIÓ DE VEU · COMPARACIÓ PER PARELLES AMB REFERÈNCIA
+========================================================================
+Fitxer: vots_exemple.csv
+Veus: V1, V2, V3, V4, V5   ·   Oients: 10   ·   Judicis: 200   ·   Empats: 0
+
+1. QUALITAT DELS OIENTS
+------------------------------------------------------------------------
+ζ de Kendall: 1 = ordenació perfectament transitiva, 0 = màxim nombre de cicles.
+Consistència d'ordre: parelles on l'oient tria la mateixa veu en A–B i en B–A.
+oient  judicis  triades_circulars  zeta  consistencia_ordre  exclos
+  O01       20               1.75  0.65                0.60   False
+  O02       20               2.75  0.45                0.60   False
+  O03       20               3.00  0.40                0.70   False
+  O04       20               3.25  0.35                0.50   False
+  O05       20               2.75  0.45                0.60   False
+  O06       20               3.25  0.35                0.70   False
+  O07       20               3.00  0.40                0.60   False
+  O08       20               4.00  0.20                0.40   False
+  O09       20               1.75  0.65                0.80   False
+  O10       20               3.00  0.40                0.80   False
+
+Coeficient d'acord de Kendall u = 0.223  (rang: -0.111 a 1; 0 ≈ cap acord)
+Efecte d'ordre: la segona veu escoltada guanya el 54.5% de les vegades (test binomial p = 0.229)
+
+2. MATRIU DE VICTÒRIES (fila guanya columna)
+------------------------------------------------------------------------
+    V1  V2  V3  V4  V5
+V1   0  13   8   5  14
+V2   7   0   7   5  16
+V3  12  13   0  17  18
+V4  15  15   3   0  18
+V5   6   4   2   2   0
+
+3. MODEL DE BRADLEY-TERRY
+------------------------------------------------------------------------
+β: puntuació en escala logit (centrada a 0). IC 95 %: bootstrap per oients (2000 rèpliques).
+p_vs_veu_mitjana: probabilitat de guanyar una veu hipotètica de β = 0.
+p_ser_la_millor: proporció de rèpliques bootstrap en què la veu queda primera.
+ posicio veu   beta  ic_inf  ic_sup  taxa_victories  p_vs_veu_mitjana  p_ser_la_millor
+       1  V3  0.952   0.641   1.395           0.750             0.722            0.935
+       2  V4  0.515   0.250   0.801           0.637             0.626            0.065
+       3  V1  0.016  -0.348   0.387           0.500             0.504            0.000
+       4  V2 -0.209  -0.502   0.114           0.438             0.448            0.000
+       5  V5 -1.274  -1.504  -1.085           0.175             0.219            0.000
+
+Test de raó de versemblança (BT vs totes iguals): G² = 53.78, gl = 4, p = 5.863e-11
+
+4. TESTS BINOMIALS PER PARELLES (correcció de Holm, sense empats)
+------------------------------------------------------------------------
+veu_i veu_j  victories_i  victories_j  n  prop_i     p  p_holm  significatiu
+   V1    V2           13            7 20   0.650 0.263   0.790         False
+   V1    V3            8           12 20   0.400 0.503   0.790         False
+   V1    V4            5           15 20   0.250 0.041   0.248         False
+   V1    V5           14            6 20   0.700 0.115   0.461         False
+   V2    V3            7           13 20   0.350 0.263   0.790         False
+   V2    V4            5           15 20   0.250 0.041   0.248         False
+   V2    V5           16            4 20   0.800 0.012   0.083         False
+   V3    V4           17            3 20   0.850 0.003   0.021          True
+   V3    V5           18            2 20   0.900 0.000   0.004          True
+   V4    V5           18            2 20   0.900 0.000   0.004          True
+
+5. VEREDICTE
+------------------------------------------------------------------------
+Millor veu: V3 (β = 0.95, probabilitat de ser la millor = 94%).
+Diferència amb la segona (V4): Δβ = 0.44, IC 95 % [-0.10, 1.10] → V3 guanyaria V4 el 61% de les vegades.
+L'interval de la diferència inclou el 0: no es pot descartar un empat amb la segona. Considera més oients o més judicis per parella.
+Test binomial directe V3–V4: 17-3, p = 0.003
