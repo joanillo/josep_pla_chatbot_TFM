@@ -3,7 +3,7 @@
 ### Un assistent conversacional sobre la vida i l'obra de l'escriptor de Palafrugell
 
 <p align="center">
-  <img src="imatges/josep_pla.jpg" alt="Josep Pla, amb boina, aixecant la mà davant d'un paisatge" width="380">
+  <img src="imatges_josep_pla/josep_pla.jpg" alt="Josep Pla, amb boina, aixecant la mà davant d'un paisatge" width="380">
 </p>
 
 > *«Contra la literatura d'imaginació, jo he fet sempre la literatura d'observació.»*
