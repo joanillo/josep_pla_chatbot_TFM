@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Clone</title>
+  <style>
+    /* Estil només del reproductor; la resta de la pàgina encara sense disseny */
+    .player {
+      max-width: 640px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 8px 0 16px;
+    }
+    .player .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-family: sans-serif;
+      font-size: 14px;
+    }
+    .player .play {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f97316;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .player .time { color: #6b7280; font-variant-numeric: tabular-nums; }
+    .player .download { margin-left: auto; color: #374151; text-decoration: none; }
+    .player .download:hover { color: #f97316; }
+  </style>
+</head>
+<body>
+  <h1>Voice Clone</h1>
+
+  <p>
+    <label for="samples">Samples:</label>
+    <select id="samples"><option value="">-- tria un sample --</option></select>
+  </p>
+  <div id="samplePlayer" class="player" hidden></div>
+
+  <p>
+    <label for="models">Models:</label>
+    <select id="models"><option value="">-- tria un model --</option></select>
+    <small id="indexInfo"></small>
+  </p>
+
+  <p>
+    <button id="cloneBtn" disabled>Clone Voice</button>
+    <span id="status"></span>
+  </p>
+
+  <div id="result" hidden>
+    <p>Resultat: <strong id="resultName"></strong></p>
+    <div id="resultPlayer" class="player"></div>
+  </div>
+
+  <pre id="log"></pre>
+
+  <script type="module">
+    import WaveSurfer from "https://cdn.jsdelivr.net/npm/wavesurfer.js@7/dist/wavesurfer.esm.js";
+
+    const $ = (id) => document.getElementById(id);
+    let models = [];
+
+    // ---------- Reproductor amb forma d'ona + descàrrega ----------
+    function createPlayer(container) {
+      container.innerHTML = `
+        <div class="wave"></div>
+        <div class="controls">
+          <button class="play" type="button" title="Play / Pausa">▶</button>
+          <span class="time">0:00 / 0:00</span>
+          <a class="download" title="Descarregar">⬇ Descarregar</a>
+        </div>`;
+
+      const ws = WaveSurfer.create({
+        container: container.querySelector(".wave"),
+        height: 64,
+        waveColor: "#9ca3af",
+        progressColor: "#f97316",
+        cursorColor: "#f97316",
+        barWidth: 2,
+        barGap: 1,
+        barRadius: 2,
+      });
+
+      const playBtn = container.querySelector(".play");
+      const time = container.querySelector(".time");
+      const dl = container.querySelector(".download");
+
+      const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+      const updateTime = () =>
+        (time.textContent = `${fmt(ws.getCurrentTime())} / ${fmt(ws.getDuration())}`);
+
+      ws.on("ready", updateTime);
+      ws.on("timeupdate", updateTime);
+      ws.on("play", () => (playBtn.textContent = "⏸"));
+      ws.on("pause", () => (playBtn.textContent = "▶"));
+      ws.on("finish", () => (playBtn.textContent = "▶"));
+      playBtn.addEventListener("click", () => ws.playPause());
+
+      return {
+        load(url) {
+          ws.load(url);
+          dl.href = url + "?download=1";
+        },
+        clear() {
+          ws.pause();
+          ws.empty();
+        },
+      };
+    }
+
+    const samplePlayer = createPlayer($("samplePlayer"));
+    const resultPlayer = createPlayer($("resultPlayer"));
+
+    // ---------- Llistes ----------
+    function addOptions(select, items) {
+      for (const it of items) {
+        const opt = document.createElement("option");
+        opt.value = it.value;
+        opt.textContent = it.label;
+        opt.disabled = !!it.disabled;
+        select.appendChild(opt);
+      }
+    }
+
+    async function loadSamples() {
+      const samples = await (await fetch("/api/samples")).json();
+      addOptions($("samples"), samples.map((s) => ({ value: s, label: s })));
+      if (samples.length === 0) showError("No s'ha trobat cap .wav a samples/. Mira /api/config");
+    }
+
+    async function loadModels() {
+      models = await (await fetch("/api/models")).json();
+      addOptions($("models"), models.map((m) => ({
+        value: m.name,
+        label: m.index ? m.name : `${m.name} (sense .index)`,
+        disabled: !m.index,
+      })));
+      if (models.length === 0) showError("No s'ha trobat cap .pth. Mira /api/config");
+    }
+
+    function onSampleChange() {
+      const s = $("samples").value;
+      if (!s) {
+        samplePlayer.clear();
+        $("samplePlayer").hidden = true;
+      } else {
+        $("samplePlayer").hidden = false;
+        samplePlayer.load(`/audio/samples/${encodeURIComponent(s)}`);
+      }
+      updateButton();
+    }
+
+    function onModelChange() {
+      const m = models.find((x) => x.name === $("models").value);
+      $("indexInfo").textContent = m ? `index: ${m.index}` : "";
+      updateButton();
+    }
+
+    function updateButton() {
+      $("cloneBtn").disabled = !($("samples").value && $("models").value);
+    }
+
+    function showError(msg, log = "") {
+      $("status").textContent = "Error: " + msg;
+      $("log").textContent = log;
+    }
+
+    // ---------- Clonació ----------
+    async function cloneVoice() {
+      const sample = $("samples").value;
+      const model = $("models").value;
+      if (!sample || !model) return;
+
+      $("cloneBtn").disabled = true;
+      $("status").textContent = "Clonant... (pot trigar una estona)";
+      $("log").textContent = "";
+      $("result").hidden = true;
+      resultPlayer.clear();
+
+      try {
+        const resp = await fetch("/api/clone", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sample, model }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          showError(data.error, [data.command, data.log].filter(Boolean).join("\n\n"));
+          return;
+        }
+        $("resultName").textContent = data.output;
+        $("result").hidden = false;
+        resultPlayer.load(`/audio/outputs/${encodeURIComponent(data.output)}`);
+        $("status").textContent = "Fet!";
+      } catch (e) {
+        showError("de connexió amb el servidor: " + e);
+      } finally {
+        updateButton();
+      }
+    }
+
+    $("samples").addEventListener("change", onSampleChange);
+    $("models").addEventListener("change", onModelChange);
+    $("cloneBtn").addEventListener("click", cloneVoice);
+    loadSamples();
+    loadModels();
+  </script>
+</body>
+</html>

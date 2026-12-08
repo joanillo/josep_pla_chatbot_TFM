@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 venv/
 .venv/
+venv-web/
+.venv-web/
 *.*~
 
 parametres_avaluacio.txt
