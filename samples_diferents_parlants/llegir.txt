@@ -1,0 +1,37 @@
+PMG.mp3
+NOC -> Tortosí
+
+
+$ arecord -f cd hola.wav
+$ aplay hola.wav
+
+---
+Marta Bunyesch
+mbunyesch@coac.cat
+---
+Cristina Pena
+pontarrina@gmail.com
+---
+Carme Arcarazo
+
+Per convertir un vídeo a wav:
+$ ffmpeg -i simplescreenrecorder-2026-10-03_15.23.12.mp4 -vn -acodec pcm_s16le -ar 44100 -ac 2 simplescreenrecorder-2026-10-03_15.23.12.wav
+
+Ara amb audacity puc netejar l'àudio
+---
+Bernat Gasull
+bernatgasull@hotmail.com
+
+---
+Donald Trump
+---
+jordi pujol:
+arecord -f cd jordi_pujol.wav
+https://www.3cat.cat/3cat/jordi-pujol-80-anys/video/2971510/
+---
+MIC
+---
+Barrufet
+---
+Cristina Pena
+pontarrina@gmail.com
