@@ -1,0 +1,2 @@
+He fet la transcripció al català d'un vídeo youtube amb Whisper. La transcripció a text està força ben feta, però potser hi ha bastantes incoherències que s'ha d'arreglar. També s'hauria de posar comes, punts, punts i a part, separar paràgrafs quan es canvïi de tema, per tal d'aconseguir que el text es pugui llegir de forma natura. En el cas de què detectis diàlegs, pots posar el caràcter '—'. Et passo el txt que tinc ara, i m'hauries de proporcionar un txt arreglat i millorat.
+
