@@ -4,6 +4,7 @@ venv/
 .venv/
 venv-web/
 .venv-web/
+whisper-env/
 *.*~
 
 parametres_avaluacio.txt
