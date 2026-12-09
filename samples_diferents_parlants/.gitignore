@@ -1,5 +1,6 @@
 *.wav
 *.mp3
-temp/*.wav
-temp/*.mp3
+*.m4a
+
+llegir.txt
 
