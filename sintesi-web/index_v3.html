@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <title>Síntesi de veu - Matxa-TTS v2</title>
+  <!-- Només estils del reproductor; la resta de la pàgina va sense CSS -->
+  <style>
+    .player {
+      max-width: 640px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      background: #fafafa;
+    }
+    .player .wave { width: 100%; cursor: pointer; }
+    .player .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .player .play {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f97316;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .player .time { color: #6b7280; font-variant-numeric: tabular-nums; }
+    .player .download { margin-left: auto; color: #374151; text-decoration: none; }
+    .player .download:hover { color: #f97316; }
+  </style>
+</head>
+<body>
+  <h1>Síntesi de veu (Matxa-TTS v2 multiaccent)</h1>
+
+  <form method="post" action="/">
+    <table>
+      <tr>
+        <td valign="top">
+          <label for="text">Text:</label><br>
+          <textarea id="text" name="text" rows="8" cols="80">{{ text }}</textarea>
+        </td>
+        <td valign="top">
+          <label for="textos">Textos d'exemple:</label><br>
+          <select id="textos" size="8">
+            {% for titol in textos %}
+            <option>{{ titol }}</option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+    </table>
+    <script>
+      const TEXTOS = {{ textos | tojson }};
+      // "click" perquè també recarregui el text si tornes a clicar el mateix ítem
+      const llista = document.getElementById("textos");
+      const carrega = () => { if (llista.value) document.getElementById("text").value = TEXTOS[llista.value]; };
+      llista.addEventListener("click", carrega);
+      llista.addEventListener("change", carrega);
+    </script>
+    <p>
+      <label for="parlant">Parlant:</label>
+      <select id="parlant" name="parlant" {% if not parlants_actiu %}disabled{% endif %}>
+        {% for id, nom in parlants %}
+        <option value="{{ id }}" {% if id == seleccionat %}selected{% endif %}>{{ nom }}</option>
+        {% endfor %}
+      </select>
+    </p>
+    {% if sliders %}
+    <p>
+      <label for="temperature">Temperatura:</label>
+      <input type="range" id="temperature" name="temperature"
+             min="{{ rang_temp.min }}" max="{{ rang_temp.max }}" step="{{ rang_temp.step }}" value="{{ temperature }}"
+             oninput="this.nextElementSibling.value = Number(this.value).toFixed(2)">
+      <output>{{ '%.2f' % temperature }}</output>
+    </p>
+    <p>
+      <label for="length_scale">Velocitat (length scale):</label>
+      <input type="range" id="length_scale" name="length_scale"
+             min="{{ rang_len.min }}" max="{{ rang_len.max }}" step="{{ rang_len.step }}" value="{{ length_scale }}"
+             oninput="this.nextElementSibling.value = Number(this.value).toFixed(2)">
+      <output>{{ '%.2f' % length_scale }}</output>
+      (menys = més ràpid)
+    </p>
+    {% endif %}
+
+    <hr>
+
+    <p>
+      <label for="usuari">Usuari:</label>
+      <select id="usuari" name="usuari">
+        {% for u, etiq in usuaris %}
+        <option value="{{ u }}" {% if u == usuari %}selected{% endif %}>{{ etiq }}</option>
+        {% endfor %}
+      </select>
+    </p>
+    <p>
+      <button type="submit" onclick="this.disabled=true; this.form.submit(); document.getElementById('estat').textContent='Generant...';">Generar</button>
+      <span id="estat"></span>
+    </p>
+  </form>
+
+  {% if error %}
+  <p><b>{{ error }}</b></p>
+  {% endif %}
+  {% if info and fitxer %}
+  <p>{{ info }}</p>
+  {% endif %}
+
+  {% if fitxer %}
+  <hr>
+  <h2>Sortida</h2>
+  <p>Fitxer: <code>{{ output_dir }}/{{ fitxer }}</code></p>
+  <div id="resultPlayer" data-src="/audio/{{ fitxer }}" data-name="{{ fitxer }}"></div>
+
+  <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+
+    // Crea un reproductor (forma d'ona + play/pausa + temps + descàrrega) dins de `el`
+    function createPlayer(el) {
+      el.classList.add("player");
+      el.innerHTML = `
+        <div class="wave"></div>
+        <div class="controls">
+          <button class="play" type="button" title="Reprodueix / Pausa">▶</button>
+          <span class="time">0:00 / 0:00</span>
+          <a class="download" download>⬇ Descarrega</a>
+        </div>`;
+      const btn = el.querySelector(".play");
+      const time = el.querySelector(".time");
+      const link = el.querySelector(".download");
+
+      const ws = WaveSurfer.create({
+        container: el.querySelector(".wave"),
+        height: 80,
+        waveColor: "#d1d5db",
+        progressColor: "#f97316",
+        cursorColor: "#f97316",
+        barWidth: 2,
+        barGap: 1,
+        barRadius: 2,
+      });
+      const pinta = () => time.textContent = fmt(ws.getCurrentTime()) + " / " + fmt(ws.getDuration());
+      ws.on("ready", pinta);
+      ws.on("timeupdate", pinta);
+      ws.on("play", () => btn.textContent = "❚❚");
+      ws.on("pause", () => btn.textContent = "▶");
+      ws.on("finish", () => btn.textContent = "▶");
+      btn.onclick = () => ws.playPause();
+
+      return {
+        load(src, name) {
+          link.href = src;
+          link.setAttribute("download", name || "");
+          ws.load(src);
+        },
+        ws,
+      };
+    }
+
+    const resultPlayer = createPlayer($("resultPlayer"));
+    resultPlayer.load($("resultPlayer").dataset.src, $("resultPlayer").dataset.name);
+  </script>
+  {% endif %}
+</body>
+</html>

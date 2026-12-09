@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <title>Síntesi de veu - Matxa-TTS v2</title>
+  <!-- Estil només del reproductor (el de clonacio-web); la resta de la pàgina sense disseny -->
+  <style>
+    .player {
+      max-width: 640px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 8px 0 16px;
+    }
+    .player .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-family: sans-serif;
+      font-size: 14px;
+    }
+    .player .play {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f97316;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .player .time { color: #6b7280; font-variant-numeric: tabular-nums; }
+    .player .download { margin-left: auto; color: #374151; text-decoration: none; }
+    .player .download:hover { color: #f97316; }
+  </style>
+</head>
+<body>
+  <h1>Síntesi i clonació de veu</h1>
+
+  <form method="post" action="/">
+    <table>
+      <tr>
+        <td valign="top">
+          <label for="text">Text:</label><br>
+          <textarea id="text" name="text" rows="8" cols="80">{{ text }}</textarea>
+        </td>
+        <td valign="top">
+          <label for="textos">Textos d'exemple:</label><br>
+          <select id="textos" size="8">
+            {% for titol in textos %}
+            <option>{{ titol }}</option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+    </table>
+    <script>
+      const TEXTOS = {{ textos | tojson }};
+      // "click" perquè també recarregui el text si tornes a clicar el mateix ítem
+      const llista = document.getElementById("textos");
+      const carrega = () => { if (llista.value) document.getElementById("text").value = TEXTOS[llista.value]; };
+      llista.addEventListener("click", carrega);
+      llista.addEventListener("change", carrega);
+    </script>
+    {% if sliders %}
+    <p>
+      <label for="temperature">Temperatura:</label>
+      <input type="range" id="temperature" name="temperature"
+             min="{{ rang_temp.min }}" max="{{ rang_temp.max }}" step="{{ rang_temp.step }}" value="{{ temperature }}"
+             oninput="this.nextElementSibling.value = Number(this.value).toFixed(2)">
+      <output>{{ '%.2f' % temperature }}</output>
+    </p>
+    <p>
+      <label for="length_scale">Velocitat (length scale):</label>
+      <input type="range" id="length_scale" name="length_scale"
+             min="{{ rang_len.min }}" max="{{ rang_len.max }}" step="{{ rang_len.step }}" value="{{ length_scale }}"
+             oninput="this.nextElementSibling.value = Number(this.value).toFixed(2)">
+      <output>{{ '%.2f' % length_scale }}</output>
+      (menys = més ràpid)
+    </p>
+    {% endif %}
+
+    <hr>
+
+    <p>
+      <label for="usuari">Usuari:</label>
+      <select id="usuari" name="usuari">
+        {% for u, etiq in usuaris %}
+        <option value="{{ u }}" {% if u == usuari %}selected{% endif %}>{{ etiq }}</option>
+        {% endfor %}
+      </select>
+    </p>
+    <p>
+      <button type="submit" onclick="this.disabled=true; this.form.submit(); document.getElementById('estat').textContent='Sintetitzant i clonant...';">Síntesi i clonació</button>
+      <span id="estat"></span>
+    </p>
+  </form>
+
+  {% if error %}
+  <p><b>{{ error }}</b></p>
+  {% endif %}
+
+  {% if fitxer %}
+  <hr>
+  <h2>Síntesi</h2>
+  <p>{{ info }}</p>
+  <p>Fitxer: <code>{{ output_dir }}/{{ fitxer }}</code></p>
+  <div id="synthPlayer" class="player"></div>
+
+  <h2>Clonació</h2>
+  {% if clon %}
+  <p>Model <code>{{ model_rvc }}</code> <small>index: {{ index_rvc }}</small> · {{ segons_rvc }} s</p>
+  <p>Fitxer: <code>{{ output_dir }}/{{ clon }}</code></p>
+  <div id="clonPlayer" class="player"></div>
+  {% else %}
+  <p><b>La clonació ha fallat:</b> {{ error_rvc }}</p>
+  {% endif %}
+
+  <script type="module">
+    import WaveSurfer from "https://cdn.jsdelivr.net/npm/wavesurfer.js@7/dist/wavesurfer.esm.js";
+
+    const $ = (id) => document.getElementById(id);
+
+    // ---------- Reproductor amb forma d'ona + descàrrega (el de clonacio-web) ----------
+    function createPlayer(container) {
+      container.innerHTML = `
+        <div class="wave"></div>
+        <div class="controls">
+          <button class="play" type="button" title="Play / Pausa">▶</button>
+          <span class="time">0:00 / 0:00</span>
+          <a class="download" title="Descarregar">⬇ Descarregar</a>
+        </div>`;
+
+      const ws = WaveSurfer.create({
+        container: container.querySelector(".wave"),
+        height: 64,
+        waveColor: "#9ca3af",
+        progressColor: "#f97316",
+        cursorColor: "#f97316",
+        barWidth: 2,
+        barGap: 1,
+        barRadius: 2,
+      });
+
+      const playBtn = container.querySelector(".play");
+      const time = container.querySelector(".time");
+      const dl = container.querySelector(".download");
+
+      const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+      const updateTime = () =>
+        (time.textContent = `${fmt(ws.getCurrentTime())} / ${fmt(ws.getDuration())}`);
+
+      ws.on("ready", updateTime);
+      ws.on("timeupdate", updateTime);
+      ws.on("play", () => (playBtn.textContent = "⏸"));
+      ws.on("pause", () => (playBtn.textContent = "▶"));
+      ws.on("finish", () => (playBtn.textContent = "▶"));
+      playBtn.addEventListener("click", () => ws.playPause());
+
+      return {
+        load(url) {
+          ws.load(url);
+          dl.href = url + "?download=1";
+        },
+        clear() {
+          ws.pause();
+          ws.empty();
+        },
+      };
+    }
+
+    createPlayer($("synthPlayer")).load(`/audio/${encodeURIComponent({{ fitxer | tojson }})}`);
+    {% if clon %}
+    createPlayer($("clonPlayer")).load(`/audio/${encodeURIComponent({{ clon | tojson }})}`);
+    {% endif %}
+  </script>
+  {% endif %}
+</body>
+</html>
