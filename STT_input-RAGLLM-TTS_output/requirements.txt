@@ -1,0 +1,11 @@
+# venv del projecte STT_input-RAGLLM-TTS_output (Whisper + RAG).
+# La síntesi de veu NO s'instal·la aquí: fa servir el venv ~/veu-catala/venv-matxa-v2
+faster-whisper
+sounddevice
+scipy
+qdrant-client
+sentence-transformers
+ollama
+num2words
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*
