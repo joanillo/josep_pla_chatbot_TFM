@@ -31,13 +31,131 @@
 % =====================================================================
 \section{Resultats del TTS i la clonació de veu}
 \label{sec:res_tts}
-% TODO
 
 \subsection{Síntesi de veu catalana}
-% TODO
+\label{subsec:res_sintesi}
 
+\subsubsection{Qualitat i cobertura dialectal}
+
+Matxa-TTS v2 genera una veu natural i intel·ligible amb les 16 veus de la taula~\ref{tab:matxa_veus}, i cada veu conserva els trets del seu dialecte. Aquesta era la principal limitació del primer model multiparlant del projecte AINA, en què totes les veus sonaven amb accent central (secció~\ref{subsec:ea_tts_catala}). % TODO: afegir 2-3 exemples concrets de trets dialectals observats (p. ex. vocalisme àton, pronúncia de la -r final, la v labiodental en valencià i balear...)
+
+Durant les proves s'han observat els aspectes següents:
+
+\begin{itemize}
+    \item \textbf{Identificadors de veu.} La correspondència entre identificador, nom i dialecte de la fitxa del model no coincideix amb el que se sent en cinc parelles de veus. S'ha corregit per audició (taula~\ref{tab:matxa_veus}).
+    \item \textbf{Números i símbols.} Sense normalització, el model llegeix malament les xifres, que són freqüents a les respostes del LLM (dates, segles). La funció de normalització (secció~\ref{subsec:tts_sintesi}) resol aquest problema. % TODO: casos que encara fallen (sigles, abreviatures, paraules estrangeres?)
+    \item \textbf{Velocitat i temperatura.} L'escombrat de paràmetres mostra que % TODO: conclusions de l'escombrat (rang de length_scale natural, efecte de la temperatura)
+    \ldots
+    \item \textbf{Noms propis i topònims.} % TODO: com pronuncia noms com Palafrugell, Llofriu, Calella, Cadaqués...
+\end{itemize}
+
+\subsubsection{Velocitat de síntesi}
+
+La taula~\ref{tab:res_rtf} mostra el factor de temps real (RTF) de la síntesi a la màquina IA: el temps de càlcul dividit per la durada de l'àudio generat. Un RTF inferior a 1 vol dir que la síntesi és més ràpida que la reproducció.
+
+% TODO: omplir amb els valors que mostra matxa_graphemes_alvocat_inference.py (Mean RTF i Mean RTF Waveform) amb --text_file sobre un conjunt de frases
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Factor de temps real (RTF) de Matxa-TTS v2 a la màquina IA (GPU), amb 20 passos de \textit{flow matching}.}
+    \label{tab:res_rtf}
+    \begin{tabular}{l c c}
+        \hline
+        \textbf{Configuració} & \textbf{RTF model acústic} & \textbf{RTF amb vocoder} \\
+        \hline
+        Matxa v2 + alVoCat, amb \textit{denoiser} & \ldots & \ldots \\
+        Matxa v2 + alVoCat + RVC (veu de Pla) & -- & \ldots \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Com que la síntesi es fa frase a frase i en paral·lel a la generació del LLM (secció~\ref{subsec:tts_sintesi}), el temps d'espera que percep l'usuari és el de la primera frase. % TODO: confirmar amb les mesures de la secció 4.5.3
+
+\subsubsection{Integració en el sistema}
+
+La síntesi està integrada en el sistema conversacional en les modalitats text--veu i veu--veu. Al repositori del projecte hi ha dos enregistraments de pantalla que en mostren el funcionament: una conversa de veu a veu amb el RAG (\texttt{josep\_\allowbreak{}pla\_\allowbreak{}RAG\_\allowbreak{}voice\_\allowbreak{}2\_\allowbreak{}voice\_\allowbreak{}conversation.mp4}) i una demostració de les veus de Matxa v2 (\texttt{video\_\allowbreak{}sintesi\_\allowbreak{}veus\_\allowbreak{}matxa2\_\allowbreak{}261210.mp4}), a la carpeta \texttt{videos\_screencast}.
+
+% ---------------------------------------------------------------------
 \subsection{Clonació de la veu de Josep Pla: rànquing Bradley-Terry}
-% TODO
+\label{subsec:res_clonacio_pla}
+
+% ---------------------------------------------------------------------
+% TODO: aquesta secció s'ha d'omplir amb els vots reals del test.
+% Passos:
+%   python avaluacio_bt.py vots_reals.csv --bootstrap 2000 --sortida resultats/
+% i copiar aquí els valors de resultats/informe.txt i les figures
+% resultats/puntuacions_bt.png i resultats/probabilitats_bt.png.
+% ATENCIÓ: els valors actuals de la carpeta paired_comparison_bradley_terry
+% (V3 guanyadora, 10 oients) són de DADES SIMULADES (vots_exemple.csv).
+% ---------------------------------------------------------------------
+
+\subsubsection{Participants i qualitat dels judicis}
+
+Han participat en el test % TODO
+\ldots{} oients, que han fet en total \ldots{} judicis (20 per oient). La consistència dels oients, mesurada amb el coeficient $\zeta$ de Kendall, va de \ldots{} a \ldots{}, i la consistència d'ordre, de \ldots{} a \ldots{}. % TODO: indicar si s'ha exclòs algun oient (--zeta-min)
+El coeficient d'acord entre oients és $u = \ldots$, i la segona mostra escoltada guanya el \ldots\,\% de les vegades (test binomial, $p = \ldots$), de manera que % TODO: hi ha / no hi ha efecte d'ordre
+\ldots
+
+\subsubsection{Rànquing}
+
+La taula~\ref{tab:res_bt} i la figura~\ref{fig:res_bt} mostren les puntuacions del model de Bradley-Terry per a les cinc candidates. El test de raó de versemblança indica que % TODO
+les veus \ldots{} són percebudes com a equivalents ($G^2 = \ldots$, 4 graus de llibertat, $p = \ldots$).
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption[Rànquing Bradley-Terry de la veu clonada de Pla]{Rànquing de les veus candidates segons el model de Bradley-Terry. $\beta$: puntuació en escala logit, centrada a 0; IC 95\,\%: interval de confiança per \textit{bootstrap} sobre els oients (2.000 rèpliques); $P(\text{millor})$: proporció de rèpliques en què la veu queda primera.}
+    \label{tab:res_bt}
+    \begin{tabular}{c l l c c c c}
+        \hline
+        \textbf{Pos.} & \textbf{Veu} & \textbf{Configuració} & $\boldsymbol{\beta}$ & \textbf{IC 95\,\%} & \textbf{Victòries} & $\boldsymbol{P(\textbf{millor})}$ \\
+        \hline
+        1 & \ldots & \ldots & \ldots & [\ldots, \ldots] & \ldots\,\% & \ldots \\
+        2 & \ldots & \ldots & \ldots & [\ldots, \ldots] & \ldots\,\% & \ldots \\
+        3 & \ldots & \ldots & \ldots & [\ldots, \ldots] & \ldots\,\% & \ldots \\
+        4 & \ldots & \ldots & \ldots & [\ldots, \ldots] & \ldots\,\% & \ldots \\
+        5 & \ldots & \ldots & \ldots & [\ldots, \ldots] & \ldots\,\% & \ldots \\
+        \hline
+    \end{tabular}
+\end{table}
+% A la columna "Configuració" posar: veu base Matxa, model RVC (jp1/jp2) i desplaçament de to.
+
+\begin{figure}[htbp]
+    \centering
+    % \includegraphics[width=0.75\textwidth]{imagenes/puntuacions_bt.png}
+    \fbox{\parbox[c][5cm][c]{0.75\textwidth}{\centering Gràfica: puntuacions $\beta$ amb IC 95\,\% (\texttt{puntuacions\_bt.png})}}
+    \caption{Puntuacions de Bradley-Terry de les veus candidates, amb els intervals de confiança del 95\,\%.}
+    \label{fig:res_bt}
+\end{figure}
+
+\subsubsection{Diferències entre parelles}
+
+% TODO: comentar la taula de tests binomials per parelles amb correcció de Holm (resultats/parelles.csv).
+% Punt clau: la diferència entre la primera i la segona veu és significativa o no?
+% Si l'IC de la diferència inclou el 0, cal dir que no es pot descartar un empat.
+\ldots
+
+\subsubsection{Model final}
+
+% TODO: confirmar amb els resultats. Proposta de redacció:
+La veu triada per al sistema és la combinació \ldots{} (veu base de Matxa \ldots, model RVC \ldots{} i desplaçament de to de \ldots{} semitons), amb $\beta = \ldots$ i una probabilitat de ser la millor del \ldots\,\%. Segons el model, aquesta veu seria preferida a la segona el \ldots\,\% de les vegades.
+
+Els resultats també permeten extreure conclusions sobre els factors de la graella de generació (secció~\ref{subsubsec:tts_pla_generacio}): % TODO
+\begin{itemize}
+    \item l'efecte de la veu base (central o balear);
+    \item l'efecte del model RVC (\texttt{jp1} o \texttt{jp2});
+    \item l'efecte del desplaçament de to ($-3$ o $-5$ semitons).
+\end{itemize}
+
+\subsubsection{Limitacions}
+
+Més enllà del rànquing, cal tenir en compte alguns límits de la clonació: % TODO: afegir una valoració global de la semblança amb la veu de Pla
+
+\begin{itemize}
+    \item \textbf{L'accent i el ritme són de la veu base}, no de Pla. RVC no transforma la prosòdia: l'entonació, les pauses i la pronúncia de les vocals són les de la veu de Matxa triada. Les veus centrals de Matxa no tenen els trets específics de l'empordanès que parlava Pla.
+    \item \textbf{Dades d'entrenament escasses i degradades.} Els models s'han entrenat amb pocs minuts d'enregistraments de televisió dels anys setanta i vuitanta.
+    \item \textbf{Avaluació relativa.} El test de comparació per parelles indica quina candidata s'assembla més a Pla, però no fins a quin punt s'hi assembla en termes absoluts. % TODO: valorar si cal un petit test complementari (p. ex. SMOS de la veu final)
+\end{itemize}
 
 % =====================================================================
 \section{Sistema integrat}

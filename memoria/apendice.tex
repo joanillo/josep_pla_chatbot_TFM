@@ -154,15 +154,6 @@ Documents en imatge escanejada que s'han convertit a text mitjançant reconeixem
 
 Aquest annex recull els codis relacionats amb el sistema RAG que no s'han inclòs al cos de la memòria. Els codis complets i la documentació del procés es troben al repositori del projecte i a la wiki. % TODO: afegir els enllaços al repositori GitHub i a la wiki
 
-% Estil per mostrar correctament els caràcters catalans dins dels llistats
-\lstdefinestyle{catala}{
-    literate=
-        {à}{{\`a}}1 {è}{{\`e}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ï}{{\"i}}1
-        {ò}{{\`o}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ü}{{\"u}}1 {ç}{{\c{c}}}1
-        {À}{{\`A}}1 {È}{{\`E}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ò}{{\`O}}1
-        {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ç}{{\c{C}}}1 {·}{{$\cdot$}}1
-}
-
 \section{Proves atòmiques}\label{sec:proves_atomiques}
 
 Abans d'integrar cada component al sistema complet, s'ha verificat el seu funcionament de manera aïllada amb proves atòmiques: \textit{scripts} breus i autocontinguts que comproven una sola funcionalitat amb unes dades d'entrada controlades i un resultat esperat conegut.
@@ -230,12 +221,240 @@ print(f"Top-1: {top1}/{n}   MRR@3: {rr / n:.3f}")
 \end{lstlisting}
 
 % =====================================================================
-\chapter{TTS: síntesi i clonació de veu}\label{chap:annex_tts}
+\chapter{STT: transcripció d'àudio}\label{chap:annex_stt}
 % TODO
 
 % =====================================================================
-\chapter{STT: transcripció d'àudio}\label{chap:annex_stt}
-% TODO
+\chapter{TTS: síntesi i clonació de veu}\label{chap:annex_tts}
+
+Aquest annex recull els fragments de codi, les proves i la configuració dels entorns relacionats amb la síntesi i la clonació de veu (secció~\ref{sec:tts}). El codi complet és al repositori del projecte, i el procés detallat, a la wiki (secció~\ref{sec:annex_tts_repo}).
+
+\section{Codis atòmics}\label{sec:annex_tts_codis}
+
+\subsection{Síntesi d'una frase amb Matxa-TTS v2}\label{subsec:annex_tts_matxa}
+
+El llistat~\ref{lst:annex_matxa_sintetitza} conté la funció de síntesi mínima, extreta de \texttt{genera\_veus.py}. Rep el text, l'identificador de la veu i els paràmetres de la taula~\ref{tab:matxa_parametres}, i retorna la forma d'ona a 22.050\,Hz. Inclou el \textit{denoiser}: es descodifica un espectrograma buit per obtenir el soroll propi del vocoder, i se'n resta una fracció (0,0025) de la magnitud de l'espectre abans de tornar al domini temporal.
+
+\begin{lstlisting}[language=Python, style=catala, caption={Síntesi d'una frase amb Matxa-TTS v2 i alVoCat, amb \textit{denoiser}.}, label={lst:annex_matxa_sintetitza}]
+import torch
+from vocos import Vocos
+from vocos.spectral_ops import ISTFT
+from matcha.models.matcha_tts import MatchaTTS
+from matcha.text import text_to_sequence
+from matcha.utils.utils import intersperse
+
+MATXA_HF = "BSC-LT/matxa-tts-v2-ca-multiaccent-graphemes"
+VOCODER_HF = "projecte-aina/alvocat-vocos-22khz"
+
+@torch.inference_mode()
+def sintetitza(model, vocoder, istft, text, spk_id, device,
+               temperature=0.667, length_scale=0.9, n_timesteps=20):
+    x = torch.tensor(intersperse(text_to_sequence(text, ["basic_cleaners"]), 0),
+                     dtype=torch.long, device=device)[None]
+    x_lengths = torch.tensor([x.shape[-1]], dtype=torch.long, device=device)
+    spks = torch.tensor([spk_id], dtype=torch.long, device=device)
+    out = model.synthesise(x, x_lengths, n_timesteps=n_timesteps,
+                           temperature=temperature, spks=spks,
+                           length_scale=length_scale, sway_sampling_coef=-1.0)
+    # Denoiser: resta el biaix del vocoder
+    _, spec = vocoder.decode(out["mel"])
+    _, spec_bias = vocoder.decode(torch.zeros_like(out["mel"]))
+    mag = torch.clamp(spec.abs() - spec_bias.abs() * 0.0025, min=0.0)
+    audio = istft(torch.polar(mag, torch.angle(spec)))
+    return audio.cpu().squeeze().numpy()
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+model = MatchaTTS.from_pretrained(MATXA_HF, token_hf=None, device=device).to(device)
+vocoder = Vocos.from_pretrained(VOCODER_HF, device=device).to(device)
+istft = ISTFT(n_fft=1024, hop_length=256, win_length=1024,
+              padding="same").to(device)
+audio = sintetitza(model, vocoder, istft,
+                   "Bon dia, sóc en Josep Pla.", 12, device)
+\end{lstlisting}
+
+\subsection{Normalització de números}\label{subsec:annex_tts_numeros}
+
+La funció \texttt{normalize\_numbers} de \texttt{sintesi\_catala.py} converteix en paraules les xifres que el model de grafemes no sap llegir (secció~\ref{subsec:tts_sintesi}). La taula~\ref{tab:annex_normalitzacio} en mostra alguns exemples.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Exemples de normalització del text abans de la síntesi.}
+    \label{tab:annex_normalitzacio}
+    \begin{tabular}{l l}
+        \hline
+        \textbf{Entrada} & \textbf{Sortida} \\
+        \hline
+        Va néixer el 1897 & Va néixer el mil vuit-cents noranta-set \\
+        al segle XX & al segle vint \\
+        Jaume I & Jaume primer \\
+        la 2a edició & la segona edició \\
+        un 50\% & un cinquanta per cent \\
+        3,5 quilòmetres & tres coma cinc quilòmetres \\
+        a les 10:30 & a les deu i trenta \\
+        \hline
+    \end{tabular}
+\end{table}
+% TODO: comprovar els exemples executant normalize_numbers()
+
+\subsection{Conversió de veu amb RVC}\label{subsec:annex_tts_rvc}
+
+La conversió es fa amb la classe \texttt{VC} de RVC, en un procés que es manté en marxa amb el model carregat (\textit{worker}) i rep les peticions en format JSON. El llistat~\ref{lst:annex_rvc} en mostra la part essencial, amb els paràmetres de la taula~\ref{tab:rvc_inferencia}.
+
+\begin{lstlisting}[language=Python, style=catala, caption={Conversió d'un àudio sintètic a la veu clonada amb RVC (extracte).}, label={lst:annex_rvc}]
+import soundfile as sf
+from infer.modules.vc.modules import VC
+from configs.config import Config
+
+RVC_PARAMS = {"f0_method": "rmvpe", "index_rate": 0.75,
+              "filter_radius": 3, "resample_sr": 0,
+              "rms_mix_rate": 0.25, "protect": 0.33}
+
+vc = VC(Config())
+vc.get_vc("josep-pla-2.pth")                 # model RVC
+info, (sr, audio) = vc.vc_single(
+    sid=0,
+    input_audio_path="matxa_bm.wav",          # sortida de Matxa
+    f0_up_key=-5,                             # semitons
+    f0_file=None,
+    file_index="added_IVF..._josep-pla-2_v2.index",
+    file_index2="",
+    **RVC_PARAMS)
+sf.write("josep_pla.wav", audio, sr)
+\end{lstlisting}
+
+\subsection{Model de Bradley-Terry: ajust i validació amb dades simulades}\label{subsec:annex_tts_bt}
+
+El llistat~\ref{lst:annex_bt} conté la funció que ajusta el model de Bradley-Terry a partir de la matriu de victòries, amb l'algorisme MM de \textcite{hunter2004mm} (secció~\ref{subsubsec:met_bradley_terry}).
+
+\begin{lstlisting}[language=Python, style=catala, caption={Ajust del model de Bradley-Terry amb l'algorisme MM (\texttt{avaluacio\_bt.py}).}, label={lst:annex_bt}]
+import numpy as np
+
+def ajusta_bt(W, prior=0.1, max_iter=10000, tol=1e-10):
+    """W[i, j] = victories de la veu i sobre la j.
+    Retorna beta (escala logit, centrada a 0)."""
+    n = W.shape[0]
+    Wp = W + prior * (1 - np.eye(n))   # victories virtuals
+    N = Wp + Wp.T                       # comparacions per parella
+    wins = Wp.sum(axis=1)
+    p = np.ones(n)
+    for _ in range(max_iter):
+        denom = (N / (p[:, None] + p[None, :])).sum(axis=1)
+        p_new = wins / denom
+        p_new /= np.exp(np.mean(np.log(p_new)))
+        if np.max(np.abs(p_new - p)) < tol:
+            p = p_new
+            break
+        p = p_new
+    beta = np.log(p)
+    return beta - beta.mean()
+\end{lstlisting}
+
+Per validar l'\textit{script} d'anàlisi abans de fer el test real, s'ha generat un conjunt de dades simulades (\texttt{avaluacio\_bt.py -{}-exemple}) amb aquestes condicions:
+
+\begin{itemize}
+    \item cinc veus amb unes puntuacions reals conegudes;
+    \item deu oients, cadascun amb les deu parelles en els dos ordres (200 judicis en total);
+    \item un biaix lleuger a favor de la segona mostra escoltada ($-0{,}3$ en escala logit);
+    \item un oient (O07) que respon gairebé a l'atzar.
+\end{itemize}
+
+La taula~\ref{tab:annex_bt_simulacio} compara les puntuacions reals amb les estimades. L'\textit{script} recupera l'ordre correcte de les cinc veus, i totes les puntuacions reals cauen dins de l'interval de confiança del 95\,\%, excepte la de V2, que en queda molt a prop.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Validació de l'anàlisi de Bradley-Terry amb dades simulades (10 oients, 200 judicis): puntuacions reals i estimades.}
+    \label{tab:annex_bt_simulacio}
+    \begin{tabular}{l r r c c}
+        \hline
+        \textbf{Veu} & $\boldsymbol{\beta}$ \textbf{real} & $\boldsymbol{\beta}$ \textbf{estimada} & \textbf{IC 95\,\%} & $\boldsymbol{P(\textbf{millor})}$ \\
+        \hline
+        V3 & 1,10  & 0,95  & [0,64; 1,40]   & 0,94 \\
+        V4 & 0,50  & 0,51  & [0,25; 0,80]   & 0,06 \\
+        V1 & 0,20  & 0,02  & [$-$0,35; 0,39] & 0,00 \\
+        V2 & $-$0,60 & $-$0,21 & [$-$0,50; 0,11] & 0,00 \\
+        V5 & $-$1,20 & $-$1,27 & [$-$1,50; $-$1,08] & 0,00 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La simulació també mostra les limitacions d'un test petit:
+
+\begin{itemize}
+    \item El test de raó de versemblança detecta clarament que les veus són diferents ($G^2 = 53{,}8$, $p < 10^{-10}$), però la diferència entre la primera i la segona veu no és concloent: l'interval de confiança de $\beta_{V3} - \beta_{V4}$ és $[-0{,}10;\ 1{,}10]$ i inclou el zero, tot i que el test binomial directe entre totes dues sí que és significatiu (17 victòries a 3, $p_{\text{Holm}} = 0{,}021$).
+    \item El biaix d'ordre simulat no es detecta (la segona veu guanya el 54,5\,\% de les vegades, $p = 0{,}23$).
+    \item Amb només 20 judicis per oient, el coeficient $\zeta$ no identifica l'oient que respon a l'atzar: O07 obté $\zeta = 0{,}40$, un valor semblant al de la resta, i l'oient amb la $\zeta$ més baixa és O08 ($0{,}20$).
+\end{itemize}
+
+En conseqüència, per al test real convé tenir com més oients millor i no excloure'n cap només pel valor de $\zeta$ sense revisar-ne les respostes.
+
+\section{Entorns virtuals (\textit{venv}) i dependències}\label{sec:annex_tts_venv}
+
+La síntesi i la clonació s'executen en dos entorns virtuals separats, perquè les seves dependències (versions de PyTorch i de les biblioteques de CUDA) no són compatibles entre si ni amb les de la resta del projecte.
+
+\subsection{Entorn de Matxa-TTS v2}
+
+L'entorn \texttt{venv-matxa-v2} es crea a la carpeta \texttt{\textasciitilde/veu-catala} de la màquina IA, a partir del codi de Matcha-TTS (branca \texttt{v2-graphemes}):
+
+\begin{lstlisting}[language=bash, caption={Instal·lació de l'entorn de Matxa-TTS v2.}, label={lst:annex_venv_matxa}]
+cd ~/veu-catala
+python3 -m venv venv-matxa-v2
+source venv-matxa-v2/bin/activate
+pip install --upgrade pip
+git clone -b v2-graphemes <URL del repositori de Matcha-TTS> Matcha-TTS  # TODO: URL
+cd Matcha-TTS
+pip install -e .
+pip install vocos
+\end{lstlisting}
+
+Les dependències principals són PyTorch ($\geq$\,2.0), Lightning, \texttt{conformer}, \texttt{diffusers}, \texttt{einops}, \texttt{librosa}, \texttt{huggingface-hub}, \texttt{vocos} i \texttt{encodec}. La llista completa és al fitxer \texttt{requirements.txt} de la carpeta \texttt{veu-catala/Matcha-TTS} del repositori. Els models es descarreguen automàticament de Hugging Face la primera vegada que s'executen. % TODO: indicar la versió de PyTorch/CUDA utilitzada (cu128 per a la RTX 5060 Ti)
+
+\subsection{Entorn de RVC}
+
+RVC s'executa amb rvc-no-gui en un entorn amb Python 3.10:
+
+\begin{lstlisting}[language=bash, caption={Instal·lació i ús de rvc-no-gui (esquema).}, label={lst:annex_venv_rvc}]
+cd ~/rvc-no-gui
+python3.10 -m venv venv
+source venv/bin/activate
+python pipeline.py setup     # dependencies i models auxiliars (HuBERT, RMVPE)
+python pipeline.py info      # comprova l'entorn (CPU, GPU, CUDA)
+
+# Entrenament i inferencia amb els scripts propis
+python entrenament.py --samples dades/josep_pla/ --model_name josep-pla-2 \
+    --num_epochs 200 --save_frequency_epochs 50 --batch_size 8
+python inferencia.py --model_name josep-pla-2 --final --out_dir resultats/
+\end{lstlisting}
+% TODO: revisar la sintaxi exacta dels arguments de pipeline.py, entrenament.py i inferencia.py
+
+El primer entrenament amb rvc-no-gui va fallar perquè faltaven els fitxers de referència de la carpeta \texttt{logs/mute}, que RVC fa servir per afegir fragments de silenci a les dades d'entrenament. Es van copiar del repositori original de RVC.
+
+\section{Repositori GitHub i wiki}\label{sec:annex_tts_repo}
+
+El codi d'aquesta part del projecte es troba al repositori \url{https://github.com/joanillo/josep_pla_chatbot_TFM}, a les carpetes següents:
+
+\begin{itemize}
+    \item \texttt{veu-catala/Matcha-TTS}: \textit{scripts} de síntesi amb Matxa-TTS v2 (inferència, generació de veus, escombrat de paràmetres i síntesi interactiva);
+    \item \texttt{STT\_\allowbreak{}input-RAGLLM-TTS\_\allowbreak{}output}: integració de la síntesi en el sistema conversacional (\texttt{tts\_worker.py});
+    \item \texttt{sintesi-web}: interfície web de síntesi i clonació;
+    \item \texttt{veus\_josep\_pla}: mostres de la veu clonada de Pla i \textit{scripts} del test de comparació per parelles (\texttt{paired\_\allowbreak{}comparison\_\allowbreak{}bradley\_\allowbreak{}terry});
+    \item \texttt{videos\_screencast}: enregistraments de demostració.
+\end{itemize}
+
+{\sloppy Els \textit{scripts} d'automatització de RVC (\texttt{entrenament.py}, \texttt{inferencia.py}, \texttt{separar\_\allowbreak{}veu.py}) % TODO: pujar-los al repositori
+i els models entrenats no són al repositori. Els models no s'hi publiquen per la mida i perquè contenen la veu de persones reals.\par}
+
+El procés de treball, amb totes les proves i incidències, està documentat a la wiki del projecte:
+
+{\sloppy
+\begin{itemize}
+    \item Síntesi de veu: \url{https://vps-9108d4b0.vps.ovh.net/wiki/index.php?title=TTS:_S\%C3\%ADntesi_de_veu}
+    \item Clonació de veu: \url{https://vps-9108d4b0.vps.ovh.net/wiki/index.php?title=Clonaci\%C3\%B3_de_veu}
+    \item RVC-NO-GUI i automatització de la clonació: \url{https://vps-9108d4b0.vps.ovh.net/wiki/index.php?title=RVC-NO-GUI_i_automatitzaci\%C3\%B3_de_clonaci\%C3\%B3}
+\end{itemize}
+\par}
+% TODO: si la wiki passa a wiki.joanillo.cat, actualitzar els enllaços
 
 % =====================================================================
 \chapter{Interfície gràfica}\label{chap:annex_interficie}
@@ -393,7 +612,7 @@ async def respon(update, context, text):
 El bot depèn de dos serveis que s'han d'estar executant a la màquina IA:
 
 \begin{itemize}
-    \item \textbf{Qdrant}, en un contenidor Docker amb l'opció \texttt{--restart unless-stopped}, perquè s'iniciï automàticament quan arrenca la màquina (secció~\ref{subsec:qdrant});
+    \item \textbf{Qdrant}, en un contenidor Docker amb l'opció \texttt{-{}-restart unless-stopped}, perquè s'iniciï automàticament quan arrenca la màquina (secció~\ref{subsec:qdrant});
     \item \textbf{Ollama}, que serveix els LLM.
 \end{itemize}
 

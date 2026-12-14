@@ -3,7 +3,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 %\usepackage[spanish,es-tabla]{babel}
-\usepackage[catalan,ca-tabla]{babel}
+%\usepackage[catalan,ca-tabla]{babel}
+\usepackage[catalan]{babel}
 
 % \usepackage{hyphenat}
 % \hyphenation{apren-di-zaje pro-fun-do}
@@ -15,7 +16,9 @@
 % Bibliografía
 \usepackage[style=authoryear]{biblatex}
 \usepackage{csquotes}
+\DeclareQuoteAlias{spanish}{catalan}  % csquotes no té estil català: cometes « » com en castellà
 \addbibresource{bibliografia.bib}
+\addbibresource{bibliografia_tts.bib}
 % \usepackage[authoryear,round]{natbib}
 % \bibliographystyle{unsrtnat}
 
@@ -26,6 +29,7 @@
 
 % Estilo
 \usepackage{amsmath,amssymb,amsfonts,stackrel,hyperref}
+\usepackage{xurl}  % permet partir les URL llargues en qualsevol punt
 % \numberwithin{equation}{section}
 \usepackage{graphicx,xcolor}
 % Colores de las paletas de identidad corporativa de la UNED
@@ -80,6 +84,14 @@
 }
 \lstset{style=estiloMUICD}
 
+% Estil per mostrar correctament els caràcters catalans dins dels llistats
+\lstdefinestyle{catala}{
+    literate=
+        {à}{{\`a}}1 {è}{{\`e}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ï}{{\"i}}1
+        {ò}{{\`o}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ü}{{\"u}}1 {ç}{{\c{c}}}1
+        {À}{{\`A}}1 {È}{{\`E}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ò}{{\`O}}1
+        {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ç}{{\c{C}}}1 {·}{{$\cdot$}}1
+}
 
 % Tikz
 \usepackage{tikz}
@@ -124,7 +136,7 @@
 
 \tableofcontents
 \listoffigures
-\renewcommand{\listtablename}{Índice de tablas}
+\renewcommand{\listtablename}{Índex de taules}
 \listoftables
 
 
@@ -144,7 +156,7 @@
 
 % \bibliography{bibliografia}
 \printbibliography
-\addcontentsline{toc}{chapter}{Bibliografía y referencias} %Para 
+\addcontentsline{toc}{chapter}{Bibliografia i referències} %Para 
 % \nocite{*}
 \glsaddall
 

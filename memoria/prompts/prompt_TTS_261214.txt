@@ -1,0 +1,110 @@
+Estic fent la memòria del TFM del Màster de Tecnologies del Llenguatge de la UNED. El títol del TFM és "Chatbot conversacional sobre l’obra de Josep Pla
+De tota la memòria del TFM". Et passo el fitxer index_TFM_v5.txt per tal de què et facis la panoràmica de què estic fent en aquest TFM.
+Aquests dies he estat treballant sobre síntesi de veu catalana a partir del model Matxa-v2 del Projecte AINA, i també de la clonació de veu amb l'objectiu de clonar la veu de Josep Pla.
+Et passo la informació a la wiki sobre tots aquests temes:
+
+* TTS: Síntesi de veu: https://vps-9108d4b0.vps.ovh.net/wiki/index.php?title=TTS:_S%C3%ADntesi_de_veu -> aquí no cal parlar de les primeres proves que vaig fer amb F5-TTS i Vits. Hem de parlar directament del Model Matxa-v2 dialectal.
+* Clonació de veu: https://vps-9108d4b0.vps.ovh.net/wiki/index.php?title=Clonaci%C3%B3_de_veu
+* RVC-NO-GUI i automatització de clonació: https://vps-9108d4b0.vps.ovh.net/wiki/index.php?title=RVC-NO-GUI_i_automatitzaci%C3%B3_de_clonaci%C3%B3
+
+El github del projecte és:
+* https://github.com/joanillo/josep_pla_chatbot_TFM/
+
+Les carpetes rellevants
+
+
+1. Introducció
+	1.1. Motivació
+		1.1.1. Josep Pla i la divulgació de la seva obra
+		1.1.2. Tecnologies del Llenguatge per a la divulgació de l'obra de Josep Pla
+	1.2. Proposta i objectius
+		1.2.1. Objectiu general
+		1.2.2. Objectius específics
+			1.2.2.1. RAG sobre l'obra de Josep Pla
+			1.2.2.2. STT: transcripció d'àudio
+			1.2.2.3. TTS: síntesi i clonació de veu
+			1.2.2.4. Interfície gràfica
+
+2. Estat de l'art
+...
+	2.5. Síntesi de veu (TTS) i clonació de veu per al català
+		2.5.1. Síntesi de veu catalana
+		2.5.2. Clonació de veu
+		2.5.3. Avaluació subjectiva de veu
+
+3. Materials i mètodes
+...
+	3.8. TTS: síntesi i clonació de veu
+		3.8.1. Síntesi de veu catalana
+		3.8.2. Clonació de veus catalanes
+		3.8.3. Clonació de la veu de Josep Pla
+			3.8.3.1. Selecció i preparació de les mostres d'àudio de referència
+			3.8.3.2. Generació de les mostres d'avaluació
+			3.8.3.2. Avaluació de les mostres. Selecció final del model
+
+4. Resultats
+...
+	4.4. Resultats del TTS i la clonació de veu
+		4.4.1. Síntesi de veu catalana
+		4.4.2. Clonació de la veu de Josep Pla
+
+ANNEXOS
+
+D. TTS: síntesi i clonació de veu
+	D.1. Codis atòmics
+	D.2. Entorn virtual (venv) i dependències
+	D.3. Repositori GitHub i wiki
+
+Et passo els documents següents:
+
+* fitxer index_TFM_v5.txt
+* la memòria en el seu estat actual, fitxers:
+	** Documento_maestro.tex
+	** capitulos/2.estado_del_arte.tex
+	** capitulos/3.materiales_y_metodos.tex
+	** capitulos/4.resultados.tex
+	** apendice.tex
+
+S'han d'omplir els punts que hem comentat i que tenen a veure amb la síntesi i clonació de veu.
+
+============================
+
+Llegeixo primer les tres pàgines de la wiki i el repositori, i després redacto les seccions de TTS (2.5, 3.8, 3.11.3, 4.4 i l'annex D) en LaTeX.
+
+He omplert totes les seccions de síntesi i clonació de veu, i el document compila sense referències creuades trencades. Els resultats del test de Bradley-Terry encara no els he pogut posar perquè els vots reals no existeixen.
+
+Què hi ha a cada fitxer
+
+2.estado_del_arte.tex (2.5): com ha evolucionat la síntesi de veu fins a Matcha-TTS i Vocos, i els recursos d'AINA per al català: LaFresCat, Matxa v1 i Matxa v2 amb grafemes, amb la taula de mètriques que publica el BSC. També hi ha la clonació (TTS adaptat o conversió de veu, com funciona RVC, el problema dels enregistraments d'arxiu, l'ètica) i l'avaluació subjectiva (MOS/SMOS, MUSHRA, mètriques objectives, comparació per parelles). La resta del capítol 2 només té els títols.
+3.materiales_y_metodos.tex:
+3.8: una figura de la cadena Matxa → alVoCat → RVC i les taules de veus i de paràmetres. També explica la normalització de números, els scripts i com s'integra tts_worker.py al sistema.
+3.8.2: les eines RVC i rvc-no-gui, la separació de la veu, els paràmetres d'entrenament i d'inferència, l'automatització i la configuració de cada veu.
+3.8.3: les fonts de la veu de Pla (Giravolt i Miramar), els models jp1 i jp2, la graella de mostres i la preselecció de 5 candidates.
+3.11, nova: el disseny del test amb referència i el model de Bradley-Terry, amb totes les fórmules i els controls estadístics que fa avaluacio_bt.py. Els apartats 3.11.1 i 3.11.2 tenen només el títol.
+4.resultados.tex (4.4): la síntesi té observacions i una taula de velocitat (RTF) per omplir. La clonació té l'estructura completa (oients, rànquing, taula, figura, model final, limitacions) amb buits.
+apendice.tex (annex D): codis atòmics de Matxa, de la normalització, de RVC i de l'ajust de Bradley-Terry, els entorns virtuals, i els enllaços al repositori i a la wiki. He posat l'annex d'STT abans del de TTS perquè l'ordre coincideixi amb l'índex (C i D).
+bibliografia_tts.bib: 30 entrades per afegir a bibliografia.bib.
+
+Coses a revisar
+
+Dades simulades: els resultats de Bradley-Terry del repositori (V3 guanyadora, 10 oients) surten de vots_exemple.csv, que són dades simulades. No els he presentat com a resultats. Els he fet servir a l'annex per validar l'script: recupera bé l'ordre de les veus, però no detecta l'oient que respon a l'atzar. Quan tinguis els vots reals, executa avaluacio_bt.py i omple la secció 4.4.2.
+Configuració final de la veu de Pla: el teu llegir.txt diu BM (id 10), jp2 i -5 semitons, però a sintesi-web/app.py, Josep_Pla_2 té el parlant 12 i to 0. Ho he marcat amb un TODO.
+Dades que no he pogut confirmar: a qui corresponen us1–us3 (la meva hipòtesi és Grau, CM i Quim), la durada de l'àudio d'entrenament de Pla, en què es diferencien jp1 i jp2, la freqüència de mostreig de RVC i el text de les mostres. Hi ha uns 115 comentaris % TODO amb tots aquests buits, una part dels quals són els títols buits d'altres seccions.
+Material que no és al repositori: els scripts entrenament.py, inferencia.py i separar_veu.py. Tampoc no hi he trobat la URL exacta de la branca v2-graphemes de Matcha-TTS.
+Opcions -- en lletra mecanogràfica: ara s'escriuen \texttt{-{}-text_input}. Escrits amb --, a la pàgina sortien amb un sol guionet. També ho he corregit a la secció del bot.
+Error previ a otros/resum.tex: hi ha un & sense escapar a "Question & Answering". Cal canviar-lo per \&.
+Índex: l'apartat 3.8.3.2 hi surt repetit; el segon hauria de ser 3.8.3.3.
+
+La compilació de prova l'he feta sense biber ni el paquet de català, així que les cites no s'han pogut resoldre. Cal compilar-ho amb la teva instal·lació per veure-les.
+
+2.estado del arte
+TEX
+3.materiales y metodos
+TEX
+4.resultados
+TEX
+Apendice
+TEX
+Bibliografia tts
+BIB
+
