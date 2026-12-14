@@ -20,6 +20,18 @@ Carpetes que estan en el portàtil:
 
 Carpetes que estan en la màquina IA:
 ------------------------------------
--...
-
+-clonacio-web
+-embeddings
+-ingesta
+-model-whisper
+-ocr
+-pygame
+-salamandraTA
+-samples_diferents_parlants
+-sintesi-web
+-STT_input-RAGLLM-text_output
+-STT_input-RAGLLM-TTS_output
+-traduccio_cast_cat
+-veu-catala
+-videos_screencast
 

@@ -1,10 +1,13 @@
 """
-Genera la mateixa frase amb les 16 veus de Matxa-TTS v2 (multiaccent, grafemes).
+Genera una bateria de 10 frases amb les 16 veus de Matxa-TTS v2 (multiaccent, grafemes).
+
+Cada fitxer de sortida porta com a sufix el número de la frase (_01.wav, _02.wav, ...).
 
 Ús (amb el venv activat, des de la carpeta Matcha-TTS):
     python genera_veus.py
-    python genera_veus.py --text "Una altra frase de prova." --output_dir proves
+    python genera_veus.py --output_dir proves
     python genera_veus.py --veus 6 7 8 9          # només algunes veus
+    python genera_veus.py --frases 1 3 5          # només algunes frases (numerades de l'1 al 10)
 
 Recorda: escriu els números en lletres ("vint-i-tres", no "23").
 """
@@ -32,17 +35,31 @@ VEUS = {
     3: ("central", "elia"),
     4: ("nord-occidental", "pere"),
     5: ("nord-occidental", "emma"),
-    6: ("valencia", "gina"),
-    7: ("valencia", "lluc"),
+    6: ("valencia", "lluc"),
+    7: ("valencia", "gina"),
     8: ("valencia", "arnau"),
     9: ("valencia", "berta"),
     10: ("balear", "bm"),
     11: ("central", "cf"),
     12: ("central", "cm"),
     13: ("nord-occidental", "estel"),
-    14: ("septentrional", "laura"),
-    15: ("septentrional", "jordi"),
+    14: ("septentrional", "jordi"),
+    15: ("septentrional", "laura"),
 }
+
+# Bateria de frases de prova (frases planes, sense accents ni interrogants).
+FRASES = [
+    "Avui el sol entra per la finestra del menjador i tot sembla possible, encara que fora faci fred i el carrer estigui buit.",
+    "Ballem sense sabates fins que surti la lluna, i quan arribi la matinada tornarem a casa cantant per la carretera.",
+    "La platja estava plena de gent que cantava amb nosaltres, i el soroll de les onades se sentia per sota de la guitarra.",
+    "Tenim la furgoneta a punt i les ganes de marxar, ara ens falta decidir si anem cap al nord o seguim la costa.",
+    "Sempre que plou penso en aquell estiu a la costa, les nits a la sorra mirant les estrelles amb la teva samarreta posada.",
+    "Els amics de sempre ens esperen al bar del poble, amb la taula de fora parada i una ampolla de vi negre per obrir.",
+    "Respira fort i deixa que el ritme et porti lluny, que les preocupacions es quedin a terra mentre tu vas pujant.",
+    "Les nits de juliol fan olor de mar i de festa, i els carrers del poble s'omplen de llums penjades d'una finestra a l'altra.",
+    "Pujarem la muntanya abans que surti el sol, i des de dalt veurem tot el poble encara adormit sota la boira.",
+    "No tinc pressa, avui la vida va lenta, i penso quedar-me estirat a l'herba fins que el cel es torni de color taronja.",
+]
 
 
 @torch.inference_mode()
@@ -75,10 +92,10 @@ def sintetitza(model, vocoder, istft, text, spk_id, device,
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--text", default="Bon dia, això és una prova de síntesi de veu en català.")
-    #p.add_argument("--text", default="Com he avançat fa un moment, ara ha arribat el torn d'un dels gèneres que em resulta més plaent de llegir, el format per les narracions admirablement incomprensibles, que no pas confuses. Per provar de fer-me entendre posaré un exemple, una narració de Mercè Rodoreda.")
     p.add_argument("--output_dir", default="veus_matxa/")
     p.add_argument("--veus", type=int, nargs="+", default=sorted(VEUS), help="ID de les veus a generar")
+    p.add_argument("--frases", type=int, nargs="+", default=list(range(1, len(FRASES) + 1)),
+                   help=f"Números de les frases a generar (1-{len(FRASES)})")
     p.add_argument("--temperature", type=float, default=0.7)
     p.add_argument("--length_scale", type=float, default=0.9, help="Més alt = més lent")
     p.add_argument("--steps", type=int, default=20, help="Passos de flow matching")
@@ -99,15 +116,24 @@ def main():
 
     for spk_id in args.veus:
         if spk_id not in VEUS:
-            print(f"  ID {spk_id} desconegut, el salto.")
+            print(f"  ID de veu {spk_id} desconegut, el salto.")
             continue
         accent, nom = VEUS[spk_id]
-        fitxer = out_dir / f"{spk_id:02d}_{accent}_{nom}.wav"
-        audio = sintetitza(model, vocoder, istft, args.text, spk_id, device,
-                           args.temperature, args.length_scale, args.steps,
-                           denoise=not args.sense_denoiser)
-        sf.write(fitxer, audio, SAMPLE_RATE)
-        print(f"  {fitxer}  ({len(audio) / SAMPLE_RATE:.1f} s)")
+        print(f"Veu {spk_id:02d} ({accent}, {nom}):")
+
+        for num_frase in args.frases:
+            if not 1 <= num_frase <= len(FRASES):
+                print(f"  Frase {num_frase} fora de rang, la salto.")
+                continue
+            text = FRASES[num_frase - 1]
+            fitxer = out_dir / (f"{spk_id:02d}_{accent}_{nom}"
+                                f"_temp{args.temperature:.2f}_ls{args.length_scale:.2f}"
+                                f"_{num_frase:02d}.wav")
+            audio = sintetitza(model, vocoder, istft, text, spk_id, device,
+                               args.temperature, args.length_scale, args.steps,
+                               denoise=not args.sense_denoiser)
+            sf.write(fitxer, audio, SAMPLE_RATE)
+            print(f"  {fitxer}  ({len(audio) / SAMPLE_RATE:.1f} s)")
 
     print(f"Fet! Els àudios són a '{out_dir}/'.")
 

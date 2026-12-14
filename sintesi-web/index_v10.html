@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Síntesi i clonació de veu (TFM MTL - JQC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Estil general: net i neutre ---------- */
+    :root {
+      --fons: #fafaf9;
+      --targeta: #ffffff;
+      --text: #1c1917;
+      --suau: #57534e;
+      --molt-suau: #a8a29e;
+      --vora: #e7e5e4;
+      --vora-forta: #d6d3d1;
+      --accent: #f97316;          /* només al reproductor, com abans */
+      --radi: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--fons);
+      color: var(--text);
+      font-family: "Figtree", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .pagina { max-width: 960px; margin: 0 auto; padding: 24px 20px 48px; }
+
+    /* Capçalera */
+    .capcalera {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+    .usuari { font-size: 14px; color: var(--suau); }
+    .usuari b { color: var(--text); font-weight: 600; }
+    .usuari a { color: var(--suau); }
+    .usuari a:hover { color: var(--text); }
+
+    /* Targetes */
+    .targeta {
+      background: var(--targeta);
+      border: 1px solid var(--vora);
+      border-radius: var(--radi);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 18px; font-weight: 600; margin: 24px 0 4px; }
+    .targeta > h2:first-child { margin-top: 0; }
+    .meta { font-size: 14px; color: var(--suau); margin: 0 0 8px; }
+    .meta b { color: var(--text); font-weight: 600; }
+
+    /* Formulari */
+    label { display: block; font-size: 14px; font-weight: 600; color: #44403c; margin-bottom: 6px; }
+    .text-i-llista { display: grid; grid-template-columns: 1fr 260px; gap: 16px; }
+    @media (max-width: 720px) { .text-i-llista { grid-template-columns: 1fr; } }
+    textarea, select {
+      width: 100%;
+      font: inherit; color: var(--text);
+      background: #fff;
+      border: 1px solid var(--vora-forta);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    textarea { height: 200px; resize: vertical; }
+    #textos { height: 200px; padding: 6px; font-size: 14px; }
+    #textos option { padding: 4px 6px; border-radius: 4px; }
+    textarea:focus, select:focus { outline: 2px solid var(--molt-suau); outline-offset: 1px; }
+    .fila { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .fila .camp { flex: 1 1 320px; }
+    button[type=submit] {
+      font: inherit; font-weight: 600;
+      background: var(--text); color: #fff;
+      border: none; border-radius: 8px;
+      padding: 11px 20px; cursor: pointer;
+    }
+    button[type=submit]:hover { background: #44403c; }
+    button[type=submit]:disabled { opacity: 0.5; cursor: default; }
+    #estat { font-size: 14px; color: var(--suau); }
+    .error {
+      border-left: 3px solid #b91c1c; background: #fff;
+      padding: 10px 14px; border-radius: 6px; margin-bottom: 20px; font-size: 15px;
+    }
+    .falta { font-size: 14px; color: var(--suau); }
+
+    /* Peu */
+    .peu { border-top: 1px solid var(--vora-forta); margin-top: 32px; padding-top: 16px; color: var(--suau); font-size: 15px; }
+    .peu h2 { color: var(--text); }
+
+    /* ---------- Reproductor (el de clonacio-web) ---------- */
+    .player {
+      max-width: 640px;
+      border: 1px solid var(--vora);
+      border-radius: var(--radi);
+      background: #fff;
+      padding: 10px 12px;
+      margin: 8px 0 4px;
+    }
+    .player .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    .player .play {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .player .time { color: #6b7280; font-variant-numeric: tabular-nums; }
+    .player .download { margin-left: auto; color: #374151; text-decoration: none; }
+    .player .download:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+<div class="pagina" id="pagina">
+
+  <div class="capcalera">
+    <h1>Síntesi i clonació de veu (TFM MTL - JQC)</h1>
+    <div class="usuari">
+      Usuari: <b>{{ usuari or "(cap)" }}</b>
+      {% if amb_caddy %}
+      · <a href="#" id="logout">Tancar sessió</a>
+      {% else %}
+      · accés local
+      {% endif %}
+    </div>
+  </div>
+  <script>
+    // Amb basic_auth no hi ha "sessió" al servidor: per sortir, fem una petició amb credencials
+    // falses. Caddy respon 401 i el navegador oblida les bones. En tornar a entrar, demana la contrasenya.
+    const lo = document.getElementById("logout");
+    if (lo) lo.addEventListener("click", (e) => {
+      e.preventDefault();
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", "/logout", true, "logout", "logout");
+      xhr.onloadend = () => {
+        document.getElementById("pagina").innerHTML =
+          '<div class="capcalera"><h1>Síntesi i clonació de veu (TFM MTL - JQC)</h1></div>' +
+          '<div class="targeta"><p>Has tancat la sessió. <a href="/">Torna a entrar</a></p>' +
+          '<p class="meta">Si el navegador no et demana la contrasenya, tanca la finestra del navegador.</p></div>';
+      };
+      xhr.send();
+    });
+  </script>
+
+  <form method="post" action="/" class="targeta">
+    <div class="text-i-llista">
+      <div>
+        <label for="text">Text</label>
+        <textarea id="text" name="text">{{ text }}</textarea>
+      </div>
+      <div>
+        <label for="textos">Textos d'exemple</label>
+        <select id="textos" size="8">
+          {% for titol in textos %}
+          <option>{{ titol }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <script>
+      const TEXTOS = {{ textos | tojson }};
+      // "click" perquè també recarregui el text si tornes a clicar el mateix ítem
+      const llista = document.getElementById("textos");
+      const carrega = () => { if (llista.value) document.getElementById("text").value = TEXTOS[llista.value]; };
+      llista.addEventListener("click", carrega);
+      llista.addEventListener("change", carrega);
+    </script>
+
+    <div class="fila">
+      <div class="camp">
+        <label for="speaker">Parlant</label>
+        <select id="speaker" name="speaker">
+          {% for u, etiq in speakers %}
+          <option value="{{ u }}" {% if u == speaker %}selected{% endif %}>{{ etiq }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <button type="submit" onclick="this.disabled=true; this.form.submit(); document.getElementById('estat').textContent='Sintetitzant i clonant...';">Síntesi i clonació</button>
+      </div>
+      <span id="estat"></span>
+    </div>
+  </form>
+
+  {% if error %}
+  <div class="error">{{ error }}</div>
+  {% endif %}
+
+  {% if fitxer %}
+  <div class="targeta">
+    <h2>Síntesi (a partir de la veu base)</h2>
+    <p class="meta">{{ info }}</p>
+    <div id="synthPlayer" class="player"></div>
+
+    <h2>Clonació {{ model_rvc }}</h2>
+    {% if clon %}
+    <p class="meta"><b>Model {{ model_rvc }}.pth</b> · pitch: {{ pitch }}</p>
+    <div id="clonPlayer" class="player"></div>
+    {% else %}
+    <p class="meta"><b>La clonació ha fallat:</b> {{ error_rvc }}</p>
+    {% endif %}
+
+    <h2>Referència {{ speaker }}</h2>
+    {% if ref %}
+    <div id="refPlayer" class="player"></div>
+    {% else %}
+    <p class="falta">No hi ha àudio de referència (<code>{{ ref_esperat }}</code>).</p>
+    {% endif %}
+  </div>
+
+  <script type="module">
+    import WaveSurfer from "https://cdn.jsdelivr.net/npm/wavesurfer.js@7/dist/wavesurfer.esm.js";
+
+    const $ = (id) => document.getElementById(id);
+
+    // ---------- Reproductor amb forma d'ona + descàrrega (el de clonacio-web) ----------
+    // download = false -> sense l'enllaç de descàrrega
+    function createPlayer(container, download = true) {
+      container.innerHTML = `
+        <div class="wave"></div>
+        <div class="controls">
+          <button class="play" type="button" title="Play / Pausa">▶</button>
+          <span class="time">0:00 / 0:00</span>
+          ${download ? '<a class="download" title="Descarregar">⬇ Descarregar</a>' : ""}
+        </div>`;
+
+      const ws = WaveSurfer.create({
+        container: container.querySelector(".wave"),
+        height: 64,
+        waveColor: "#9ca3af",
+        progressColor: "#f97316",
+        cursorColor: "#f97316",
+        barWidth: 2,
+        barGap: 1,
+        barRadius: 2,
+      });
+
+      const playBtn = container.querySelector(".play");
+      const time = container.querySelector(".time");
+      const dl = container.querySelector(".download");
+
+      const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+      const updateTime = () =>
+        (time.textContent = `${fmt(ws.getCurrentTime())} / ${fmt(ws.getDuration())}`);
+
+      ws.on("ready", updateTime);
+      ws.on("timeupdate", updateTime);
+      ws.on("play", () => (playBtn.textContent = "⏸"));
+      ws.on("pause", () => (playBtn.textContent = "▶"));
+      ws.on("finish", () => (playBtn.textContent = "▶"));
+      playBtn.addEventListener("click", () => ws.playPause());
+
+      return {
+        load(url) {
+          ws.load(url);
+          if (dl) dl.href = url + "?download=1";
+        },
+        clear() {
+          ws.pause();
+          ws.empty();
+        },
+      };
+    }
+
+    createPlayer($("synthPlayer"), false).load(`/tmp-audio/${encodeURIComponent({{ fitxer | tojson }})}`);
+    {% if clon %}
+    createPlayer($("clonPlayer")).load(`/audio/${encodeURIComponent({{ clon | tojson }})}`);
+    {% endif %}
+    {% if ref %}
+    createPlayer($("refPlayer"), false).load(`/ref-audio/${encodeURIComponent({{ ref | tojson }})}`);
+    {% endif %}
+  </script>
+  {% endif %}
+
+  <!-- Explicació del projecte (text provisional) -->
+  <div class="peu">
+    <h2>Sobre el projecte</h2>
+    <p>En el marc del TFM de Tecnologies del Llenguatge de la UNED estem cercant una veu clonada de Josep Pla a partir de les poques fonts disponibles. Aquí hem fet experiments amb diferents parlants per veure com amb un escombrat de paràmetres podem aconseguir clonacions més o menys correctes a partir de les veus Matxa-v2 del BSC (Projecte Aina). I també entrenar l'oïda per poder triar la millor combinació de paràmetres.</p>
+    <p>La veu de català central que millor s'ajusta a Josep Pla és la veu CM (#12) que va ser entrenada a partir del dataset EnVeuAlta. Tot i això, hi ha bastanta distància entre aquest català central/estàndard i l'accent gironí de Josep Pla. S'intentarà millorar els resultats fent fine-tunning dels models Matxa-v2 amb un dataset específic de parlants que s'acostin a la prosòdia de Josep Pla (parlants gironins amb veu greu).</p>
+    <p>Moltes gràcies als que heu proporcionat la vostra veu.</p>
+    <p>Més informació a la <a href="https://vps-9108d4b0.vps.ovh.net/wiki/index.php?title=RVC-NO-GUI_i_automatitzaci%C3%B3_de_clonaci%C3%B3">wiki</a>.</p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Aquest és el projecte Matcha-v2. Hem eliminat la major part del contingut perquè aquests senzillament es descarrega fent el clone del projecte original.
+Aquí només hem posat els fitxer més significatius i els que hem creat o modificat.
+

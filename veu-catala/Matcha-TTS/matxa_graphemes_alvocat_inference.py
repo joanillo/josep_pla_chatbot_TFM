@@ -110,10 +110,10 @@ def save_to_folder(filename: str, output: dict, folder: str):
     sf.write(folder / f'{filename}.wav', output['waveform'], 22050, 'PCM_24')
 
 
-def tts(text, spk_id, n_timesteps=10, length_scale=1.0, temperature=0.70, sway_samp_coef=-1.0, output_path=None, cleaner="basic_cleaners"):
+def tts(text, spk_id, n_timesteps=10, length_scale=1.0, temperature=0.70, sway_samp_coef=-1.0, output_path=None, cleaner="basic_cleaners", filename="synth", save=True):
+    """Synthesise one text and save it as <output_path>/spk_<id>/<filename>.wav.
+    Returns (waveform, rtf, rtf_waveform)."""
     n_spk = torch.tensor([spk_id], device=device, dtype=torch.long) if spk_id >= 0 else None
-    outputs, rtfs = [], []
-    rtfs_w = []
 
     output = synthesise(text, n_spk, n_timesteps, temperature,
                         length_scale, sway_samp_coef, cleaner)
@@ -133,16 +133,28 @@ def tts(text, spk_id, n_timesteps=10, length_scale=1.0, temperature=0.70, sway_s
     print(f"{'*' * 53}")
     print(f"RTF:\t\t{output['rtf']:.6f}")
     print(f"RTF Waveform:\t{rtf_w:.6f}")
-    rtfs.append(output['rtf'])
-    rtfs_w.append(rtf_w)
 
     # Save the generated waveform
-    save_to_folder("synth", output, os.path.join(output_path, "spk_" + str(spk_id)))
+    if save:
+        save_to_folder(filename, output, os.path.join(output_path, "spk_" + str(spk_id)))
 
-    print(f"Number of ODE steps: {n_timesteps}")
-    print(f"Mean RTF:\t\t\t\t{np.mean(rtfs):.6f} ± {np.std(rtfs):.6f}")
-    print(f"Mean RTF Waveform (incl. vocoder):\t{np.mean(rtfs_w):.6f} ± {np.std(rtfs_w):.6f}")
+    return output['waveform'], output['rtf'], rtf_w
 
+
+def read_text_file(path):
+    """Read a UTF-8 text file and return its non-empty lines."""
+    with open(path, encoding="utf-8") as f:
+        return [line.strip() for line in f if line.strip()]
+
+
+def str2bool(v):
+    if isinstance(v, bool):
+        return v
+    if v.lower() in ("yes", "true", "t", "1", "y"):
+        return True
+    if v.lower() in ("no", "false", "f", "0", "n"):
+        return False
+    raise argparse.ArgumentTypeError("Boolean value expected (True/False).")
 
 
 if __name__ == "__main__":
@@ -153,15 +165,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('matxa_model', type=str, help="Matxa model to use")
     parser.add_argument('vocoder_model', type=str, help="Vocoder model to use")
-    parser.add_argument('--output_path', type=str, default=None, help='Path to output the files.')
+    parser.add_argument('--output_path', type=str, default=".", help='Path to output the files.')
     parser.add_argument('--token_hf', type=str, default=None, help='Your token for private HF repos.')
-    parser.add_argument('--text_input', type=str, default="Això és una prova de síntesi de veu.", help='Text file to synthesize')
+    parser.add_argument('--text_input', type=str, default="Això és una prova de síntesi de veu.", help='Text to synthesize')
+    parser.add_argument('--text_file', type=str, default=None,
+                        help='UTF-8 text file to synthesize into a single audio file, one sentence per line (overrides --text_input)')
+    parser.add_argument('--silence', type=float, default=0.3,
+                        help='Seconds of silence between lines in the joined file (with --text_file)')
     parser.add_argument('--temperature', type=float, default=0.70, help='Temperature')
     parser.add_argument('--length_scale', type=float, default=0.9, help='Speech rate')
     parser.add_argument('--speaker_id', type=int, default=2, help='Speaker ID')
     parser.add_argument('--sway_sampling_coef', type=float, default=-1.0, help='coefficient for CFM sway sampling')
     parser.add_argument('--num_timesteps_cfm', type=int, default=20, help='number of decoding flow-matching timesteps')
-    parser.add_argument('--denoiser', type=bool, default=True, help='Enable/Disable denoiser')
+    parser.add_argument('--denoiser', type=str2bool, default=True, help='Enable/Disable denoiser (True/False)')
     args = parser.parse_args()
     
     cleaner = "basic_cleaners"
@@ -180,5 +196,40 @@ if __name__ == "__main__":
     vocos_vocoder = load_vocos_vocoder_from_hf(args.vocoder_model, device=device).to(device)
 
     # run the TTS
-    tts(args.text_input, spk_id=args.speaker_id, n_timesteps=args.num_timesteps_cfm, length_scale=args.length_scale, temperature=args.temperature, 
-        sway_samp_coef= args.sway_sampling_coef, output_path=args.output_path, cleaner=cleaner)
+    tts_kwargs = dict(spk_id=args.speaker_id, n_timesteps=args.num_timesteps_cfm, length_scale=args.length_scale,
+                      temperature=args.temperature, sway_samp_coef=args.sway_sampling_coef,
+                      output_path=args.output_path, cleaner=cleaner)
+
+    if args.text_file:
+        lines = read_text_file(args.text_file)
+        if not lines:
+            sys.exit(f"El fitxer {args.text_file} és buit.")
+        print(f"{len(lines)} línies a sintetitzar de {args.text_file}")
+
+        silence = np.zeros(int(args.silence * 22050), dtype=np.float32)
+        waveforms, rtfs, rtfs_w = [], [], []
+        for i, line in enumerate(lines, start=1):
+            print(f"\n[{i}/{len(lines)}]")
+            wav, rtf, rtf_w = tts(line, save=False, **tts_kwargs)
+            waveforms.append(np.asarray(wav, dtype=np.float32))
+            rtfs.append(rtf)
+            rtfs_w.append(rtf_w)
+
+        # Join all lines into a single file with a short silence between them
+        joined = []
+        for j, w in enumerate(waveforms):
+            if j > 0:
+                joined.append(silence)
+            joined.append(w)
+        out_dir = os.path.join(args.output_path, "spk_" + str(args.speaker_id))
+        Path(out_dir).mkdir(parents=True, exist_ok=True)
+        stem = Path(args.text_file).stem
+        sf.write(os.path.join(out_dir, f"{stem}.wav"), np.concatenate(joined), 22050, 'PCM_24')
+        print(f"\nFitxer complet: {os.path.join(out_dir, stem + '.wav')}")
+    else:
+        _, rtf, rtf_w = tts(args.text_input, **tts_kwargs)
+        rtfs, rtfs_w = [rtf], [rtf_w]
+
+    print(f"Number of ODE steps: {args.num_timesteps_cfm}")
+    print(f"Mean RTF:\t\t\t\t{np.mean(rtfs):.6f} ± {np.std(rtfs):.6f}")
+    print(f"Mean RTF Waveform (incl. vocoder):\t{np.mean(rtfs_w):.6f} ± {np.std(rtfs_w):.6f}")
