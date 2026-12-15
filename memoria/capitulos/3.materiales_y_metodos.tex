@@ -818,7 +818,7 @@ En el flux complet (secció~\ref{sec:arquitectura}), la síntesi s'executa en un
 \subsection{Clonació de veus catalanes}
 \label{subsec:tts_clonacio_catala}
 
-Abans de clonar la veu de Pla, s'ha posat a punt el procediment de clonació amb veus de les quals es disposa de més material i d'una referència clara, començant per la veu de l'autor d'aquest treball. Aquesta fase ha servit per triar les eines, fixar els paràmetres d'entrenament i d'inferència i automatitzar el procés.
+Abans de clonar la veu de Pla, s'ha posat a punt el procediment de clonació amb veus de les quals es disposa de més material i d'una referència clara, començant per la veu de l'autor d'aquest treball. Aquesta fase ha servit per triar les eines, fixar els paràmetres d'entrenament i d'inferència i automatitzar el procés mitjançant scripts de python.
 
 \subsubsection{Eines}
 
@@ -833,11 +833,11 @@ RVC necessita dos models auxiliars preentrenats: HuBERT (\texttt{hubert\_base.pt
 
 \subsubsection{Preparació de les dades}
 
-Per a cada veu es reuneixen entre 10 i 30 minuts d'àudio. L'àudio es converteix a WAV monofònic i es passa per un model de separació de veu i acompanyament de UVR5 (\texttt{HP5\_\allowbreak{}only\_\allowbreak{}main\_\allowbreak{}vocal}), que elimina la música i el soroll de fons. L'experiència amb les primeres veus va mostrar que aquest pas és imprescindible: sense ell, el model aprèn també el soroll de fons i la conversió és inintel·ligible.
+Per a cada veu es reuneixen entre 10 i 30 minuts d'àudio. L'àudio es converteix a WAV monofònic i es passa per un model de separació de veu i acompanyament de UVR5 (\texttt{HP5\_\allowbreak{}only\_\allowbreak{}main\_\allowbreak{}vocal}), que elimina el soroll de fons (i la música si fos el cas). L'experiència amb les primeres veus va mostrar que aquest pas és imprescindible: sense ell, el model aprèn també el soroll de fons i la conversió és inintel·ligible.
 
 \subsubsection{Entrenament}
 
-La taula~\ref{tab:rvc_entrenament} recull la configuració d'entrenament. El nombre d'èpoques és el paràmetre més determinant. Amb 20 èpoques el timbre encara no s'ha après. Entre 150 i 300, els resultats són bons, i s'ha fixat en 200 com a compromís.
+La taula~\ref{tab:rvc_entrenament} recull la configuració d'entrenament. Hem trobat que el nombre d'èpoques d'entrenament no és un factor tan determinant. Hem entrenat a 100 èpoques controlant els resultats a 25, 50 i 75 èpoques, i la diferència entre 25 i 100 èpoques és pràcticament inapreciable. A més, RVC no entrena des de zero. Fa fine-tuning sobre els models preentrenats (f0G40k/f0D40k, o els v2), i aquests ja saben generar veu de qualitat, i el model només ha d'aprendre el timbre del parlant, que s'aprèn molt de pressa. Per això és normal que el model ja estigui saturat a l'època 25. Es pot controlar la progressió de l'entrenament veient com evolucionen els paràmetres \texttt{loss\_mel}, \texttt{loss\_kl} i \texttt{loss\_fm}.
 
 \begin{table}[htbp]
     \centering
@@ -852,17 +852,15 @@ La taula~\ref{tab:rvc_entrenament} recull la configuració d'entrenament. El nom
         Freqüència de mostreig & 40\,kHz % TODO: confirmar (40k o 48k)
             & De l'àudio generat pel model \\
         Guia de to (F0) & Sí, RMVPE & Imprescindible per a la parla \\
-        Èpoques & 200 & Proves amb 20, 100, 150, 200 i 300 \\
+        Èpoques & 100 & Proves amb 100, 150 i 200 \\
         Mida del lot (\textit{batch size}) & 8 & Valors més alts poden bloquejar el procés \\
-        Desat de punts de control & cada 25 o 50 èpoques & Per comparar èpoques intermèdies \\
+        Desat de punts de control & cada 25 èpoques & Per comparar èpoques intermèdies \\
         Índex de recuperació & FAISS (IVF, \textit{Flat}) & Fitxer \texttt{added\_IVF*\_Flat\_*\_v2.index} \\
         \hline
     \end{tabularx}
 \end{table}
 
-Les pèrdues d'un entrenament adversari no baixen de manera monòtona, i no indiquen per si soles quan el model està a punt. Per això, a més de seguir les pèrdues espectrals (\texttt{loss\_mel}) i de \textit{feature matching} (\texttt{loss\_fm}), s'han escoltat conversions de prova amb els punts de control desats cada 25 o 50 èpoques.
-
-% TODO: indicar el temps d'entrenament d'una veu amb 200 èpoques i la VRAM ocupada a la màquina IA.
+Les pèrdues d'un entrenament adversari no baixen de manera monòtona, i no indiquen per si soles quan el model està a punt. Per això, a més de seguir les pèrdues espectrals (\texttt{loss\_mel}) i de \textit{feature matching} (\texttt{loss\_fm}), s'han escoltat conversions de prova amb els punts de control desats cada 25 èpoques.
 
 \subsubsection{Inferència}
 
@@ -879,7 +877,7 @@ La conversió es fa amb la funció \texttt{vc\_single} de RVC. La taula~\ref{tab
         \hline
         \texttt{f0\_method} & \texttt{rmvpe} & Mètode d'extracció del to \\
         \texttt{f0\_up\_key} & $-6$ a $+16$ & Desplaçament del to, en semitons (propi de cada veu) \\
-        \texttt{index\_rate} & 0,75 & Pes de les característiques recuperades de l'índex \\
+        \texttt{index\_rate} & 0,50 & Pes de les característiques recuperades de l'índex \\
         \texttt{filter\_radius} & 3 & Filtre de mediana sobre la corba de to \\
         \texttt{rms\_mix\_rate} & 0,25 & Pes de l'envolupant de volum de l'àudio font \\
         \texttt{protect} & 0,33 & Protegeix les consonants sordes i les respiracions \\
@@ -900,22 +898,21 @@ Per entrenar i provar moltes veus s'han escrit tres \textit{scripts} sobre rvc-n
     \item \texttt{inferencia.py}: converteix un conjunt de frases de prova amb un escombrat de desplaçaments de to, amb el model final (\texttt{-{}-final}) o amb els punts de control intermedis.
 \end{itemize}
 
-{\sloppy Les frases de prova es generen prèviament amb Matxa (\texttt{genera\_\allowbreak{}veus\_\allowbreak{}parametres\_\allowbreak{}frases.py}), amb diverses veus base i valors de \texttt{length\_scale}. Així, per a cada veu clonada, s'escolta una matriu de combinacions i se'n tria la millor.\par}
+{\sloppy Les frases de prova es generen prèviament amb Matxa (\texttt{genera\_\allowbreak{}veus\_\allowbreak{}parametres\_\allowbreak{}frases.py}), amb diverses veus base i valors de \texttt{length\_scale} (escombrat de paràmetres). Així, per a cada veu clonada, s'escolta una matriu de combinacions i se'n tria la millor.\par}
 
 \subsubsection{Veus de prova i configuració per veu}
 
-Amb aquest procediment s'han entrenat una vintena de models. El primer va ser la veu de l'autor d'aquest treball, amb tres conjunts d'entrenament: un enregistrament de 30 minuts, un de 21 minuts i un de 15 minuts fet amb el telèfon mòbil i enviat per WhatsApp. Fins i tot el darrer, amb una qualitat d'àudio baixa, dona un resultat satisfactori, en què l'autor reconeix la seva pròpia dicció. Aquest resultat era important per a la veu de Pla, ja que també prové d'enregistraments de qualitat limitada. També s'han provat veus de personatges catalans coneguts, veus de persones properes % TODO: indicar si s'ha demanat el consentiment
- i un model descarregat d'un repositori públic, per comprovar la inferència amb un model entrenat per tercers.
+Amb aquest procediment s'han entrenat una vintena de models (mostres de veus públiques i de voluntaris). El primer va ser la veu de l'autor d'aquest treball, amb dos conjunts d'entrenament: un enregistrament de millor qualitat i un altre enregistrament fet per mòbil i WhatsApp, d'uns 15 minuts cadascun. Fins i tot el darrer, amb una qualitat d'àudio baixa, dona un resultat satisfactori, en què l'autor reconeix la seva pròpia dicció. Aquest resultat era important per a la veu de Pla, ja que també prové d'enregistraments de qualitat limitada. També s'han provat veus de personatges catalans coneguts, veus de persones properes i un model descarregat d'un repositori públic (Donald Trump), per comprovar la inferència amb un model entrenat per tercers.
 
 Un resultat d'aquesta fase és que la qualitat de la clonació depèn molt de \textbf{la veu base de Matxa} que s'utilitza com a font. RVC canvia el timbre, però conserva el ritme, l'entonació i l'accent de l'àudio font. Per tant, per a cada veu clonada cal triar tres valors:
 
 \begin{enumerate}
     \item la \textbf{veu base} de Matxa (\texttt{speaker\_id}), que n'aporta l'accent i el ritme;
     \item la \textbf{velocitat} de la síntesi (\texttt{length\_scale});
-    \item el \textbf{desplaçament de to} de RVC (\texttt{f0\_up\_key}), que acosta el registre de la veu base al de la veu objectiu.
+    \item el \textbf{desplaçament de to} de RVC (\texttt{f0\_up\_key}, el \textit{pitch}), que acosta el registre de la veu base al de la veu objectiu.
 \end{enumerate}
 
-Aquesta configuració es desa en un diccionari per a cada veu, i és la que fa servir la interfície web de síntesi i clonació (secció~\ref{sec:interficie}). En la majoria de les veus, la temperatura s'ha mantingut a 0,67. Els desplaçaments de to triats van de $-6$ a $+16$ semitons: els valors positius corresponen a veus agudes (dones, o veus caricaturesques) clonades a partir d'una veu base masculina.
+Aquesta configuració es desa en un diccionari per a cada veu, i és la que fa servir la interfície web de síntesi i clonació (secció~\ref{sec:interficie_web_sintesi_clonacio}). La temperatura s'ha mantingut a 0,67 (valor per defecte que és un bon compromís). Els desplaçaments de to triats van de $-6$ a $+16$ semitons: els valors positius corresponen a veus agudes (dones, o veus caricaturesques).
 
 % ---------------------------------------------------------------------
 \subsection{Clonació de la veu de Josep Pla}
@@ -924,14 +921,14 @@ Aquesta configuració es desa en un diccionari per a cada veu, i és la que fa s
 \subsubsection{Selecció i preparació de les mostres d'àudio de referència}
 \label{subsubsec:tts_pla_mostres}
 
-Dels vídeos recollits per al corpus (secció~\ref{subsec:recollecio}), els únics en què Pla parla en català durant un temps prolongat són dues entrevistes de RTVE:
+Dels vídeos recollits per al corpus (secció~\ref{subsec:recollecio}), hem triat aquestes dues entrevistes per fer l'entrenament:
 
 \begin{itemize}
     \item l'entrevista de Carles Sentís al programa \textit{Giravolt} (TVE, 1974);
-    \item l'entrevista de Jordi Busquets al programa \textit{Miramar} (TVE, 1980).
+    \item l'entrevista de Joaquín Soler Serrano al programa \textit{A fondo} (TVE, 1976).
 \end{itemize}
 
-L'entrevista d'\textit{A fondo} (1976), la més llarga i coneguda, és en castellà i s'ha descartat per a l'entrenament: es volia que el model aprengués el timbre de Pla parlant català.
+L'entrevista d'\textit{A fondo} (1976) és en castellà, però això no és problema per clonar una veu catalana, doncs el que aprèn el model és el timbre de la veu.
 
 Aquestes gravacions presenten les dificultats habituals dels enregistraments d'arxiu (secció~\ref{subsec:ea_clonacio}): so de televisió dels anys setanta, soroll de fons, compressió i ressonància. A més, és la veu greu d'un home de més de setanta-cinc anys. La preparació ha seguit aquests passos:
 
@@ -942,40 +939,49 @@ Aquestes gravacions presenten les dificultats habituals dels enregistraments d'a
     \item \textbf{Conversió de format} a WAV monofònic.
 \end{enumerate}
 
-El resultat són dos fitxers d'entrenament (\texttt{miramar\_v3} i \texttt{giravolt\_v3}) amb una durada total de % TODO: durada total (minuts)
-\ldots{} minuts. A partir d'aquest material s'han entrenat dos models, amb la configuració de la taula~\ref{tab:rvc_entrenament} i 200 èpoques:
+A partir d'aquest material s'han entrenat dos models, amb la configuració de la taula~\ref{tab:rvc_entrenament} i 100 èpoques:
 
 \begin{itemize}
-    \item \texttt{josep\_pla} (anomenat \texttt{jp1}): primer model; % TODO: indicar en què es diferencien les dades d'entrenament de jp1 i jp2
-    \item \texttt{josep-pla-2} (anomenat \texttt{jp2}): segon model, entrenat amb les dues entrevistes.
+    \item \texttt{Josep\_Pla\_1}: primer model, entrenat amb la primera entrevista
+    \item \texttt{Josep\_Pla\_2}: segon model, entrenat amb la segona entrevista.
 \end{itemize}
-
-Un fragment d'àudio original de Pla, que no forma part del material d'entrenament, es reserva com a \textbf{referència} per a l'avaluació. % TODO: confirmar que veu_josep_pla.wav no és a les dades d'entrenament
 
 \subsubsection{Generació de les mostres d'avaluació}
 \label{subsubsec:tts_pla_generacio}
 
-Com s'ha vist a la secció~\ref{subsec:tts_clonacio_catala}, el resultat de la clonació depèn de la veu base de Matxa i del desplaçament de to. Per a la veu de Pla s'ha generat una graella de mostres combinant tres factors:
+Amb l'escombrat de paràmetres disposem mostres d'avaluació de diferents veus base de Matxa, \texttt{length\_scale} (velocitat de la mostra) i desplaçament del to ($-3$ i $-5$ semitons, per baixar el registre de la veu base fins al de Pla, que tenia una veu greu). Per cada combinació de paràmetres es generen dues mostres a partir de dos textos diferents.
+
+En aquesta primera prova es selecciona la millor combinació de paràmetres escoltant els resultats, entrenant l'oïda, i decidint els millor resultats, que no deixa de ser subjectiu. En una segona fase es pot fer aquesta avaluació més rigurosa fent un test de comparació per parelles amb referència,
+analitzat amb el model de Bradley-Terry. La metodologia es descriu a la secció~\ref{subsec:met_aval_clonacio}, i els resultats, a la secció~\ref{subsec:res_clonacio_pla}.
+
+% ---------------------------------------------------------------------
+\subsection{Interfície web de síntesi i clonació}
+\label{sec:interficie_web_sintesi_clonacio}
+
+Per a les persones que van cedir mostres de la seva veu per a les proves de clonació (secció~\ref{subsec:tts_clonacio_catala}) s'ha programat una interfície web amb Flask que encadena tota la cadena de la figura~\ref{fig:tts_cadena}: l'usuari escriu un text, tria una veu, i el sistema el sintetitza amb Matxa-TTS v2 i en converteix el timbre amb el model RVC corresponent.
+
+La figura~\ref{fig:interficie_web_sintesi_clonacio} mostra la interfície. L'usuari pot escriure un text lliure o triar-ne un d'una llista de textos d'exemple, entre els quals hi ha fragments de l'obra de Pla. Per a cada veu, l'aplicació aplica automàticament la configuració triada a la secció~\ref{subsec:tts_clonacio_catala}: la veu base de Matxa, la velocitat (\texttt{length\_scale}), la temperatura i el desplaçament de to. El resultat es presenta en tres reproductors:
 
 \begin{itemize}
-    \item \textbf{Veu base de Matxa}: quatre veus masculines, dues de centrals i dues de balears. % TODO: confirmar quines són us1..us4. Hipòtesi: us1 = Grau (2), us2 = CM (12), us3 = Quim (0), us4 = BM (10)
-    % TODO: explicar per què s'han inclòs les veus balears (criteri d'audició: ritme, timbre, vocalisme...)
-    \item \textbf{Model RVC}: \texttt{jp1} i \texttt{jp2}.
-    \item \textbf{Desplaçament de to}: $-3$ i $-5$ semitons, per baixar el registre de la veu base fins al de Pla.
+    \item la \textbf{síntesi} amb la veu base de Matxa, abans de la clonació;
+    \item la \textbf{clonació};
+    \item una \textbf{referència} amb la veu original de la persona, per comparar-les.
 \end{itemize}
 
-Totes les mostres diuen el mateix text, % TODO: indicar el text (p. ex. un fragment d'El que hem menjat)
-i cada fitxer es nomena amb la combinació que el genera. Per exemple, \texttt{us4\_bal\_jp2-h-bal-\ldots-5-josep-pla-2.wav} correspon a la veu base 4 (balear, home), el model \texttt{jp2} i un desplaçament de $-5$ semitons.
+Aquesta disposició permet escoltar l'efecte de cada etapa per separat i jutjar fins a quin punt la veu clonada s'acosta a la real. A més de la veu de Pla, la interfície ha estat una eina útil per ajustar els paràmetres de cada veu.
 
-Comparar totes les combinacions en un test d'audició seria massa llarg: amb $n$ mostres cal avaluar $n(n-1)/2$ parelles. Per això, primer s'ha fet una preselecció per audició, que ha deixat cinc candidates ($V_1, \ldots, V_5$). % TODO: indicar quines combinacions són V1..V5
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{imagenes/interficie_web_sintesi_clonacio.png}
+    \caption{Interfície web de síntesi i clonació de veu. A partir d'un text, es mostra la síntesi amb la veu base de Matxa, la veu clonada (en aquest cas, la de Josep Pla) i un fragment de la veu original com a referència.}
+    \label{fig:interficie_web_sintesi_clonacio}
+\end{figure}
 
-\subsubsection{Avaluació de les mostres. Selecció final del model}
-\label{subsubsec:tts_pla_avaluacio}
+Com que la interfície conté veus de persones reals, s'hi ha afegit una capa de seguretat. L'aplicació Flask només és accessible des de la mateixa màquina, i l'accés des d'Internet passa per un servidor intermediari (Caddy), que xifra la connexió amb HTTPS i demana usuari i contrasenya. Cada usuari pot escoltar la seva pròpia veu i les veus públiques, però no les veus privades de la resta d'usuaris. El servei es va executar en la màquina IA i només va estar disponible en un període de demostració.
 
-Les cinc candidates s'han avaluat amb un test de comparació per parelles amb referència, analitzat amb el model de Bradley-Terry. La metodologia es descriu a la secció~\ref{subsec:met_aval_clonacio}, i els resultats, a la secció~\ref{subsec:res_clonacio_pla}.
 
-La configuració que es va triar en la preselecció és la de la veu balear masculina BM (\texttt{speaker\_id} 10) com a veu base, el model \texttt{jp2} i un desplaçament de to de $-5$ semitons, amb una \texttt{length\_scale} de 0,9 o 1,0. % TODO: confirmar amb el resultat del test de Bradley-Terry.
-% ATENCIÓ: a sintesi-web/app.py, Josep_Pla_2 té speaker 12 i pitch 0. Cal fer-ho coherent amb la tria final.
+% Força que totes les figures pendents (p. ex. la de la interfície web) surtin abans de la secció següent
+\FloatBarrier
 
 % =====================================================================
 \section{Interfície gràfica}
