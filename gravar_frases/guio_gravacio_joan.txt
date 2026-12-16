@@ -1,0 +1,420 @@
+joan_0001	bon dia, avui farem una prova de síntesi de veu.
+joan_0002	la casa del costat té un jardí molt gran.
+joan_0003	vint-i-tres persones van arribar a les set del matí.
+joan_0004	el tren de rodalies surt cada quart d'hora des de l'estació.
+joan_0005	m'agradaria saber a quina hora tanca la biblioteca.
+joan_0006	la meva germana petita viu a prop del mercat.
+joan_0007	avui fa un sol esplèndid i no bufa gens de vent.
+joan_0008	on has deixat les claus del cotxe?
+joan_0009	quina sorpresa tan agradable!
+joan_0010	els nens jugaven a pilota a la plaça del poble.
+joan_0011	el forner obre la botiga abans que surti el sol.
+joan_0012	demà al matí plourà a tot el litoral.
+joan_0013	el gat dorm tranquil·lament damunt del sofà.
+joan_0014	la reunió s'ha ajornat fins dijous a la tarda.
+joan_0015	hem comprat pa, formatge, tomàquets i una ampolla d'oli.
+joan_0016	la muntanya estava coberta de neu des de l'octubre.
+joan_0017	no sé si arribarem a temps per agafar l'autobús.
+joan_0018	la meva àvia feia unes coques boníssimes.
+joan_0019	escolta, tens un moment per parlar?
+joan_0020	el riu baixa molt ple després de les pluges.
+joan_0021	la paella s'ha de fer a foc viu durant els primers minuts.
+joan_0022	el museu exposa quadres de pintors del segle dinou.
+joan_0023	l'estiu passat vam anar d'excursió als Pirineus.
+joan_0024	el metge li va recomanar que caminés cada dia.
+joan_0025	quantes vegades t'he dit que tanquis la porta?
+joan_0026	la petita va aprendre a llegir als cinc anys.
+joan_0027	el mar estava tan quiet que semblava un mirall.
+joan_0028	aquest llibre l'he llegit tres vegades i encara m'agrada.
+joan_0029	la fira d'artesania començarà el primer cap de setmana de maig.
+joan_0030	els ocells canten des de primera hora del matí.
+joan_0031	el cuiner va tallar la ceba a daus molt petits.
+joan_0032	la xocolata desfeta és perfecta per als dies de fred.
+joan_0033	la carretera estava tallada per obres i vam haver de fer marrada.
+joan_0034	dissabte celebrem l'aniversari del meu cosí.
+joan_0035	l'ordinador s'ha penjat just quan desava el document.
+joan_0036	la pluja repicava contra els vidres de la finestra.
+joan_0037	no et preocupis, tot sortirà bé.
+joan_0038	la Maria i en Pere s'han casat aquesta primavera.
+joan_0039	el preu del lloguer ha pujat molt els darrers anys.
+joan_0040	el gos borda cada vegada que passa el carter.
+joan_0041	la professora va explicar la lliçó amb molta paciència.
+joan_0042	a la cantonada hi ha una fleca que fa croissants excel·lents.
+joan_0043	la boira no deixava veure el campanar de l'església.
+joan_0044	el partit va acabar amb empat a dos gols.
+joan_0045	he d'anar a la farmàcia a comprar unes pastilles per a la tos.
+joan_0046	la fruita de temporada és més saborosa i més barata.
+joan_0047	quin dia més llarg, estic esgotat!
+joan_0048	els veïns del tercer pis fan molt soroll a la nit.
+joan_0049	la llum del capvespre tenyia el cel de color taronja.
+joan_0050	l'avi explicava històries de quan era jove.
+joan_0051	aquest any la collita de raïm ha estat excel·lent.
+joan_0052	la llibreta vermella és a sobre de la taula del menjador.
+joan_0053	el vaixell va salpar del port a les nou en punt.
+joan_0054	hauríem de reservar taula al restaurant abans de divendres.
+joan_0055	la nena es va amagar darrere de la cortina.
+joan_0056	el rellotge de la plaça s'ha aturat a les dotze.
+joan_0057	la coral del poble assaja cada dimecres al vespre.
+joan_0058	els tomàquets del meu hort són els més bons del món.
+joan_0059	la pujada fins al castell és dura però val la pena.
+joan_0060	m'he oblidat el paraigua a casa i ara plou a bots i barrals.
+joan_0061	el violinista tocava una melodia molt trista.
+joan_0062	la xarxa de metro arriba a gairebé tots els barris.
+joan_0063	per què no ens truques quan arribis?
+joan_0064	el blat dels camps ja comença a daurar-se.
+joan_0065	l'hivern passat va glaçar gairebé cada nit.
+joan_0066	la guixeta del teatre obre una hora abans de la funció.
+joan_0067	la meva filla vol ser enginyera quan sigui gran.
+joan_0068	el pastor tornava amb el ramat cap a la masia.
+joan_0069	hem pintat les parets de la cuina d'un groc molt suau.
+joan_0070	la conferència va durar més de dues hores.
+joan_0071	el cambrer ens va portar l'aigua i el pa sense demanar-ho.
+joan_0072	l'escola organitza una sortida a la granja escola.
+joan_0073	la bicicleta té la roda del darrere punxada.
+joan_0074	els castellers van carregar un castell de nou pisos.
+joan_0075	no hi ha res com un bon esmorzar per començar el dia.
+joan_0076	la lluna plena il·luminava tot el camí.
+joan_0077	la meva tieta té una botiga de roba al carrer major.
+joan_0078	el jutge va escoltar atentament els dos testimonis.
+joan_0079	encara no he acabat de llegir el diari d'avui.
+joan_0080	els fanals del passeig s'encenen a les sis.
+joan_0081	la font de la plaça raja aigua fresca tot l'any.
+joan_0082	el meu company de feina és molt puntual.
+joan_0083	quina hora és, si us plau?
+joan_0084	la cirera és la meva fruita preferida.
+joan_0085	el vent de tramuntana bufa amb força a l'Empordà.
+joan_0086	la vaca pasturava tranquil·la al prat.
+joan_0087	dilluns tinc hora amb el dentista.
+joan_0088	el projecte s'ha d'entregar abans de final de mes.
+joan_0089	la xemeneia escalfava tota la sala d'estar.
+joan_0090	els turistes feien fotografies de la façana de la catedral.
+joan_0091	l'aeroport està a mitja hora de la ciutat.
+joan_0092	el meu germà gran treballa en una fàbrica de mobles.
+joan_0093	quan arribis a la rotonda, gira a mà dreta.
+joan_0094	la sopa de galets és típica del dia de Nadal.
+joan_0095	aquesta cançó em recorda els estius de la infància.
+joan_0096	el pagès va llaurar el camp amb el tractor.
+joan_0097	la nevera està plena de verdura fresca.
+joan_0098	la novel·la té més de quatre-cents fulls.
+joan_0099	els exàmens finals comencen la setmana vinent.
+joan_0100	la gent feia cua davant del cinema.
+joan_0101	el pont medieval travessa el riu amb tres arcs.
+joan_0102	la flor del taronger fa una olor deliciosa.
+joan_0103	he perdut el mòbil i no sé on el puc haver deixat.
+joan_0104	la mainada corria pel pati a l'hora de l'esbarjo.
+joan_0105	el veterinari va vacunar el gos i el gat.
+joan_0106	la biblioteca municipal té una secció dedicada a la poesia.
+joan_0107	el meu oncle col·lecciona segells de tot el món.
+joan_0108	la tempesta va fer caure diversos arbres al parc.
+joan_0109	t'agradaria venir al concert amb nosaltres?
+joan_0110	el formatge de cabra combina molt bé amb la mel.
+joan_0111	la noia del quiosc sempre em guarda la revista.
+joan_0112	l'ascensor no funciona i hem de pujar a peu.
+joan_0113	el pescador va tornar amb la barca plena de peix.
+joan_0114	els pressupostos s'aprovaran a final d'any.
+joan_0115	quina llàstima que no puguis venir!
+joan_0116	el poble celebra la festa major a mitjan agost.
+joan_0117	la carta va arribar amb tres dies de retard.
+joan_0118	el meu despatx és al final del passadís.
+joan_0119	la remolatxa dona un color molt viu a l'amanida.
+joan_0120	l'equip local va guanyar el campionat per primera vegada.
+joan_0121	la meva mare cuina el millor arròs que he tastat mai.
+joan_0122	els pins de la serra fan una ombra molt agradable.
+joan_0123	el conductor de l'autobús ens va desitjar bon dia.
+joan_0124	la impressora s'ha quedat sense tinta.
+joan_0125	els llibres de text són a la motxilla.
+joan_0126	el menjador de l'escola serveix dinars a dos quarts d'una.
+joan_0127	la carretera de la costa té revolts molt tancats.
+joan_0128	on podria trobar una oficina de correus?
+joan_0129	la plaça s'omple de gent cada diumenge al matí.
+joan_0130	el meu nebot ha après a nedar aquest estiu.
+joan_0131	la xicra de cafè encara és calenta.
+joan_0132	les fulles dels plàtans cauen a la tardor.
+joan_0133	l'hospital comarcal té un servei d'urgències excel·lent.
+joan_0134	el músic afinava la guitarra abans de començar.
+joan_0135	la mestra va repartir els fulls de l'examen.
+joan_0136	he de renovar el carnet de conduir abans de l'estiu.
+joan_0137	el sol es pon darrere de les muntanyes.
+joan_0138	la cuina d'aquest restaurant és senzilla però exquisida.
+joan_0139	els veïns van organitzar un sopar al carrer.
+joan_0140	qui ha guanyat la cursa d'aquest any?
+joan_0141	la granota saltava d'una pedra a l'altra.
+joan_0142	el meu pare es lleva cada dia a les sis.
+joan_0143	la jaqueta de pell està penjada al rebedor.
+joan_0144	l'autopista anava col·lapsada per la tornada de vacances.
+joan_0145	la nena dibuixava una casa amb un gran arbre al costat.
+joan_0146	el castell està envoltat d'una muralla molt antiga.
+joan_0147	el lloro de la veïna repeteix tot el que sent.
+joan_0148	la piscina municipal obre a partir del mes de juny.
+joan_0149	estic content d'haver-te conegut.
+joan_0150	el camió de les escombraries passa cada nit.
+joan_0151	la mel d'aquesta comarca és famosa arreu.
+joan_0152	els alumnes van fer una presentació sobre els planetes.
+joan_0153	la meva cosina viu a Girona des de fa deu anys.
+joan_0154	el moliner portava sacs de farina a l'esquena.
+joan_0155	la finestra del dormitori dona al pati interior.
+joan_0156	tens gana o vols esperar una mica per sopar?
+joan_0157	la carpeta blava conté tots els contractes.
+joan_0158	el tramvia passa per davant de casa meva.
+joan_0159	les campanes van repicar per celebrar la festa.
+joan_0160	l'esquirol s'enfilava pel tronc de l'alzina.
+joan_0161	la meva amiga treballa d'infermera a l'hospital.
+joan_0162	el pa amb tomàquet és un dels plats més senzills i bons.
+joan_0163	la gespa del jardí necessita que la reguem més sovint.
+joan_0164	el capità va donar l'ordre de llevar l'àncora.
+joan_0165	els nens feien castells de sorra a la platja.
+joan_0166	la factura de la llum ha arribat més cara que mai.
+joan_0167	mai no havia vist una posta de sol tan bonica.
+joan_0168	el guàrdia urbà dirigia el trànsit a la cruïlla.
+joan_0169	la mitja marató se celebra el tercer diumenge de març.
+joan_0170	el meu fill petit encara creu en els reis d'orient.
+joan_0171	la bugada s'ha d'estendre abans que es faci fosc.
+joan_0172	l'orquestra va interpretar una simfonia de Beethoven.
+joan_0173	aquella botiga ven fruita seca i llegums a granel.
+joan_0174	la gallina ha post dos ous aquest matí.
+joan_0175	el rellotger va arreglar el meu rellotge en un moment.
+joan_0176	la presa del pantà està gairebé plena.
+joan_0177	on vas tan d'hora amb aquesta pressa?
+joan_0178	el sastre va escurçar els pantalons dos dits.
+joan_0179	la llengua catalana es parla en quatre estats.
+joan_0180	els conills corrien pel marge del camí.
+joan_0181	el teu germà sempre arriba tard a tot arreu.
+joan_0182	la meva veïna rega les plantes cada vespre.
+joan_0183	el mecànic diu que el cotxe estarà a punt demà.
+joan_0184	les oliveres d'aquest camp tenen més de cent anys.
+joan_0185	la classe de música comença a les quatre.
+joan_0186	quin vestit més elegant que portes avui!
+joan_0187	el bosc feia olor de terra mullada.
+joan_0188	la pastisseria del barri fa unes ensaïmades delicioses.
+joan_0189	el passatger va perdre la maleta a l'aeroport.
+joan_0190	la sargantana prenia el sol damunt d'una roca.
+joan_0191	el fuster va fer una taula de roure massís.
+joan_0192	la notícia es va escampar ràpidament pel poble.
+joan_0193	els avis passegen cada tarda pel parc.
+joan_0194	hem quedat a la porta del cinema a les vuit.
+joan_0195	la vall és plena de prats i de rierols.
+joan_0196	el cartell anunciava un concert de música clàssica.
+joan_0197	la teva proposta m'ha semblat molt interessant.
+joan_0198	el raïm d'aquesta vinya fa un vi molt suau.
+joan_0199	la bombeta del passadís s'ha fos.
+joan_0200	l'alcaldessa va inaugurar la nova biblioteca.
+joan_0201	els peixos de colors nedaven dins de l'aquari.
+joan_0202	la nit era clara i es veien totes les estrelles.
+joan_0203	vols que t'acompanyi fins a l'estació?
+joan_0204	el cistell era ple de bolets acabats de collir.
+joan_0205	la meva sogra fa unes croquetes extraordinàries.
+joan_0206	el ferrer treballava el ferro a cops de martell.
+joan_0207	la universitat ha obert un nou edifici de ciències.
+joan_0208	el vent arrossegava les fulles seques pel carrer.
+joan_0209	no trobo les ulleres enlloc.
+joan_0210	la cigonya ha fet el niu dalt del campanar.
+joan_0211	els dies s'allarguen a mesura que s'acosta l'estiu.
+joan_0212	el periodista va entrevistar l'escriptora a la ràdio.
+joan_0213	la planxa encara és calenta, vés amb compte.
+joan_0214	la granja té vaques, porcs, gallines i un parell de cavalls.
+joan_0215	el seu discurs va emocionar tot el públic.
+joan_0216	podries baixar el volum de la televisió?
+joan_0217	la catedral es va construir durant més de dos segles.
+joan_0218	el gelat de vainilla és el que més m'agrada.
+joan_0219	la meva neboda estudia medicina a Barcelona.
+joan_0220	els bombers van apagar l'incendi en poques hores.
+joan_0221	la recepta demana tres ous i dos-cents grams de farina.
+joan_0222	el rierol baixa saltant entre les pedres.
+joan_0223	he rebut un missatge que no entenc gaire bé.
+joan_0224	la casa pairal té més de tres segles d'antiguitat.
+joan_0225	el nen s'ha adormit al cotxe de tornada.
+joan_0226	la jardinera ha plantat geranis a tots els balcons.
+joan_0227	el mercat setmanal se celebra cada dijous.
+joan_0228	quina olor tan bona surt de la cuina!
+joan_0229	la companyia aèria ha cancel·lat el vol de la tarda.
+joan_0230	els ànecs nedaven en fila a l'estany.
+joan_0231	la meva sabata dreta té un forat a la sola.
+joan_0232	el director va felicitar tots els treballadors.
+joan_0233	la neu es fonia lentament sota el sol de migdia.
+joan_0234	he quedat amb uns amics per jugar a bàsquet.
+joan_0235	la torre de guaita domina tota la badia.
+joan_0236	el got s'ha trencat en mil bocins.
+joan_0237	les vacances de Setmana Santa sempre passen massa de pressa.
+joan_0238	la llum vermella indica que la màquina està encesa.
+joan_0239	el pagès venia ous i hortalisses al mercat.
+joan_0240	la teva germana s'assembla molt a la teva mare.
+joan_0241	el museu és gratuït el primer diumenge de cada mes.
+joan_0242	la gavina planejava damunt de les onades.
+joan_0243	on és el lavabo, si us plau?
+joan_0244	el violí de l'avi és guardat dins d'un estoig de fusta.
+joan_0245	la carretera s'enfila per la serra fins al coll.
+joan_0246	els pastissos de crema s'han acabat de seguida.
+joan_0247	la bibliotecària em va recomanar una novel·la de misteri.
+joan_0248	el cel s'ha tapat de cop i ha començat a calamarsejar.
+joan_0249	el meu cosí viu en un pis amb unes vistes increïbles.
+joan_0250	la feina d'avui ha estat molt més dura que la d'ahir.
+joan_0251	el tren d'alta velocitat triga menys de tres hores.
+joan_0252	la nena es va menjar tota la xocolata d'una tirada.
+joan_0253	el pastor alemany vigilava la porta de la finca.
+joan_0254	la professora de matemàtiques ens posa molts deures.
+joan_0255	els fruiters del jardí ja estan florits.
+joan_0256	la ciutat està plena de bicicletes i de patinets.
+joan_0257	no et sembla que fa massa calor per sortir?
+joan_0258	el vell mariner explicava històries de tempestes.
+joan_0259	la samarreta blanca s'ha tacat de vi.
+joan_0260	les obres de la plaça acabaran a la primavera.
+joan_0261	el cuiner va afegir una mica de sal i pebre.
+joan_0262	la guineu va travessar el camí corrent.
+joan_0263	la meva amiga de la infància s'ha traslladat a Lleida.
+joan_0264	el telèfon ha sonat tres vegades i ningú no l'ha agafat.
+joan_0265	la sala d'espera estava plena de gent.
+joan_0266	els infants cantaven nadales davant del pessebre.
+joan_0267	el pa de pagès dura molts dies tendre.
+joan_0268	la carretera estava glaçada i vam conduir molt a poc a poc.
+joan_0269	a quina parada he de baixar per anar al museu?
+joan_0270	el meu pare va plantar un roure quan vaig néixer.
+joan_0271	la boirina del matí s'esvaïa a poc a poc.
+joan_0272	l'església romànica té un absis molt ben conservat.
+joan_0273	els estudiants esperaven nerviosos les notes.
+joan_0274	la meva gata ha tingut quatre gatets.
+joan_0275	el viatge en vaixell fins a Mallorca dura unes set hores.
+joan_0276	la pujada al tossal ens va deixar sense alè.
+joan_0277	el pallasso va fer riure tots els nens.
+joan_0278	la poma verda és més àcida que la vermella.
+joan_0279	he d'endreçar l'armari, que està fet un desastre.
+joan_0280	el cotxe vermell és de la meva veïna.
+joan_0281	la riuada va inundar els camps de la vora.
+joan_0282	els músics de carrer tocaven a la sortida del metro.
+joan_0283	la meva tia sempre porta un barret de palla a l'estiu.
+joan_0284	el notari va llegir el testament davant de tota la família.
+joan_0285	la clau no gira dins del pany.
+joan_0286	quin goig fa el jardí amb totes les roses florides!
+joan_0287	el cargol avançava lentament per la fulla d'enciam.
+joan_0288	la feina del camp és dura però agraïda.
+joan_0289	l'escriptor signava llibres a la parada de la Rambla.
+joan_0290	el got d'aigua és a la tauleta de nit.
+joan_0291	els nuvis van sortir de l'església entre aplaudiments.
+joan_0292	la xiqueta portava un vestit de flors grogues.
+joan_0293	l'hotel té una piscina a la terrassa.
+joan_0294	el gos ha enterrat l'os al fons del jardí.
+joan_0295	la reunió de veïns serà dimarts a les set.
+joan_0296	quan acabis la feina, avisa'm.
+joan_0297	el mar estava molt mogut i no vam poder banyar-nos.
+joan_0298	la coca de recapte porta pebrot, albergínia i ceba.
+joan_0299	els avets del bosc fan una olor intensa.
+joan_0300	el llibre de receptes de l'àvia és ple de taques.
+joan_0301	la casa té un rellotge de sol a la façana.
+joan_0302	el ciclista va pujar el port sense aturar-se.
+joan_0303	la meva germana gran toca el piano des de petita.
+joan_0304	el forn de llenya dona un gust especial a la pizza.
+joan_0305	l'arbre de Nadal ja està guarnit amb llums i boles.
+joan_0306	el despertador ha sonat abans d'hora.
+joan_0307	la font del bosc és famosa per la seva aigua fresca.
+joan_0308	els meus amics m'han preparat una festa sorpresa.
+joan_0309	la carretera passa pel mig del poble.
+joan_0310	el metge de capçalera atén els dimarts i dijous.
+joan_0311	la cuina estava plena de fum.
+joan_0312	qui vol una mica més de pastís?
+joan_0313	el teatre del barri estrena una obra nova cada mes.
+joan_0314	la meva padrina tenia un hort ple de mongetes.
+joan_0315	els pescadors reparaven les xarxes al moll.
+joan_0316	la tardor és l'estació dels bolets i de les castanyes.
+joan_0317	el pintor va acabar el retrat en una sola tarda.
+joan_0318	la gent aplaudia des dels balcons.
+joan_0319	el jove va cedir el seient a una senyora gran.
+joan_0320	la nostra casa és la de les persianes verdes.
+joan_0321	els cotxes feien sonar el clàxon sense parar.
+joan_0322	la tasca més difícil és començar.
+joan_0323	el pescador esperava pacientment a la vora del riu.
+joan_0324	la meva professora d'anglès és de Manchester.
+joan_0325	el soroll de la ciutat no em deixa dormir.
+joan_0326	la llet s'ha vessat per tot el terra.
+joan_0327	els escaladors van arribar al cim abans del migdia.
+joan_0328	la nena va trobar una petxina molt bonica a la sorra.
+joan_0329	el meu oncle té una barca de vela al port.
+joan_0330	la carta de vins era més llarga que la del menjar.
+joan_0331	quants anys fa que vius en aquesta ciutat?
+joan_0332	el pa s'ha cremat perquè l'he deixat massa estona al forn.
+joan_0333	la fàbrica tèxtil va tancar fa més de vint anys.
+joan_0334	els grills cantaven a les nits d'estiu.
+joan_0335	la meva àvia sempre deia que qui matina fa farina.
+joan_0336	l'autobús nocturn passa cada mitja hora.
+joan_0337	el riu Ebre desemboca al delta.
+joan_0338	la cadira del despatx és molt incòmoda.
+joan_0339	els fills dels veïns ja van a l'institut.
+joan_0340	el pagès mira el cel per saber si plourà.
+joan_0341	la teva idea ens ha salvat la tarda.
+joan_0342	el campanar es veu des de tot el pla.
+joan_0343	la porta del garatge s'ha quedat encallada.
+joan_0344	els arbres del passeig els van podar la setmana passada.
+joan_0345	la meva parella cuina molt millor que jo.
+joan_0346	on hem de deixar els abrics?
+joan_0347	el nen plorava perquè havia perdut el globus.
+joan_0348	la sopa és massa calenta per menjar-la ara.
+joan_0349	les classes de natació comencen al setembre.
+joan_0350	el banc de la plaça és el lloc preferit dels avis.
+joan_0351	la neu cobria els teulats de tot el poble.
+joan_0352	el veí del costat toca la bateria cada tarda.
+joan_0353	la secretària va enviar els correus abans de marxar.
+joan_0354	el pa d'espelta és més dens que el de blat.
+joan_0355	la meva cosina s'ha comprat una furgoneta per viatjar.
+joan_0356	els cavalls galopaven per la platja deserta.
+joan_0357	la pluja d'aquesta nit ha netejat l'aire.
+joan_0358	que tinguis un bon viatge!
+joan_0359	el cambrer va recollir els plats i va portar les postres.
+joan_0360	la granja escola rep la visita de molts infants.
+joan_0361	el meu germà petit es diu Jordi.
+joan_0362	la llibreria de vell té llibres de fa més d'un segle.
+joan_0363	els núvols negres anunciaven tempesta.
+joan_0364	la mare va tallar el pastís en vuit trossos iguals.
+joan_0365	el carter va deixar un paquet a la porteria.
+joan_0366	la feina en equip sempre dona millors resultats.
+joan_0367	el meu gos no suporta els petards.
+joan_0368	l'estació de tren s'ha reformat completament.
+joan_0369	els estels de colors volaven per sobre de la platja.
+joan_0370	la meva escola tenia un pati amb un gran plàtan.
+joan_0371	el formatge curat s'acompanya bé amb un vi negre.
+joan_0372	la carretera nova estalvia mitja hora de viatge.
+joan_0373	per què no proves de fer-ho d'una altra manera?
+joan_0374	el vent ha tombat el test del balcó.
+joan_0375	la cria de l'elefant pesava més de cent quilos.
+joan_0376	els dies de pluja m'agrada quedar-me a casa llegint.
+joan_0377	el poeta va recitar els seus versos davant de tot el poble.
+joan_0378	la clínica veterinària és oberta tot el cap de setmana.
+joan_0379	el turó és ple de vinyes i d'ametllers.
+joan_0380	la meva neboda fa sis anys el mes que ve.
+joan_0381	els corrents d'aire fan petar les portes.
+joan_0382	la cafeteria del costat fa el millor cafè del barri.
+joan_0383	el capellà va tocar les campanes a l'hora de missa.
+joan_0384	la tovallola de platja és dins de la bossa.
+joan_0385	els fanals del port es reflectien a l'aigua.
+joan_0386	la meva companya de pis és de València.
+joan_0387	el camí vell porta fins a l'ermita.
+joan_0388	la història d'aquest poble és molt interessant.
+joan_0389	el nen va encertar totes les preguntes del concurs.
+joan_0390	la pasta s'ha de bullir en aigua amb sal.
+joan_0391	els treballadors de l'empresa s'han reunit amb la direcció.
+joan_0392	la gent del poble és molt acollidora.
+joan_0393	el ratolí es va amagar sota l'armari.
+joan_0394	la meva àvia feia mitja mentre escoltava la ràdio.
+joan_0395	s'ha fet fosc molt aviat aquesta tarda.
+joan_0396	el saló de casa és la peça més assolellada.
+joan_0397	la flauta de bec és el primer instrument que vaig aprendre.
+joan_0398	els avions deixaven estela blanca al cel.
+joan_0399	la mestra ens va ensenyar a escriure amb ploma.
+joan_0400	el gelat s'ha fos abans que pogués menjar-me'l.
+joan_0401	la nostra filla dorm amb un ós de peluix.
+joan_0402	el preu de la benzina ha tornat a baixar.
+joan_0403	la tortuga del jardí té més de trenta anys.
+joan_0404	els fruits secs són un bon berenar per als nens.
+joan_0405	la porta de l'església estava oberta de bat a bat.
+joan_0406	el meu avi encara recorda el nom de tots els seus mestres.
+joan_0407	la columna de fum es veia des de quilòmetres de distància.
+joan_0408	quina meravella de paisatge!
+joan_0409	el ponent porta calor i sequedat a la plana.
+joan_0410	la vida al camp és més tranquil·la que a la ciutat.
+joan_0411	els infants esperaven impacients l'arribada del tió.
+joan_0412	la llum del far guia els vaixells de nit.
+joan_0413	el projecte ha estat un èxit gràcies a tothom.
+joan_0414	la panera de Nadal portava torrons, cava i neules.
+joan_0415	el meu company de classe sempre m'ajuda amb la química.
+joan_0416	la ciutat s'il·lumina amb milers de llums per les festes.
+joan_0417	el tren va fer una parada inesperada al mig del camp.
+joan_0418	la teva veu sona molt clara per telèfon.
+joan_0419	els darrers raigs de sol tenyien les muntanyes de rosa.
+joan_0420	avui hem acabat la feina abans d'hora.

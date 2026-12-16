@@ -1,0 +1,6 @@
+.venv/
+venv/
+
+# Models grans
+model_joan/pytorch_model.bin
+

@@ -1,0 +1,16 @@
+# @package _global_
+defaults:
+  - override /data: veu_joan.yaml
+
+run_name: joan_veu
+tags: ["finetune", "graphemes"]
+
+model:
+  n_vocab: 200
+  spk_emb_dim: 64
+  decoder:
+    channels: [512, 512]
+    attention_head_dim: 128
+  # optimizer: el de configs/model/optimizer/adam.yaml
+  optimizer:
+    lr: 5e-5

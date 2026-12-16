@@ -1,0 +1,14 @@
+defaults:
+  - ljspeech
+  - _self_
+
+name: nova_veu
+train_filelist_path: dataset/veu_joan_train.txt
+valid_filelist_path: dataset/veu_joan_val.txt
+cleaners: [basic_cleaners]
+n_spks: 16          # 17 si afegeixes una veu nova (opció A)
+sample_rate: 22050
+n_feats: 80
+data_statistics:
+  mel_mean: -5.97295
+  mel_std: 2.839444

@@ -1,0 +1,20 @@
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0026.wav|15|la petita va aprendre a llegir als cinc anys.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0035.wav|15|l'ordinador s'ha penjat just quan desava el document.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0049.wav|15|la llum del capvespre tenyia el cel de color taronja.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0093.wav|15|quan arribis a la rotonda, gira a mà dreta.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0115.wav|15|quina llàstima que no puguis venir!
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0116.wav|15|el poble celebra la festa major a mitjan agost.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0144.wav|15|l'autopista anava col·lapsada per la tornada de vacances.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0187.wav|15|el bosc feia olor de terra mullada.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0209.wav|15|no trobo les ulleres enlloc.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0215.wav|15|el seu discurs va emocionar tot el públic.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0220.wav|15|els bombers van apagar l'incendi en poques hores.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0270.wav|15|el meu pare va plantar un roure quan vaig néixer.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0279.wav|15|he d'endreçar l'armari, que està fet un desastre.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0292.wav|15|la xiqueta portava un vestit de flors grogues.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0361.wav|15|el meu germà petit es diu Jordi.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0374.wav|15|el vent ha tombat el test del balcó.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0390.wav|15|la pasta s'ha de bullir en aigua amb sal.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0392.wav|15|la gent del poble és molt acollidora.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0395.wav|15|s'ha fet fosc molt aviat aquesta tarda.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0401.wav|15|la nostra filla dorm amb un ós de peluix.

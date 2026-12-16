@@ -1,0 +1,400 @@
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0001.wav|15|bon dia, avui farem una prova de síntesi de veu.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0002.wav|15|la casa del costat té un jardí molt gran.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0003.wav|15|vint-i-tres persones van arribar a les set del matí.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0004.wav|15|el tren de rodalies surt cada quart d'hora des de l'estació.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0005.wav|15|m'agradaria saber a quina hora tanca la biblioteca.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0006.wav|15|la meva germana petita viu a prop del mercat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0007.wav|15|avui fa un sol esplèndid i no bufa gens de vent.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0008.wav|15|on has deixat les claus del cotxe?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0009.wav|15|quina sorpresa tan agradable!
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0010.wav|15|els nens jugaven a pilota a la plaça del poble.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0011.wav|15|el forner obre la botiga abans que surti el sol.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0012.wav|15|demà al matí plourà a tot el litoral.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0013.wav|15|el gat dorm tranquil·lament damunt del sofà.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0014.wav|15|la reunió s'ha ajornat fins dijous a la tarda.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0015.wav|15|hem comprat pa, formatge, tomàquets i una ampolla d'oli.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0016.wav|15|la muntanya estava coberta de neu des de l'octubre.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0017.wav|15|no sé si arribarem a temps per agafar l'autobús.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0018.wav|15|la meva àvia feia unes coques boníssimes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0019.wav|15|escolta, tens un moment per parlar?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0020.wav|15|el riu baixa molt ple després de les pluges.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0021.wav|15|la paella s'ha de fer a foc viu durant els primers minuts.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0022.wav|15|el museu exposa quadres de pintors del segle dinou.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0023.wav|15|l'estiu passat vam anar d'excursió als Pirineus.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0024.wav|15|el metge li va recomanar que caminés cada dia.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0025.wav|15|quantes vegades t'he dit que tanquis la porta?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0027.wav|15|el mar estava tan quiet que semblava un mirall.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0028.wav|15|aquest llibre l'he llegit tres vegades i encara m'agrada.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0029.wav|15|la fira d'artesania començarà el primer cap de setmana de maig.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0030.wav|15|els ocells canten des de primera hora del matí.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0031.wav|15|el cuiner va tallar la ceba a daus molt petits.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0032.wav|15|la xocolata desfeta és perfecta per als dies de fred.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0033.wav|15|la carretera estava tallada per obres i vam haver de fer marrada.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0034.wav|15|dissabte celebrem l'aniversari del meu cosí.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0036.wav|15|la pluja repicava contra els vidres de la finestra.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0037.wav|15|no et preocupis, tot sortirà bé.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0038.wav|15|la Maria i en Pere s'han casat aquesta primavera.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0039.wav|15|el preu del lloguer ha pujat molt els darrers anys.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0040.wav|15|el gos borda cada vegada que passa el carter.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0041.wav|15|la professora va explicar la lliçó amb molta paciència.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0042.wav|15|a la cantonada hi ha una fleca que fa croissants excel·lents.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0043.wav|15|la boira no deixava veure el campanar de l'església.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0044.wav|15|el partit va acabar amb empat a dos gols.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0045.wav|15|he d'anar a la farmàcia a comprar unes pastilles per a la tos.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0046.wav|15|la fruita de temporada és més saborosa i més barata.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0047.wav|15|quin dia més llarg, estic esgotat!
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0048.wav|15|els veïns del tercer pis fan molt soroll a la nit.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0050.wav|15|l'avi explicava històries de quan era jove.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0051.wav|15|aquest any la collita de raïm ha estat excel·lent.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0052.wav|15|la llibreta vermella és a sobre de la taula del menjador.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0053.wav|15|el vaixell va salpar del port a les nou en punt.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0054.wav|15|hauríem de reservar taula al restaurant abans de divendres.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0055.wav|15|la nena es va amagar darrere de la cortina.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0056.wav|15|el rellotge de la plaça s'ha aturat a les dotze.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0057.wav|15|la coral del poble assaja cada dimecres al vespre.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0058.wav|15|els tomàquets del meu hort són els més bons del món.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0059.wav|15|la pujada fins al castell és dura però val la pena.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0060.wav|15|m'he oblidat el paraigua a casa i ara plou a bots i barrals.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0061.wav|15|el violinista tocava una melodia molt trista.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0062.wav|15|la xarxa de metro arriba a gairebé tots els barris.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0063.wav|15|per què no ens truques quan arribis?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0064.wav|15|el blat dels camps ja comença a daurar-se.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0065.wav|15|l'hivern passat va glaçar gairebé cada nit.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0066.wav|15|la guixeta del teatre obre una hora abans de la funció.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0067.wav|15|la meva filla vol ser enginyera quan sigui gran.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0068.wav|15|el pastor tornava amb el ramat cap a la masia.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0069.wav|15|hem pintat les parets de la cuina d'un groc molt suau.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0070.wav|15|la conferència va durar més de dues hores.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0071.wav|15|el cambrer ens va portar l'aigua i el pa sense demanar-ho.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0072.wav|15|l'escola organitza una sortida a la granja escola.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0073.wav|15|la bicicleta té la roda del darrere punxada.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0074.wav|15|els castellers van carregar un castell de nou pisos.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0075.wav|15|no hi ha res com un bon esmorzar per començar el dia.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0076.wav|15|la lluna plena il·luminava tot el camí.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0077.wav|15|la meva tieta té una botiga de roba al carrer major.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0078.wav|15|el jutge va escoltar atentament els dos testimonis.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0079.wav|15|encara no he acabat de llegir el diari d'avui.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0080.wav|15|els fanals del passeig s'encenen a les sis.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0081.wav|15|la font de la plaça raja aigua fresca tot l'any.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0082.wav|15|el meu company de feina és molt puntual.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0083.wav|15|quina hora és, si us plau?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0084.wav|15|la cirera és la meva fruita preferida.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0085.wav|15|el vent de tramuntana bufa amb força a l'Empordà.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0086.wav|15|la vaca pasturava tranquil·la al prat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0087.wav|15|dilluns tinc hora amb el dentista.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0088.wav|15|el projecte s'ha d'entregar abans de final de mes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0089.wav|15|la xemeneia escalfava tota la sala d'estar.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0090.wav|15|els turistes feien fotografies de la façana de la catedral.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0091.wav|15|l'aeroport està a mitja hora de la ciutat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0092.wav|15|el meu germà gran treballa en una fàbrica de mobles.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0094.wav|15|la sopa de galets és típica del dia de Nadal.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0095.wav|15|aquesta cançó em recorda els estius de la infància.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0096.wav|15|el pagès va llaurar el camp amb el tractor.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0097.wav|15|la nevera està plena de verdura fresca.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0098.wav|15|la novel·la té més de quatre-cents fulls.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0099.wav|15|els exàmens finals comencen la setmana vinent.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0100.wav|15|la gent feia cua davant del cinema.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0101.wav|15|el pont medieval travessa el riu amb tres arcs.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0102.wav|15|la flor del taronger fa una olor deliciosa.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0103.wav|15|he perdut el mòbil i no sé on el puc haver deixat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0104.wav|15|la mainada corria pel pati a l'hora de l'esbarjo.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0105.wav|15|el veterinari va vacunar el gos i el gat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0106.wav|15|la biblioteca municipal té una secció dedicada a la poesia.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0107.wav|15|el meu oncle col·lecciona segells de tot el món.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0108.wav|15|la tempesta va fer caure diversos arbres al parc.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0109.wav|15|t'agradaria venir al concert amb nosaltres?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0110.wav|15|el formatge de cabra combina molt bé amb la mel.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0111.wav|15|la noia del quiosc sempre em guarda la revista.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0112.wav|15|l'ascensor no funciona i hem de pujar a peu.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0113.wav|15|el pescador va tornar amb la barca plena de peix.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0114.wav|15|els pressupostos s'aprovaran a final d'any.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0117.wav|15|la carta va arribar amb tres dies de retard.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0118.wav|15|el meu despatx és al final del passadís.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0119.wav|15|la remolatxa dona un color molt viu a l'amanida.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0120.wav|15|l'equip local va guanyar el campionat per primera vegada.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0121.wav|15|la meva mare cuina el millor arròs que he tastat mai.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0122.wav|15|els pins de la serra fan una ombra molt agradable.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0123.wav|15|el conductor de l'autobús ens va desitjar bon dia.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0124.wav|15|la impressora s'ha quedat sense tinta.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0125.wav|15|els llibres de text són a la motxilla.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0126.wav|15|el menjador de l'escola serveix dinars a dos quarts d'una.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0127.wav|15|la carretera de la costa té revolts molt tancats.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0128.wav|15|on podria trobar una oficina de correus?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0129.wav|15|la plaça s'omple de gent cada diumenge al matí.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0130.wav|15|el meu nebot ha après a nedar aquest estiu.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0131.wav|15|la xicra de cafè encara és calenta.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0132.wav|15|les fulles dels plàtans cauen a la tardor.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0133.wav|15|l'hospital comarcal té un servei d'urgències excel·lent.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0134.wav|15|el músic afinava la guitarra abans de començar.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0135.wav|15|la mestra va repartir els fulls de l'examen.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0136.wav|15|he de renovar el carnet de conduir abans de l'estiu.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0137.wav|15|el sol es pon darrere de les muntanyes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0138.wav|15|la cuina d'aquest restaurant és senzilla però exquisida.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0139.wav|15|els veïns van organitzar un sopar al carrer.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0140.wav|15|qui ha guanyat la cursa d'aquest any?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0141.wav|15|la granota saltava d'una pedra a l'altra.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0142.wav|15|el meu pare es lleva cada dia a les sis.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0143.wav|15|la jaqueta de pell està penjada al rebedor.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0145.wav|15|la nena dibuixava una casa amb un gran arbre al costat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0146.wav|15|el castell està envoltat d'una muralla molt antiga.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0147.wav|15|el lloro de la veïna repeteix tot el que sent.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0148.wav|15|la piscina municipal obre a partir del mes de juny.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0149.wav|15|estic content d'haver-te conegut.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0150.wav|15|el camió de les escombraries passa cada nit.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0151.wav|15|la mel d'aquesta comarca és famosa arreu.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0152.wav|15|els alumnes van fer una presentació sobre els planetes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0153.wav|15|la meva cosina viu a Girona des de fa deu anys.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0154.wav|15|el moliner portava sacs de farina a l'esquena.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0155.wav|15|la finestra del dormitori dona al pati interior.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0156.wav|15|tens gana o vols esperar una mica per sopar?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0157.wav|15|la carpeta blava conté tots els contractes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0158.wav|15|el tramvia passa per davant de casa meva.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0159.wav|15|les campanes van repicar per celebrar la festa.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0160.wav|15|l'esquirol s'enfilava pel tronc de l'alzina.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0161.wav|15|la meva amiga treballa d'infermera a l'hospital.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0162.wav|15|el pa amb tomàquet és un dels plats més senzills i bons.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0163.wav|15|la gespa del jardí necessita que la reguem més sovint.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0164.wav|15|el capità va donar l'ordre de llevar l'àncora.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0165.wav|15|els nens feien castells de sorra a la platja.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0166.wav|15|la factura de la llum ha arribat més cara que mai.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0167.wav|15|mai no havia vist una posta de sol tan bonica.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0168.wav|15|el guàrdia urbà dirigia el trànsit a la cruïlla.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0169.wav|15|la mitja marató se celebra el tercer diumenge de març.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0170.wav|15|el meu fill petit encara creu en els reis d'orient.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0171.wav|15|la bugada s'ha d'estendre abans que es faci fosc.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0172.wav|15|l'orquestra va interpretar una simfonia de Beethoven.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0173.wav|15|aquella botiga ven fruita seca i llegums a granel.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0174.wav|15|la gallina ha post dos ous aquest matí.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0175.wav|15|el rellotger va arreglar el meu rellotge en un moment.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0176.wav|15|la presa del pantà està gairebé plena.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0177.wav|15|on vas tan d'hora amb aquesta pressa?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0178.wav|15|el sastre va escurçar els pantalons dos dits.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0179.wav|15|la llengua catalana es parla en quatre estats.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0180.wav|15|els conills corrien pel marge del camí.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0181.wav|15|el teu germà sempre arriba tard a tot arreu.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0182.wav|15|la meva veïna rega les plantes cada vespre.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0183.wav|15|el mecànic diu que el cotxe estarà a punt demà.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0184.wav|15|les oliveres d'aquest camp tenen més de cent anys.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0185.wav|15|la classe de música comença a les quatre.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0186.wav|15|quin vestit més elegant que portes avui!
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0188.wav|15|la pastisseria del barri fa unes ensaïmades delicioses.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0189.wav|15|el passatger va perdre la maleta a l'aeroport.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0190.wav|15|la sargantana prenia el sol damunt d'una roca.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0191.wav|15|el fuster va fer una taula de roure massís.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0192.wav|15|la notícia es va escampar ràpidament pel poble.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0193.wav|15|els avis passegen cada tarda pel parc.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0194.wav|15|hem quedat a la porta del cinema a les vuit.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0195.wav|15|la vall és plena de prats i de rierols.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0196.wav|15|el cartell anunciava un concert de música clàssica.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0197.wav|15|la teva proposta m'ha semblat molt interessant.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0198.wav|15|el raïm d'aquesta vinya fa un vi molt suau.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0199.wav|15|la bombeta del passadís s'ha fos.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0200.wav|15|l'alcaldessa va inaugurar la nova biblioteca.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0201.wav|15|els peixos de colors nedaven dins de l'aquari.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0202.wav|15|la nit era clara i es veien totes les estrelles.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0203.wav|15|vols que t'acompanyi fins a l'estació?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0204.wav|15|el cistell era ple de bolets acabats de collir.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0205.wav|15|la meva sogra fa unes croquetes extraordinàries.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0206.wav|15|el ferrer treballava el ferro a cops de martell.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0207.wav|15|la universitat ha obert un nou edifici de ciències.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0208.wav|15|el vent arrossegava les fulles seques pel carrer.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0210.wav|15|la cigonya ha fet el niu dalt del campanar.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0211.wav|15|els dies s'allarguen a mesura que s'acosta l'estiu.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0212.wav|15|el periodista va entrevistar l'escriptora a la ràdio.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0213.wav|15|la planxa encara és calenta, vés amb compte.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0214.wav|15|la granja té vaques, porcs, gallines i un parell de cavalls.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0216.wav|15|podries baixar el volum de la televisió?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0217.wav|15|la catedral es va construir durant més de dos segles.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0218.wav|15|el gelat de vainilla és el que més m'agrada.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0219.wav|15|la meva neboda estudia medicina a Barcelona.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0221.wav|15|la recepta demana tres ous i dos-cents grams de farina.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0222.wav|15|el rierol baixa saltant entre les pedres.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0223.wav|15|he rebut un missatge que no entenc gaire bé.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0224.wav|15|la casa pairal té més de tres segles d'antiguitat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0225.wav|15|el nen s'ha adormit al cotxe de tornada.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0226.wav|15|la jardinera ha plantat geranis a tots els balcons.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0227.wav|15|el mercat setmanal se celebra cada dijous.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0228.wav|15|quina olor tan bona surt de la cuina!
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0229.wav|15|la companyia aèria ha cancel·lat el vol de la tarda.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0230.wav|15|els ànecs nedaven en fila a l'estany.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0231.wav|15|la meva sabata dreta té un forat a la sola.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0232.wav|15|el director va felicitar tots els treballadors.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0233.wav|15|la neu es fonia lentament sota el sol de migdia.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0234.wav|15|he quedat amb uns amics per jugar a bàsquet.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0235.wav|15|la torre de guaita domina tota la badia.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0236.wav|15|el got s'ha trencat en mil bocins.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0237.wav|15|les vacances de Setmana Santa sempre passen massa de pressa.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0238.wav|15|la llum vermella indica que la màquina està encesa.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0239.wav|15|el pagès venia ous i hortalisses al mercat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0240.wav|15|la teva germana s'assembla molt a la teva mare.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0241.wav|15|el museu és gratuït el primer diumenge de cada mes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0242.wav|15|la gavina planejava damunt de les onades.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0243.wav|15|on és el lavabo, si us plau?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0244.wav|15|el violí de l'avi és guardat dins d'un estoig de fusta.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0245.wav|15|la carretera s'enfila per la serra fins al coll.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0246.wav|15|els pastissos de crema s'han acabat de seguida.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0247.wav|15|la bibliotecària em va recomanar una novel·la de misteri.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0248.wav|15|el cel s'ha tapat de cop i ha començat a calamarsejar.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0249.wav|15|el meu cosí viu en un pis amb unes vistes increïbles.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0250.wav|15|la feina d'avui ha estat molt més dura que la d'ahir.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0251.wav|15|el tren d'alta velocitat triga menys de tres hores.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0252.wav|15|la nena es va menjar tota la xocolata d'una tirada.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0253.wav|15|el pastor alemany vigilava la porta de la finca.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0254.wav|15|la professora de matemàtiques ens posa molts deures.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0255.wav|15|els fruiters del jardí ja estan florits.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0256.wav|15|la ciutat està plena de bicicletes i de patinets.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0257.wav|15|no et sembla que fa massa calor per sortir?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0258.wav|15|el vell mariner explicava històries de tempestes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0259.wav|15|la samarreta blanca s'ha tacat de vi.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0260.wav|15|les obres de la plaça acabaran a la primavera.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0261.wav|15|el cuiner va afegir una mica de sal i pebre.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0262.wav|15|la guineu va travessar el camí corrent.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0263.wav|15|la meva amiga de la infància s'ha traslladat a Lleida.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0264.wav|15|el telèfon ha sonat tres vegades i ningú no l'ha agafat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0265.wav|15|la sala d'espera estava plena de gent.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0266.wav|15|els infants cantaven nadales davant del pessebre.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0267.wav|15|el pa de pagès dura molts dies tendre.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0268.wav|15|la carretera estava glaçada i vam conduir molt a poc a poc.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0269.wav|15|a quina parada he de baixar per anar al museu?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0271.wav|15|la boirina del matí s'esvaïa a poc a poc.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0272.wav|15|l'església romànica té un absis molt ben conservat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0273.wav|15|els estudiants esperaven nerviosos les notes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0274.wav|15|la meva gata ha tingut quatre gatets.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0275.wav|15|el viatge en vaixell fins a Mallorca dura unes set hores.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0276.wav|15|la pujada al tossal ens va deixar sense alè.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0277.wav|15|el pallasso va fer riure tots els nens.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0278.wav|15|la poma verda és més àcida que la vermella.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0280.wav|15|el cotxe vermell és de la meva veïna.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0281.wav|15|la riuada va inundar els camps de la vora.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0282.wav|15|els músics de carrer tocaven a la sortida del metro.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0283.wav|15|la meva tia sempre porta un barret de palla a l'estiu.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0284.wav|15|el notari va llegir el testament davant de tota la família.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0285.wav|15|la clau no gira dins del pany.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0286.wav|15|quin goig fa el jardí amb totes les roses florides!
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0287.wav|15|el cargol avançava lentament per la fulla d'enciam.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0288.wav|15|la feina del camp és dura però agraïda.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0289.wav|15|l'escriptor signava llibres a la parada de la Rambla.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0290.wav|15|el got d'aigua és a la tauleta de nit.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0291.wav|15|els nuvis van sortir de l'església entre aplaudiments.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0293.wav|15|l'hotel té una piscina a la terrassa.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0294.wav|15|el gos ha enterrat l'os al fons del jardí.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0295.wav|15|la reunió de veïns serà dimarts a les set.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0296.wav|15|quan acabis la feina, avisa'm.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0297.wav|15|el mar estava molt mogut i no vam poder banyar-nos.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0298.wav|15|la coca de recapte porta pebrot, albergínia i ceba.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0299.wav|15|els avets del bosc fan una olor intensa.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0300.wav|15|el llibre de receptes de l'àvia és ple de taques.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0301.wav|15|la casa té un rellotge de sol a la façana.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0302.wav|15|el ciclista va pujar el port sense aturar-se.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0303.wav|15|la meva germana gran toca el piano des de petita.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0304.wav|15|el forn de llenya dona un gust especial a la pizza.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0305.wav|15|l'arbre de Nadal ja està guarnit amb llums i boles.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0306.wav|15|el despertador ha sonat abans d'hora.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0307.wav|15|la font del bosc és famosa per la seva aigua fresca.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0308.wav|15|els meus amics m'han preparat una festa sorpresa.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0309.wav|15|la carretera passa pel mig del poble.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0310.wav|15|el metge de capçalera atén els dimarts i dijous.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0311.wav|15|la cuina estava plena de fum.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0312.wav|15|qui vol una mica més de pastís?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0313.wav|15|el teatre del barri estrena una obra nova cada mes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0314.wav|15|la meva padrina tenia un hort ple de mongetes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0315.wav|15|els pescadors reparaven les xarxes al moll.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0316.wav|15|la tardor és l'estació dels bolets i de les castanyes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0317.wav|15|el pintor va acabar el retrat en una sola tarda.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0318.wav|15|la gent aplaudia des dels balcons.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0319.wav|15|el jove va cedir el seient a una senyora gran.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0320.wav|15|la nostra casa és la de les persianes verdes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0321.wav|15|els cotxes feien sonar el clàxon sense parar.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0322.wav|15|la tasca més difícil és començar.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0323.wav|15|el pescador esperava pacientment a la vora del riu.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0324.wav|15|la meva professora d'anglès és de Manchester.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0325.wav|15|el soroll de la ciutat no em deixa dormir.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0326.wav|15|la llet s'ha vessat per tot el terra.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0327.wav|15|els escaladors van arribar al cim abans del migdia.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0328.wav|15|la nena va trobar una petxina molt bonica a la sorra.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0329.wav|15|el meu oncle té una barca de vela al port.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0330.wav|15|la carta de vins era més llarga que la del menjar.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0331.wav|15|quants anys fa que vius en aquesta ciutat?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0332.wav|15|el pa s'ha cremat perquè l'he deixat massa estona al forn.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0333.wav|15|la fàbrica tèxtil va tancar fa més de vint anys.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0334.wav|15|els grills cantaven a les nits d'estiu.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0335.wav|15|la meva àvia sempre deia que qui matina fa farina.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0336.wav|15|l'autobús nocturn passa cada mitja hora.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0337.wav|15|el riu Ebre desemboca al delta.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0338.wav|15|la cadira del despatx és molt incòmoda.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0339.wav|15|els fills dels veïns ja van a l'institut.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0340.wav|15|el pagès mira el cel per saber si plourà.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0341.wav|15|la teva idea ens ha salvat la tarda.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0342.wav|15|el campanar es veu des de tot el pla.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0343.wav|15|la porta del garatge s'ha quedat encallada.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0344.wav|15|els arbres del passeig els van podar la setmana passada.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0345.wav|15|la meva parella cuina molt millor que jo.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0346.wav|15|on hem de deixar els abrics?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0347.wav|15|el nen plorava perquè havia perdut el globus.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0348.wav|15|la sopa és massa calenta per menjar-la ara.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0349.wav|15|les classes de natació comencen al setembre.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0350.wav|15|el banc de la plaça és el lloc preferit dels avis.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0351.wav|15|la neu cobria els teulats de tot el poble.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0352.wav|15|el veí del costat toca la bateria cada tarda.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0353.wav|15|la secretària va enviar els correus abans de marxar.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0354.wav|15|el pa d'espelta és més dens que el de blat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0355.wav|15|la meva cosina s'ha comprat una furgoneta per viatjar.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0356.wav|15|els cavalls galopaven per la platja deserta.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0357.wav|15|la pluja d'aquesta nit ha netejat l'aire.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0358.wav|15|que tinguis un bon viatge!
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0359.wav|15|el cambrer va recollir els plats i va portar les postres.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0360.wav|15|la granja escola rep la visita de molts infants.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0362.wav|15|la llibreria de vell té llibres de fa més d'un segle.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0363.wav|15|els núvols negres anunciaven tempesta.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0364.wav|15|la mare va tallar el pastís en vuit trossos iguals.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0365.wav|15|el carter va deixar un paquet a la porteria.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0366.wav|15|la feina en equip sempre dona millors resultats.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0367.wav|15|el meu gos no suporta els petards.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0368.wav|15|l'estació de tren s'ha reformat completament.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0369.wav|15|els estels de colors volaven per sobre de la platja.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0370.wav|15|la meva escola tenia un pati amb un gran plàtan.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0371.wav|15|el formatge curat s'acompanya bé amb un vi negre.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0372.wav|15|la carretera nova estalvia mitja hora de viatge.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0373.wav|15|per què no proves de fer-ho d'una altra manera?
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0375.wav|15|la cria de l'elefant pesava més de cent quilos.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0376.wav|15|els dies de pluja m'agrada quedar-me a casa llegint.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0377.wav|15|el poeta va recitar els seus versos davant de tot el poble.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0378.wav|15|la clínica veterinària és oberta tot el cap de setmana.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0379.wav|15|el turó és ple de vinyes i d'ametllers.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0380.wav|15|la meva neboda fa sis anys el mes que ve.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0381.wav|15|els corrents d'aire fan petar les portes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0382.wav|15|la cafeteria del costat fa el millor cafè del barri.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0383.wav|15|el capellà va tocar les campanes a l'hora de missa.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0384.wav|15|la tovallola de platja és dins de la bossa.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0385.wav|15|els fanals del port es reflectien a l'aigua.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0386.wav|15|la meva companya de pis és de València.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0387.wav|15|el camí vell porta fins a l'ermita.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0388.wav|15|la història d'aquest poble és molt interessant.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0389.wav|15|el nen va encertar totes les preguntes del concurs.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0391.wav|15|els treballadors de l'empresa s'han reunit amb la direcció.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0393.wav|15|el ratolí es va amagar sota l'armari.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0394.wav|15|la meva àvia feia mitja mentre escoltava la ràdio.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0396.wav|15|el saló de casa és la peça més assolellada.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0397.wav|15|la flauta de bec és el primer instrument que vaig aprendre.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0398.wav|15|els avions deixaven estela blanca al cel.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0399.wav|15|la mestra ens va ensenyar a escriure amb ploma.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0400.wav|15|el gelat s'ha fos abans que pogués menjar-me'l.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0402.wav|15|el preu de la benzina ha tornat a baixar.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0403.wav|15|la tortuga del jardí té més de trenta anys.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0404.wav|15|els fruits secs són un bon berenar per als nens.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0405.wav|15|la porta de l'església estava oberta de bat a bat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0406.wav|15|el meu avi encara recorda el nom de tots els seus mestres.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0407.wav|15|la columna de fum es veia des de quilòmetres de distància.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0408.wav|15|quina meravella de paisatge!
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0409.wav|15|el ponent porta calor i sequedat a la plana.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0410.wav|15|la vida al camp és més tranquil·la que a la ciutat.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0411.wav|15|els infants esperaven impacients l'arribada del tió.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0412.wav|15|la llum del far guia els vaixells de nit.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0413.wav|15|el projecte ha estat un èxit gràcies a tothom.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0414.wav|15|la panera de Nadal portava torrons, cava i neules.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0415.wav|15|el meu company de classe sempre m'ajuda amb la química.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0416.wav|15|la ciutat s'il·lumina amb milers de llums per les festes.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0417.wav|15|el tren va fer una parada inesperada al mig del camp.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0418.wav|15|la teva veu sona molt clara per telèfon.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0419.wav|15|els darrers raigs de sol tenyien les muntanyes de rosa.
+/home/joan/Matxa-FT/Matcha-TTS/dataset/wav/joan_0420.wav|15|avui hem acabat la feina abans d'hora.
