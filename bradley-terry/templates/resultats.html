@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Resultats · prova d'escolta{% endblock %}
+{% block amplada %}ample{% endblock %}
+{% block content %}
+{% macro pct(x) -%}
+{%- set e0, e1 = r.escala -%}{{ (100 * (x - e0) / (e1 - e0)) | round(2) }}
+{%- endmacro %}
+<h1>Resultats</h1>
+<p class="subtitol">Reference-based paired-comparison test · Bradley-Terry scoring</p>
+<p class="subtitol petit">TFM MTL (JQC)</p>
+<p class="nota">Pregunta: <em>{{ pregunta }}</em></p>
+
+{% if not r.n_vots %}
+  <p class="targeta">Encara no hi ha vots.</p>
+{% else %}
+<div class="resum">
+  <div><strong>{{ r.n_vots }}</strong><span>vots</span></div>
+  <div><strong>{{ r.oients_inclosos | length }}</strong><span>oients inclosos</span></div>
+  <div><strong>{{ (100 * r.taxa_empats) | round(1) }}%</strong><span>empats</span></div>
+  <div><strong>{{ r.nu | round(3) }}</strong><span>ν (Davidson)</span></div>
+</div>
+
+<div class="targeta grafica">
+  {{ grafica | safe }}
+  <a class="boto secundari" href="{{ url_for('grafica', exclou=exclou|list, bootstrap=n_boot) }}">Descarrega la gràfica (SVG)</a>
+</div>
+
+<h2>Rànquing (Bradley-Terry amb empats)</h2>
+<table class="taula">
+  <thead>
+    <tr><th>#</th><th>Sistema</th><th>θ</th><th>IC 95 %</th><th class="col-barra">θ amb IC</th>
+        <th title="Probabilitat de ser el millor (bootstrap)">P(millor)</th>
+        <th title="Probabilitat de guanyar un sistema mitjà (θ=0), sense empats">P(vs mitjà)</th>
+        <th>G · E · P</th><th title="(guanys + 0,5·empats) / total">Puntuació</th></tr>
+  </thead>
+  <tbody>
+  {% for s in r.ranking %}
+    <tr class="{{ 'ancora' if s.ancora }}">
+      <td>{{ s.rank }}</td>
+      <td>{{ s.nom }}{% if s.ancora %} <small>(àncora)</small>{% endif %}</td>
+      <td>{{ '%+.2f' % s.theta }}</td>
+      <td>{% if s.lo == s.lo %}[{{ '%+.2f' % s.lo }}, {{ '%+.2f' % s.hi }}]{% else %}—{% endif %}</td>
+      <td class="col-barra"><div class="ic">
+        {% if s.lo == s.lo %}<span class="ic-rang" style="left: {{ pct(s.lo) }}%; width: {{ (pct(s.hi)|float) - (pct(s.lo)|float) }}%"></span>{% endif %}
+        <span class="ic-zero" style="left: {{ pct(0) }}%"></span>
+        <span class="ic-punt" style="left: {{ pct(s.theta) }}%"></span>
+      </div></td>
+      <td>{% if s.p_millor == s.p_millor %}{{ (100 * s.p_millor) | round(1) }}%{% else %}—{% endif %}</td>
+      <td>{{ (100 * s.p_vs_mitjana) | round(1) }}%</td>
+      <td>{{ s.g }} · {{ s.e }} · {{ s.p }}</td>
+      <td>{{ (100 * s.puntuacio) | round(1) }}%</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="nota">
+  θ és a escala logit i només en compten les diferències: si θ<sub>i</sub> − θ<sub>j</sub> = 1, i es prefereix a j un 73 % de les vegades (sense comptar els empats).
+  Quan dos sistemes són iguals, el model preveu un {{ (100 * r.p_empat_iguals) | round(1) }} % d'empats.
+  {% if r.n_boot_efectiu %}Els intervals surten d'un bootstrap per oients ({{ r.n_boot_efectiu }} rèpliques); si els intervals de dos sistemes se superposen molt, no podem dir quin és millor.
+  {% else %}Calen almenys 2 oients per calcular els intervals de confiança.{% endif %}
+</p>
+
+<h2>Matriu de parells</h2>
+<p class="nota">Cada cel·la mostra guanys de la fila · empats · guanys de la columna. El color és la probabilitat del model que la fila guanyi.</p>
+<div class="desplaca">
+<table class="taula matriu">
+  <thead><tr><th></th>{% for nom in r.matriu.noms %}<th class="vertical"><span>{{ nom }}</span></th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for fila in r.matriu.files %}{% set i = loop.index0 %}
+    <tr><th>{{ r.matriu.noms[i] }}</th>
+    {% for c in fila %}{% set j = loop.index0 %}
+      {% if i == j %}<td class="diag"></td>
+      {% else %}{% set p = r.matriu.p_model[i][j] %}
+      <td style="background: rgba({{ '46,125,50' if p >= 0.5 else '198,40,40' }}, {{ ((p - 0.5) | abs * 1.6) | round(3) }})"
+          title="P model = {{ (100*p)|round(1) }}%">{{ c[0] }}·{{ c[1] }}·{{ c[2] }}</td>
+      {% endif %}
+    {% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Oients</h2>
+<form method="get" action="{{ url_for('resultats') }}">
+<table class="taula">
+  <thead><tr><th>Excloure</th><th>Codi</th><th>Àlies</th><th>Vots</th><th>Empats</th>
+    <th title="Mediana de segons per assaig">Temps</th>    <th title="Vegades que ha preferit un clon a la veu real (àncora)">Àncora perd</th></tr></thead>
+  <tbody>
+  {% for o in r.per_oient %}
+    <tr class="{{ 'exclos' if o.exclos }}">
+      <td><input type="checkbox" name="exclou" value="{{ o.id }}" {{ 'checked' if o.exclos }}></td>
+      <td><code>{{ o.id }}</code></td><td>{{ o.alies }}</td><td>{{ o.n }}</td>
+      <td>{{ (100 * o.empats) | round(0) | int }}%</td>
+      <td>{% if o.temps_mediana == o.temps_mediana %}{{ o.temps_mediana | round(1) }} s{% else %}—{% endif %}</td>      <td>{% if o.ancora_n %}{{ o.ancora_perd }}/{{ o.ancora_n }}{% else %}—{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<label class="inline">Rèpliques de bootstrap <input type="number" name="bootstrap" value="{{ n_boot }}" min="0" max="5000" step="100"></label>
+<button class="boto" type="submit">Recalcula</button>
+</form>
+
+<p><a class="boto secundari" href="{{ url_for('resultats_csv') }}">Descarrega tots els vots (CSV)</a></p>
+{% endif %}
+{% endblock %}

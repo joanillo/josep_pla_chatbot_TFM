@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Avaluació de la clonació de la veu de Josep Pla</h1>
+<p class="subtitol">Reference-based paired-comparison test · Bradley-Terry scoring</p>
+<p class="subtitol petit">TFM MTL (JQC)</p>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+{% if oient and total and fets < total %}
+<div class="targeta destacada">
+  <p>Tens una prova a mig fer ({{ fets }} de {{ total }}).</p>
+  <a class="boto" href="{{ url_for('prova') }}">Continua</a>
+</div>
+{% endif %}
+
+<div class="targeta">
+  <h2>Com funciona</h2>
+  <p>A cada pantalla escoltaràs tres àudios:</p>
+  <ol>
+    <li><strong>Referència</strong>: un fragment de la veu real de Josep Pla.</li>
+    <li><strong>Mostra A</strong> i <strong>Mostra B</strong>: dues veus sintètiques que diuen el mateix text.</li>
+  </ol>
+  <p>Has de respondre: <em>{{ pregunta }}</em></p>
+  <p>Fixa't en el timbre i la manera de parlar, no en el contingut. Si de debò no hi notes cap diferència, tria <strong>«Són iguals»</strong>, però fes-ho servir només quan no puguis decidir.</p>
+  <p>Hauràs d'escoltar els tres àudios sencers abans de votar. Hi ha unes <strong>{{ n_prev }}</strong> comparacions (uns {{ minuts }} minuts). Pots aturar-te i reprendre-ho més tard.</p>
+  <p class="nota">🎧 Fes servir auriculars i busca un lloc silenciós.</p>
+</div>
+
+<form class="targeta" method="post" action="{{ url_for('comenca') }}">
+  <label>Nom o àlies (opcional)
+    <input type="text" name="alies" maxlength="80" autocomplete="off">
+  </label>
+  <button class="boto" type="submit">Comença la prova</button>
+</form>
+
+<form class="targeta petita" method="post" action="{{ url_for('reprendre') }}">
+  <label>Ja havies començat en un altre dispositiu? Escriu el teu codi:
+    <input type="text" name="codi" maxlength="8" autocomplete="off">
+  </label>
+  <button class="boto secundari" type="submit">Reprèn</button>
+</form>
+{% endblock %}

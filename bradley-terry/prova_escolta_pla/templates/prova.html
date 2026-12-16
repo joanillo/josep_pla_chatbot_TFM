@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="progres">
+  <div class="barra"><div style="width: {{ (100 * fets / total) | round(1) }}%"></div></div>
+  <span>{{ fets + 1 }} / {{ total }}</span>
+</div>
+
+<h2 class="pregunta">{{ pregunta }}</h2>
+
+<section class="targeta referencia">
+  <h3>Referència <small>(Josep Pla)</small></h3>
+  <audio id="so-r" controls preload="auto" src="{{ url_for('so', tid=t.id, slot='r') }}"></audio>
+  <span class="marca" id="marca-r">sense escoltar</span>
+</section>
+
+<div class="parell">
+  <section class="targeta">
+    <h3>Mostra A</h3>
+    <audio id="so-a" controls preload="auto" src="{{ url_for('so', tid=t.id, slot='a') }}"></audio>
+    <span class="marca" id="marca-a">sense escoltar</span>
+  </section>
+  <section class="targeta">
+    <h3>Mostra B</h3>
+    <audio id="so-b" controls preload="auto" src="{{ url_for('so', tid=t.id, slot='b') }}"></audio>
+    <span class="marca" id="marca-b">sense escoltar</span>
+  </section>
+</div>
+
+<form id="form" method="post" action="{{ url_for('resposta') }}" class="vot">
+  <input type="hidden" name="tid" value="{{ t.id }}">
+  <input type="hidden" name="temps" id="temps">
+  <button class="boto gran" name="resposta" value="A" disabled>A s'hi assembla més</button>
+  <button class="boto gran neutre" name="resposta" value="=" disabled>Són iguals</button>
+  <button class="boto gran" name="resposta" value="B" disabled>B s'hi assembla més</button>
+</form>
+<p class="nota" id="avis">Escolta els tres àudios fins al final per poder votar.</p>
+<p class="nota codi">El teu codi per reprendre la prova: <code>{{ codi }}</code></p>
+
+<script>
+(function () {
+  const ids = ["r", "a", "b"];
+  const escoltats = new Set();
+  const t0 = performance.now();
+  const botons = document.querySelectorAll('button[name="resposta"]');
+  let enviat = false;
+
+  ids.forEach(id => {
+    const el = document.getElementById("so-" + id);
+    // Només un àudio sonant alhora
+    el.addEventListener("play", () => ids.forEach(o => {
+      if (o !== id) document.getElementById("so-" + o).pause();
+    }));
+    el.addEventListener("ended", () => {
+      escoltats.add(id);
+      const m = document.getElementById("marca-" + id);
+      m.textContent = "✓ escoltat";
+      m.classList.add("ok");
+      if (escoltats.size === ids.length) {
+        botons.forEach(b => b.disabled = false);
+        document.getElementById("avis").hidden = true;
+      }
+    });
+  });
+
+  document.getElementById("form").addEventListener("submit", e => {
+    if (enviat) { e.preventDefault(); return; }
+    enviat = true;
+    document.getElementById("temps").value = ((performance.now() - t0) / 1000).toFixed(1);
+  });
+})();
+</script>
+{% endblock %}

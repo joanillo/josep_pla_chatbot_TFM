@@ -1,0 +1,8 @@
+prova de preferència per parelles amb una referència auditiva.
+Comparació parell a parell amb referència (Preference-based paired-comparison test).
+
+Vull fer l'avaluació de la clonació de veu de Josep Pla. Tinc d'una banda un àudio de la veu de Josep Pla, d'on puc extreure diferents mostres de referència, i després d'un entrenament de clonació de veu tinc diferents resultats, que he obtingut fent un escombrat de paràmetres. Suposem que tenim 10 veus diferents de clonació.
+
+M'he informat una mica i veig que hi ha la tècnica de Comparació parell a parell amb referència (reference-based paired-comparison test). I que la manera d'avaluar quina manera és millor és la puntuació de Bradley-Terry. Es tracta de tenir diferents oients i de fer escoltar la veu de referència, i la mostra A i la mostra B. L'usuari escull quina és millor. És un sistema de votació, que va acumulant els resultats, i finalment es pot mostrar el resultat de quina veu és millor.
+
+M'ho pots explicar una mica millor?
